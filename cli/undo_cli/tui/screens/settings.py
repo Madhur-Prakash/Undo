@@ -11,7 +11,7 @@ from textual.containers import Horizontal
 from textual.widgets import Button, DataTable, Label
 from undo_core.utils.errors import UndoError
 
-from undo_cli.tui.widgets.common import DataPane, PromptModal
+from undo_cli.tui.widgets.common import DataPane, PromptModal, typed_path
 
 
 class SettingsPane(DataPane):
@@ -104,7 +104,7 @@ class SettingsPane(DataPane):
                         "add_exclusion",
                         "Exclusion added",
                         pattern=values["pattern"].strip(),
-                        root=values["root"].strip() or None,
+                        root=typed_path(values["root"]),
                     )
 
             self.app.push_screen(

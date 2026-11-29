@@ -18,7 +18,14 @@ class Discovery {
   static String dataDir() {
     final env = Platform.environment;
     final override = env['UNDO_HOME'];
-    if (override != null && override.isNotEmpty) return override;
+    if (override != null && override.isNotEmpty) {
+      // Like Python's Path(...).expanduser().absolute(): a quoted "~/undo" is not expanded by the shell.
+      final home = env['HOME'] ?? env['USERPROFILE'] ?? '';
+      final expanded = (override == '~' || override.startsWith('~/') || override.startsWith(r'~\'))
+          ? p.join(home, override.length > 2 ? override.substring(2) : '')
+          : override;
+      return p.absolute(expanded);
+    }
     if (Platform.isWindows) {
       final local = env['LOCALAPPDATA'] ?? p.join(env['USERPROFILE'] ?? '', 'AppData', 'Local');
       return p.join(local, 'Undo');

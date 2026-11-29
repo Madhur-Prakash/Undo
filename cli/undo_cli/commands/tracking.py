@@ -7,6 +7,7 @@ from typing import Any
 
 import typer
 from rich.table import Table
+from undo_core.utils.errors import InvalidInputError, NotFoundError
 
 from undo_cli.commands.common import Backend, call, resolve_root, session
 from undo_cli.output import render
@@ -25,7 +26,7 @@ def _tracked_folder(b: Backend, ref: str) -> dict[str, Any]:
         for r in roots:
             if int(r["id"]) == int(ref):
                 return dict(r)
-        raise typer.BadParameter(f"No tracked folder with id {ref} (see `undo roots`)")
+        raise NotFoundError(f"No tracked folder with id {ref} (see `undo roots`)")
     target = resolve_root_path(ref)
     for r in roots:
         if path_key(r["path"]) == path_key(str(target)):
@@ -33,12 +34,12 @@ def _tracked_folder(b: Backend, ref: str) -> dict[str, Any]:
     inside = [r for r in roots if is_within(str(target), r["path"])]
     if inside:
         parent = max(inside, key=lambda r: len(r["path"]))["path"]
-        raise typer.BadParameter(
+        raise InvalidInputError(
             f"{target} is inside the tracked folder {parent}. Name that folder to act on all of "
             "it; to delete only this part's history use `undo forget`, to skip it use "
             "`undo exclude add`."
         )
-    raise typer.BadParameter(f"{target} is not a tracked folder (see `undo roots`)")
+    raise NotFoundError(f"{target} is not a tracked folder (see `undo roots`)")
 
 
 def register(app: typer.Typer) -> None:
@@ -125,7 +126,8 @@ def register(app: typer.Typer) -> None:
         The disk space is freed by the next garbage collection (`undo storage gc`).
         """
         if json_out and not yes:
-            raise typer.BadParameter("--json cannot ask for confirmation: add -y")
+            render.error("--json cannot ask for confirmation", "Add -y to remove without asking.")
+            raise typer.Exit(2)
         with session(ctx) as b:
             root = _tracked_folder(b, path)
             if not yes:

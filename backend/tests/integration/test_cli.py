@@ -149,3 +149,20 @@ def test_cli_sorting(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-de
     assert [s["name"] for s in snaps] == ["alpha", "zeta"]  # type: ignore[union-attr,index]
     snaps = _json(cli("snapshot", "list", "--json"))
     assert snaps[0]["name"] == "alpha"  # newest first  # type: ignore[index]
+
+
+def test_json_needs_yes_and_clean_errors(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    work = tmp_path / "work"
+    write(work / "a.txt", "x")
+    cli("setup")
+    cli("init", str(work))
+    for args in (
+        ("deinit", str(work), "--json"),
+        ("forget", str(work / "a.txt"), "--json"),
+        ("storage", "gc", "--json"),
+    ):
+        r = cli(*args, ok=False)
+        assert r.exit_code == 2 and "-y" in r.output  # asks for -y instead of acting
+    r = cli("pause", str(work / "sub"), ok=False)
+    assert r.exit_code != 0 and "Usage:" not in r.output  # a clean error, no usage line
+    assert _json(cli("roots", "--json"))[0]["enabled"]  # nothing was paused

@@ -25,6 +25,12 @@ def _abs(path: str) -> str:
     return str(Path(path).absolute())
 
 
+def _json_needs_yes() -> None:
+    """--json output must stay pure JSON, so it cannot ask a question."""
+    render.error("--json cannot ask for confirmation", "Add -y to go ahead without asking.")
+    raise typer.Exit(2)
+
+
 def register(app: typer.Typer) -> None:
     @app.command()
     def history(
@@ -75,11 +81,14 @@ def register(app: typer.Typer) -> None:
         history goes; if the file still exists it is captured again as a new file.
         """
         target = _abs(path)
+        if json_out and not dry_run and not yes:
+            _json_needs_yes()
         plan = call(ctx, "forget", path=target, before=before, dry_run=True)
-        if json_out and dry_run:
+        if json_out and (dry_run or plan["versions_removed"] == 0):
             render.print_json(plan)
             return
-        render.console.print(render.forget_result(plan))
+        if not json_out:
+            render.console.print(render.forget_result(plan))
         if dry_run or plan["versions_removed"] == 0:
             return
         if not yes:
@@ -107,6 +116,8 @@ def register(app: typer.Typer) -> None:
         A file's latest version cannot be deleted this way (use `undo forget PATH`), and versions in
         a snapshot are refused until the snapshot is deleted.
         """
+        if json_out and not yes:
+            _json_needs_yes()
         plan = call(ctx, "delete_versions", version_ids=version_ids, dry_run=True)
         if not yes:
             typer.confirm(f"Permanently delete {plan['target']}?", abort=True)

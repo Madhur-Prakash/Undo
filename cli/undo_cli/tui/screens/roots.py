@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from textual import work
@@ -57,7 +58,7 @@ class RootsPane(DataPane):
             table.add_row(
                 str(r["id"]),
                 r["path"],
-                "enabled" if r["enabled"] else "disabled",
+                "tracking" if r["enabled"] else "paused",
                 str(r["file_count"]),
                 str(r["deleted_file_count"]),
                 str(r["version_count"]),
@@ -87,9 +88,10 @@ class RootsPane(DataPane):
     def action_add(self) -> None:
         def done(values: dict[str, str] | None) -> None:
             if values and values["path"].strip():
-                self.run_op(
-                    "add_root", f"Tracking {values['path']}", path=values["path"].strip(), scan=True
-                )
+                # Resolve here: the daemon has its own working directory, so "." or a relative
+                # path sent as typed would name a different folder there.
+                target = str(Path(values["path"].strip()).expanduser().resolve())
+                self.run_op("add_root", f"Tracking {target}", path=target, scan=True)
 
         self.app.push_screen(
             PromptModal("Track a directory", [("path", "Directory path", "")], "Track"), done
@@ -149,12 +151,17 @@ class RootsPane(DataPane):
 
     @work(thread=True, group="roots-op")
     def run_op(self, op: str, message: str, **kwargs: Any) -> None:
-        self.app.call_from_thread(self.app.notify, message)
+        """Run ``op``. A message ending in "..." is shown first (progress); others on success."""
+        progress = message.endswith("...")
+        if progress:
+            self.app.call_from_thread(self.app.notify, message)
         try:
             result = self.backend.call(op, **kwargs)
         except UndoError as exc:
             self.app.call_from_thread(self.app.notify, exc.message, severity="error")
             return
+        if not progress:
+            self.app.call_from_thread(self.app.notify, message)
         if op == "scan" and result:
             r = result[0]
             self.app.call_from_thread(

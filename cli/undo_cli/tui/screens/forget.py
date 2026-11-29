@@ -12,7 +12,7 @@ from typing import Any
 from textual.widget import Widget
 from undo_core.utils.errors import UndoError
 
-from undo_cli.tui.widgets.common import ConfirmModal, PromptModal
+from undo_cli.tui.widgets.common import ConfirmModal, PromptModal, typed_path
 
 
 def _summary(r: dict[str, Any]) -> str:
@@ -58,7 +58,7 @@ def start_forget(
     def asked(values: dict[str, str] | None) -> None:
         if values is None:
             return
-        target = (values.get("path") or path).strip()
+        target = typed_path(values.get("path")) or path
         before = values["before"].strip() or None
         widget.run_worker(lambda: preview(target, before), thread=True, group="forget")
 
