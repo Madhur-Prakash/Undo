@@ -230,7 +230,7 @@ class _RootsCard extends ConsumerWidget {
                   },
                 ),
                 IconButton(
-                  tooltip: 'Stop tracking and delete its history',
+                  tooltip: 'Stop tracking and delete its history (undo deinit --purge)',
                   icon: const Icon(Icons.remove_circle_outline),
                   onPressed: () async {
                     final ok = await confirmDialog(context,

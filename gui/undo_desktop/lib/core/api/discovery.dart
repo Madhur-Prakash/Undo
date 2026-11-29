@@ -97,14 +97,14 @@ class Discovery {
 
   /// Starts the daemon. Returns null on success, else an error message.
   ///
-  /// With the installed backend, the windowless `undo-daemon --init` is launched
-  /// directly (no console window flashes). Otherwise `undo init` + `undo start` run.
+  /// With the installed backend, the windowless `undo-daemon --setup` is launched
+  /// directly (no console window flashes). Otherwise `undo setup` + `undo start` run.
   static Future<String?> startDaemon() async {
     final errors = <String>[];
     final daemon = bundledDaemon();
     if (daemon != null) {
       try {
-        await Process.start(daemon, ['--init'], mode: ProcessStartMode.detached);
+        await Process.start(daemon, ['--setup'], mode: ProcessStartMode.detached);
         if (await waitFor(const Duration(seconds: 40)) != null) return null;
         errors.add('$daemon did not answer; see the log in ${p.join(dataDir(), 'logs')}');
       } catch (e) {
@@ -114,9 +114,9 @@ class Discovery {
     for (final cli in _cliCandidates()) {
       try {
         if (!isInitialized()) {
-          final init = await Process.run(cli, ['init'], runInShell: true);
-          if (init.exitCode != 0) {
-            errors.add('$cli init: ${init.stderr}'.trim());
+          final setup = await Process.run(cli, ['setup'], runInShell: true);
+          if (setup.exitCode != 0) {
+            errors.add('$cli setup: ${setup.stderr}'.trim());
             continue;
           }
         }

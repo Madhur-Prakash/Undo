@@ -178,7 +178,7 @@ Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; Value
 
 [Run]
 ; Creates %LOCALAPPDATA%\Undo (settings, database, API token) if this is the first install.
-Filename: "{app}\backend\{#CliExe}"; Parameters: "init"; StatusMsg: "Preparing Undo's data folder..."; Flags: runhidden waituntilterminated
+Filename: "{app}\backend\{#CliExe}"; Parameters: "setup"; StatusMsg: "Preparing Undo's data folder..."; Flags: runhidden waituntilterminated
 ; Starts undo-daemon.exe at every sign-in through the per-user Run key (value "Undo"; no
 ; administrator rights needed), and starts it now. The same as `undo service install`.
 Filename: "{app}\backend\{#CliExe}"; Parameters: "service install"; StatusMsg: "Registering the Undo daemon to start at sign-in..."; Flags: runhidden waituntilterminated; Tasks: startup

@@ -44,7 +44,7 @@ Before you track anything, read [Choosing what to track](#choosing-what-to-track
 
 ## Choosing what to track
 
-* `undo track FOLDER` covers that folder and **everything below it**: all subfolders at any
+* `undo init FOLDER` covers that folder and **everything below it**: all subfolders at any
   depth, including ones created later.
 * Track the few top-level folders where your own work lives, such as a project folder,
   `Documents` or `/srv/data`.
@@ -106,7 +106,7 @@ and installs into `%LOCALAPPDATA%\Programs\Undo`. Keep the first two options tic
   it off under *Settings > Apps > Startup*.
 * *Add to PATH* adds `%LOCALAPPDATA%\Programs\Undo\backend` to your user `PATH`.
 
-Setup also creates the data directory (`undo init`), starts the daemon, and offers to open the
+Setup also creates the data directory (`undo setup`), starts the daemon, and offers to open the
 app.
 
 ### 2. Check the installation
@@ -115,7 +115,7 @@ Open a **new** terminal. Terminals that were already open still have the old `PA
 close and reopen VS Code. Then run:
 
 ```powershell
-undo --version            # e.g. undo 1.2.1
+undo --version            # e.g. undo 2.0.0
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
@@ -128,9 +128,9 @@ If `undo service status` says *not installed*, run `undo service install`.
 In the app: **Overview > Track folder**, then pick the folder. From a terminal:
 
 ```powershell
-undo track "C:\Users\you\Documents"
+undo init "C:\Users\you\Documents"
 cd C:\code\my-project
-undo track .              # the folder you are in
+undo init .              # the folder you are in
 undo roots                # what is tracked
 ```
 
@@ -343,16 +343,16 @@ cd undo-linux
 ./installer/install.sh --no-desktop
 ```
 
-* `install.sh` installs the `undo` command (with uv, else pipx, else pip), runs `undo init`
+* `install.sh` installs the `undo` command (with uv, else pipx, else pip), runs `undo setup`
   (step 3), and installs the systemd user service when one is available (step 5).
 * `--no-desktop` skips the desktop app, which a server does not need. `--no-service` skips the
   service.
 * Removing it later: `./installer/uninstall.sh` (add `--remove-data` to delete the history too).
 
-### 3. Initialise
+### 3. Set up
 
 ```sh
-undo init                 # creates ~/.local/share/undo: database, settings, API token
+undo setup                 # creates ~/.local/share/undo: database, settings, API token
 undo doctor               # checks permissions, disk space and the inotify limit
 ```
 
@@ -420,23 +420,23 @@ undo exclude list
 undo exclude add "dist/"                    # example: build output
 ```
 
-Then track the folder. With the daemon running, `track` returns at once and the daemon does the
+Then track the folder. With the daemon running, `undo init` returns at once and the daemon does the
 first scan in the background:
 
 ```sh
-undo track ~/myproject                      # or: cd ~/myproject && undo track .
+undo init ~/myproject                      # or: cd ~/myproject && undo init .
 undo roots
 undo status                                 # "reconciling yes" while the first scan runs
 ```
 
-Repeat `undo track` for each separate top-level folder. Do not track `~` itself.
+Repeat `undo init` for each separate top-level folder. Do not track `~` itself.
 
-* If the daemon is **not** running, `undo track` does the first scan in your terminal, and shows
+* If the daemon is **not** running, `undo init` does the first scan in your terminal, and shows
   nothing until it finishes. That can take minutes on large trees.
 * To return at once and let the daemon scan when it starts:
 
 ```sh
-undo track ~/myproject --no-scan
+undo init ~/myproject --no-scan
 ```
 
 ### 7. Verify
@@ -463,7 +463,7 @@ bash ~/undo/scripts/update_linux.sh --pull
 * It finds the checkout it lives in, and finds uv in `PATH` or `~/.local/bin`.
 * It detects how the daemon runs: the systemd **user** service, the **system** service (using
   `sudo` when you are not root), a plain `undo start`, or not running at all.
-* It stops the daemon, reinstalls with `--reinstall`, runs `undo init` to apply database
+* It stops the daemon, reinstalls with `--reinstall`, runs `undo setup` to apply database
   migrations and new default settings, restarts the daemon, and waits until it answers.
 * At the end it prints `undo status`, and warns if linger is off.
 
@@ -482,7 +482,7 @@ git pull
 systemctl --user stop undo
 uv tool install --force --reinstall --python 3.12 ./cli --with ./backend
 undo --version
-undo init
+undo setup
 systemctl --user daemon-reload
 systemctl --user start undo                 # system service: sudo systemctl restart undo
 undo status
@@ -515,7 +515,7 @@ systemctl --user kill -s KILL undo
 To stop tracking a folder and delete what was recorded for it:
 
 ```sh
-undo untrack /path/you/tracked --purge -y   # without --purge the history is kept
+undo deinit /path/you/tracked --purge -y   # without --purge the history is kept
 undo storage gc                             # frees the disk space
 ```
 
@@ -524,7 +524,7 @@ huge folder). Stop it, run the two commands, then start it again:
 
 ```sh
 systemctl --user stop undo
-undo untrack /path/you/tracked --purge -y
+undo deinit /path/you/tracked --purge -y
 undo storage gc
 systemctl --user start undo
 ```
@@ -561,11 +561,11 @@ tar xzf dist/undo-linux.tar.gz && cd undo-linux
 `install.sh`:
 
 * installs the `undo` command (uv, else pipx, else pip),
-* runs `undo init` and installs the systemd user service,
+* runs `undo setup` and installs the systemd user service,
 * copies the app to `~/.local/opt/undo`,
 * adds a menu entry, `~/.local/share/applications/undo-desktop.desktop`.
 
-Then raise the inotify limit (step 4 above) and track folders from the app or with `undo track`.
+Then raise the inotify limit (step 4 above) and track folders from the app or with `undo init`.
 
 * A `.desktop` file is how Linux desktops (GNOME, KDE, Xfce and others) list an application in
   their menu, launcher and search. It is the Linux equivalent of a Start-menu shortcut.
@@ -591,7 +591,7 @@ The app's folder picker uses `zenity` or `kdialog`, whichever is installed.
 ```sh
 git clone https://github.com/Madhur-Prakash/Undo.git && cd Undo
 uv sync --all-packages          # .venv with backend, CLI and dev tools (Python 3.12 via .python-version)
-uv run undo init
+uv run undo setup
 uv run undo --help
 ```
 
@@ -603,7 +603,7 @@ uv tool install --editable ./cli --with-editable ./backend    # = make install /
 
 Without uv: `python3.12 -m pip install --user ./backend ./cli`.
 
-Then run `undo track PATH` and `undo start`, and `make gui` (or `./make.sh gui`) to run the app
+Then run `undo init PATH` and `undo start`, and `make gui` (or `./make.sh gui`) to run the app
 with Flutter.
 
 * **Windows:** `undo service install` registers `pythonw -m undo_core.daemon` in the per-user Run

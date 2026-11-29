@@ -44,13 +44,13 @@ You need:
 
 ```sh
 git clone https://github.com/Madhur-Prakash/Undo.git && cd Undo
-make init            # or: ./make.sh init   (Git Bash / no make)   or: python scripts/dev.py init
+make setup            # or: ./make.sh setup   (Git Bash / no make)   or: python scripts/dev.py setup
 ```
 
-`make init`:
+`make setup`:
 
 * runs `uv sync --all-packages`, which creates `.venv` with the backend, CLI and dev tools;
-* initialises a **separate development data directory**, `.dev-home/`;
+* sets up a **separate development data directory**, `.dev-home/`;
 * runs `flutter pub get`.
 
 All `make` targets that run Undo use `UNDO_HOME=.dev-home`, so development never touches the
@@ -61,7 +61,7 @@ Every target works three ways: `make <target>`, `./make.sh <target>` (Git Bash o
 
 | Target | What it does |
 |---|---|
-| `init` | `uv sync`, initialise `.dev-home/`, `flutter pub get` |
+| `setup` | `uv sync`, set up `.dev-home/`, `flutter pub get` |
 | `backend` | Run the daemon in the foreground with logs on the console (`.dev-home`) |
 | `cli ARGS="…"` | Run `undo …` against `.dev-home`, e.g. `make cli ARGS="status"` |
 | `tui` | The terminal dashboard against `.dev-home` |
@@ -90,9 +90,9 @@ Without `make`, run the same things with an explicit data directory:
 
 ```sh
 export UNDO_HOME="$PWD/.dev-home"          # PowerShell: $env:UNDO_HOME = "$PWD\.dev-home"
-uv run undo init
+uv run undo setup
 uv run python -m undo_core.daemon --console-log
-uv run undo track ~/scratch
+uv run undo init ~/scratch
 ```
 
 Use a throwaway folder such as `~/scratch` while developing, not your real documents.
@@ -160,7 +160,7 @@ The script:
 * detects how the daemon runs: systemd user service, system service, `undo start`, or not
   running;
 * stops it and reinstalls;
-* applies migrations and new default settings (`undo init`);
+* applies migrations and new default settings (`undo setup`);
 * restarts the daemon, waits until it answers, and prints `undo status`.
 
 **`--editable`** installs the checkout itself rather than a copy. After that, Python edits on the

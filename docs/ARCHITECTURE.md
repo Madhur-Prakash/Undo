@@ -59,7 +59,7 @@ Inside the packages:
 
 * **Daemon ↔ clients.** The daemon binds the API to `127.0.0.1` (configurable loopback address;
   non-loopback requires `api.allow_remote`). Every route except `/api/v1/ping` requires
-  `Authorization: Bearer <token>`, the token being generated at `undo init` and stored in
+  `Authorization: Bearer <token>`, the token being generated at `undo setup` and stored in
   `<data>/api_token` with owner-only permissions (chmod 600 / icacls). The daemon writes
   `<data>/daemon.json` (pid, host, port) for discovery; clients ping it and read the token.
 * **CLI without a daemon.** `undo_cli.client.get_backend()` returns a `RemoteBackend` when a
@@ -70,8 +70,8 @@ Inside the packages:
   concurrently.
 * **GUI.** `Discovery` reads `daemon.json`/`api_token`. If no daemon answers and
   `daemon.autostart` is on, it starts one once. The installed app runs its bundled
-  `backend\undo-daemon.exe --init`, which creates the data directory on first use and opens no
-  console window. A development build runs `undo init` + `undo start` (`$UNDO_CLI`, else
+  `backend\undo-daemon.exe --setup`, which creates the data directory on first use and opens no
+  console window. A development build runs `undo setup` + `undo start` (`$UNDO_CLI`, else
   `undo` on `PATH`). A watchdog re-checks the connection every 15 s.
 * **Path arguments** are resolved to absolute paths by the client before they are sent, because
   the daemon has its own working directory.

@@ -41,7 +41,7 @@ def state(ctx: typer.Context) -> State:
 
 
 _HINTS: dict[type[UndoError], str] = {
-    NotInitializedError: "Run `undo init` to create the data directory.",
+    NotInitializedError: "Run `undo setup` to create the data directory.",
     LockedError: "Another Undo process holds the data directory. If it is the daemon, wait until it is ready.",
 }
 

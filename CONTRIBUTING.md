@@ -67,7 +67,7 @@ git switch -c fix-short-description
    own Undo history is never touched:
 
 ```sh
-make init            # or: ./make.sh init   (Git Bash)   or: python scripts/dev.py init
+make setup            # or: ./make.sh setup   (Git Bash)   or: python scripts/dev.py setup
 ```
 
 3. **Make the change.** How to run each part (daemon, CLI, TUI, app) is in

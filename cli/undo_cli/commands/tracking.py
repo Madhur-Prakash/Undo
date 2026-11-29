@@ -1,4 +1,4 @@
-"""track, untrack, roots, scan, skipped."""
+"""init, deinit, roots, scan, skipped."""
 
 from __future__ import annotations
 
@@ -12,14 +12,16 @@ from undo_cli.output import render
 
 
 def register(app: typer.Typer) -> None:
-    @app.command()
-    def track(
+    @app.command("init")
+    def init_root(
         ctx: typer.Context,
-        path: Path = typer.Argument(..., help="Directory to protect"),
+        path: Path = typer.Argument(
+            ..., help="Folder to start tracking (required; use . for the current folder)"
+        ),
         no_scan: bool = typer.Option(False, "--no-scan", help="Do not run the initial scan now"),
         json_out: bool = typer.Option(False, "--json"),
     ) -> None:
-        """Start tracking a directory (captures its current state)."""
+        """Start tracking a folder and everything below it (captures its current state)."""
         # Resolve here: the daemon has its own working directory, so "." or a relative path
         # sent as typed would name a different folder there.
         target = path.expanduser().resolve()
@@ -42,17 +44,17 @@ def register(app: typer.Typer) -> None:
                 "[dim]Start the daemon (`undo start`) for continuous monitoring.[/dim]"
             )
 
-    @app.command()
-    def untrack(
+    @app.command("deinit")
+    def deinit(
         ctx: typer.Context,
-        path: str = typer.Argument(..., help="Root path or id"),
+        path: str = typer.Argument(..., help="Tracked folder: path or id (see `undo roots`)"),
         purge: bool = typer.Option(
             False, "--purge", help="Also delete all recorded history of this root"
         ),
         yes: bool = typer.Option(False, "--yes", "-y", help="Do not ask for confirmation"),
         json_out: bool = typer.Option(False, "--json"),
     ) -> None:
-        """Stop tracking a directory. History is kept unless --purge is given."""
+        """Stop tracking a folder. Its history is kept unless --purge is given."""
         if purge and not yes:
             typer.confirm(
                 f"Delete ALL history for {path}? Stored data becomes eligible for garbage collection.",
@@ -75,7 +77,7 @@ def register(app: typer.Typer) -> None:
         if json_out:
             render.print_json(data)
         elif not data:
-            render.console.print("No roots tracked yet. Use [bold]undo track PATH[/bold].")
+            render.console.print("No roots tracked yet. Use [bold]undo init PATH[/bold].")
         else:
             render.console.print(render.roots_table(data))
 

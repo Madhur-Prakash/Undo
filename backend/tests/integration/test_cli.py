@@ -37,9 +37,9 @@ def test_full_cli_flow(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-
     write(work / "sub" / "data.csv", "a,b")
 
     assert cli("status", ok=False).exit_code == 3  # not initialised
-    cli("init")
+    cli("setup")
     cli("settings", "set", "capture.stable_seconds", "0")
-    tracked = _json(cli("track", str(work), "--json"))
+    tracked = _json(cli("init", str(work), "--json"))
     assert tracked["scan"]["new"] == 2  # type: ignore[index]
 
     write(work / "doc.txt", "v2")
@@ -108,7 +108,7 @@ def test_full_cli_flow(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-
     assert any(c["name"] == "database integrity" and c["ok"] for c in doctor)  # type: ignore[union-attr]
     roots = _json(cli("roots", "--json"))
     assert roots[0]["file_count"] == 2  # type: ignore[index]
-    cli("untrack", str(work))
+    cli("deinit", str(work))
     assert not _json(cli("roots", "--json"))[0]["enabled"]  # type: ignore[index]
     assert "undo" in cli("--version").output
 
@@ -118,9 +118,9 @@ def test_cli_sorting(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-de
     write(work / "b.txt", "xx")
     write(work / "a.txt", "xxxxxx")
     write(work / "c.txt", "x")
-    cli("init")
+    cli("setup")
     cli("settings", "set", "capture.stable_seconds", "0")
-    cli("track", str(work))
+    cli("init", str(work))
 
     def names(*args: str) -> list[str]:
         page = _json(cli("files", *args, "--json"))

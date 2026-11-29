@@ -142,7 +142,7 @@ cd undo-linux
 Then track a folder, and keep the service running after you log out:
 
 ```sh
-undo track ~/my-project
+undo init ~/my-project
 sudo loginctl enable-linger "$USER"
 ```
 
@@ -180,8 +180,8 @@ uv tool install --editable ./cli --with-editable ./backend     # or: make instal
 ## Quick start
 
 ```sh
-undo init                         # create the data directory, database and API token
-undo track ~/Documents            # start tracking a folder (captures its current state)
+undo setup                         # create the data directory, database and API token
+undo init ~/Documents            # start tracking a folder (captures its current state)
 undo start                        # start the background daemon
 undo status
 ```
@@ -228,7 +228,7 @@ make gui            # or ./make.sh gui    (flutter run -d windows|linux)
   * a development build uses the `undo` command (set `UNDO_CLI` if `undo` is not on `PATH`).
 * Every button calls the real backend.
 
-- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause, untrack), recent changes and snapshots
+- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause, stop tracking), recent changes and snapshots
 - **Files**: search live and deleted files, open a file's full history, restore or compare any version
 - **History**: chronological list of all changes; click for version details (hash, compression, restore, compare, preview)
 - **Snapshots**: create, compare two, restore (with preview), delete
@@ -325,7 +325,7 @@ Start at the **[documentation index](docs/README.md)**, which says where to look
 ## Development
 
 ```sh
-make init       # or ./make.sh init: uv sync, a separate .dev-home/ data directory, flutter pub get
+make setup       # or ./make.sh setup: uv sync, a separate .dev-home/ data directory, flutter pub get
 make backend    # run the daemon in the foreground against .dev-home/
 make test       # unit + integration (make test-stress for stress tests)
 make lint typecheck

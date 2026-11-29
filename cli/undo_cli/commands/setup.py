@@ -1,4 +1,4 @@
-"""init, config, doctor."""
+"""setup, config, doctor."""
 
 from __future__ import annotations
 
@@ -15,11 +15,14 @@ from undo_cli.output import render
 
 def register(app: typer.Typer) -> None:
     @app.command()
-    def init(
+    def setup(
         ctx: typer.Context,
         json_out: bool = typer.Option(False, "--json", help="Machine-readable output"),
     ) -> None:
-        """Create the data directory, database, settings and API token."""
+        """Set Undo up: create the data directory, database, settings and API token.
+
+        Safe to run again: it only applies pending upgrades. The installers run it for you.
+        """
         st = state(ctx)
         with handle_errors():
             context = UndoContext.open(st.data_dir, require_initialized=False)
@@ -35,12 +38,10 @@ def register(app: typer.Typer) -> None:
                 }
             )
             return
-        render.success(
-            ("Already initialised" if already else "Initialised") + f" in {st.paths.data_dir}"
-        )
+        render.success(("Already set up" if already else "Set up") + f" in {st.paths.data_dir}")
         if applied:
             render.console.print(f"[dim]Applied migrations: {', '.join(applied)}[/dim]")
-        render.console.print("Next: [bold]undo track PATH[/bold] then [bold]undo start[/bold]")
+        render.console.print("Next: [bold]undo init PATH[/bold] then [bold]undo start[/bold]")
 
     @app.command()
     def config(

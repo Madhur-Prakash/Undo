@@ -29,7 +29,7 @@ def _status_payload(ctx: typer.Context) -> dict:
     st = state(ctx)
     paths = st.paths
     if not paths.is_initialized():
-        raise NotInitializedError(f"Undo is not initialised in {paths.data_dir}")
+        raise NotInitializedError(f"Undo is not set up in {paths.data_dir}")
     found = discover(paths)
     backend: Backend
     if found:
@@ -56,7 +56,7 @@ def register(app: typer.Typer) -> None:
         st = state(ctx)
         with handle_errors():
             if not st.paths.is_initialized():
-                raise NotInitializedError(f"Undo is not initialised in {st.paths.data_dir}")
+                raise NotInitializedError(f"Undo is not set up in {st.paths.data_dir}")
             if foreground:
                 render.console.print(
                     f"Running daemon in the foreground for {st.paths.data_dir} (Ctrl+C to stop)"

@@ -28,7 +28,7 @@ else
 fi
 
 export PATH="$HOME/.local/bin:$PATH"
-undo init
+undo setup
 
 if [ "$SERVICE" = 1 ]; then
   if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
@@ -47,4 +47,4 @@ if [ "$DESKTOP" = 1 ] && [ -d "$RELEASE/desktop" ]; then
     "$HERE/undo-desktop.desktop" > "$HOME/.local/share/applications/undo-desktop.desktop"
   echo "Desktop app installed to $TARGET"
 fi
-echo "Done. Track a folder with: undo track ~/Documents"
+echo "Done. Track a folder with: undo init ~/Documents"

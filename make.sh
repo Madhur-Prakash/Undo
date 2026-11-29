@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Same targets as the Makefile, for shells without make (Git Bash on Windows, minimal Linux):
-#   ./make.sh <target> [args]      e.g.  ./make.sh init   ./make.sh test   ./make.sh cli status
+#   ./make.sh <target> [args]      e.g.  ./make.sh setup  ./make.sh test   ./make.sh cli status
 # Every target delegates to scripts/dev.py.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TARGETS="init install dev backend cli tui gui test test-unit test-integration test-stress lint format typecheck build clean docs"
+TARGETS="setup install dev backend cli tui gui test test-unit test-integration test-stress lint format typecheck build clean docs"
 target="${1:-help}"
 [ $# -gt 0 ] && shift
 
@@ -24,7 +24,7 @@ done
 [ -n "$PY" ] || { echo "Python not found on PATH" >&2; exit 1; }
 
 if [ "$target" = "dev" ]; then
-  "$PY" scripts/dev.py init
+  "$PY" scripts/dev.py setup
   target="backend"
 fi
 exec "$PY" scripts/dev.py "$target" "$@"

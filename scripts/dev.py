@@ -2,7 +2,7 @@
 
     python scripts/dev.py <task> [args...]
 
-Tasks: init install backend cli tui gui test test-unit test-integration test-stress
+Tasks: setup install backend cli tui gui test test-unit test-integration test-stress
        lint format typecheck build clean docs
 """
 
@@ -37,9 +37,9 @@ def dev_env() -> dict[str, str]:
     return {"UNDO_HOME": os.environ.get("UNDO_HOME", str(DEV_HOME))}
 
 
-def task_init() -> None:
+def task_setup() -> None:
     uv("sync", "--all-packages")
-    uv("run", "undo", "init", env=dev_env())
+    uv("run", "undo", "setup", env=dev_env())
     if shutil.which("flutter"):
         run("flutter", "pub", "get", cwd=GUI)
     else:
@@ -60,7 +60,7 @@ def task_install() -> None:
 
 
 def task_backend() -> None:
-    uv("run", "undo", "init", env=dev_env())
+    uv("run", "undo", "setup", env=dev_env())
     uv("run", "python", "-m", "undo_core.daemon", "--console-log", env=dev_env())
 
 

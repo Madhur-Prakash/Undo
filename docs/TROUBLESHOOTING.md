@@ -54,13 +54,13 @@ source ~/.bashrc
 undo --version
 ```
 
-### `Undo is not initialised`
+### `Undo is not set up`
 
 * **Cause:** no data directory yet, or `--data-dir` / `UNDO_HOME` points somewhere else.
 * **Fix:**
 
 ```sh
-undo init
+undo setup
 undo config        # shows which data directory is used
 ```
 
@@ -202,22 +202,22 @@ undo status
 
 ## Tracking
 
-### `undo track .` tracked your home folder, or said *"Cannot track Undo's own data directory"*
+### `undo init .` tracked your home folder, or said *"Cannot track Undo's own data directory"*
 
 * **Cause:** older builds sent `.` as typed, and the daemon resolved it from its own working
   directory.
 * **Fix:** update Undo, or pass a full path:
 
 ```sh
-undo track ~/project                 # Linux
-undo track "$PWD"                    # PowerShell or bash: the current folder
+undo init ~/project                 # Linux
+undo init "$PWD"                    # PowerShell or bash: the current folder
 ```
 
 * **Remove the wrong folder** and free its space:
 
 ```sh
 undo roots                           # find the wrong path
-undo untrack /home/you --purge -y    # replace with that path
+undo deinit /home/you --purge -y    # replace with that path
 undo storage gc
 ```
 
@@ -227,7 +227,7 @@ undo storage gc
 * **Fix:** choose the folder that holds your files, for example:
 
 ```powershell
-undo track "$env:USERPROFILE\Documents"
+undo init "$env:USERPROFILE\Documents"
 ```
 
 ### *"… is inside tracked root …"* or *"… contains tracked root …"*
@@ -237,10 +237,10 @@ undo track "$env:USERPROFILE\Documents"
 
 ```sh
 undo roots
-undo untrack /path/to/inner/folder
+undo deinit /path/to/inner/folder
 ```
 
-### `undo track` shows *"Tracking …"* for a long time
+### `undo init` shows *"Tracking …"* for a long time
 
 * **Cause:** with no daemon running, the first scan happens in your terminal and prints nothing
   until it ends. Large trees take minutes.
@@ -256,7 +256,7 @@ undo status                          # "reconciling yes", counts going up
 * **Next time**, skip the scan in the terminal:
 
 ```sh
-undo track ~/project --no-scan
+undo init ~/project --no-scan
 ```
 
 ### The first scan is huge
@@ -391,7 +391,7 @@ undo exclude list
 
 ### *stored* is larger than *original* in `undo status`
 
-* **Cause:** removed history (`untrack --purge`, retention) only frees space after garbage
+* **Cause:** removed history (`undo deinit --purge`, retention) only frees space after garbage
   collection.
 * **Fix:**
 
@@ -579,14 +579,14 @@ undo restart
 # Linux
 systemctl --user stop undo
 rm -rf ~/.local/share/undo
-undo init
+undo setup
 ```
 
 ```powershell
 # Windows (PowerShell)
 undo stop
 Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Undo"
-undo init
+undo setup
 ```
 
 ---

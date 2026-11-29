@@ -46,17 +46,17 @@ More: [Recovery › Comparing and resolving conflicts](../../docs/RECOVERY.md#co
 1. It reads `daemon.json` and `api_token` from the data directory: `%LOCALAPPDATA%\Undo` on
    Windows, `~/.local/share/undo` on Linux, or `UNDO_HOME` if set.
 2. If no daemon answers and `daemon.autostart` is on (the default), it starts one:
-   * installed with the Windows installer: `backend\undo-daemon.exe --init` next to `Undo.exe`
-     (no console window; `--init` creates the data directory on first run);
-   * otherwise: `undo init` and `undo start`, using `UNDO_CLI` if set, else `undo` on `PATH`.
+   * installed with the Windows installer: `backend\undo-daemon.exe --setup` next to `Undo.exe`
+     (no console window; `--setup` creates the data directory on first run);
+   * otherwise: `undo setup` and `undo start`, using `UNDO_CLI` if set, else `undo` on `PATH`.
 
 ## Run and build
 
 Run it in development from the repository root. The daemon comes from the `undo` command, so
-initialise first:
+set it up first:
 
 ```sh
-make init
+make setup
 make gui            # or: ./make.sh gui   (flutter run -d windows / -d linux)
 ```
 

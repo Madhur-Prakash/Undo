@@ -294,7 +294,7 @@ class DaemonManager:
     def run(self) -> int:
         if not self.paths.is_initialized():
             raise NotInitializedError(
-                f"Undo is not initialised in {self.paths.data_dir}; run `undo init`"
+                f"Undo is not set up in {self.paths.data_dir}; run `undo setup`"
             )
         self.lock.acquire(purpose="daemon")
         try:
@@ -352,13 +352,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--console-log", action="store_true", help="Also log to stderr")
     parser.add_argument(
-        "--init",
+        "--setup",
         action="store_true",
-        help="Initialise the data directory first if it is not initialised yet",
+        help="Set up the data directory first if it is not set up yet",
     )
     args = parser.parse_args(argv)
     try:
-        if args.init:
+        if args.setup:
             from undo_core.context import UndoContext
 
             ctx = UndoContext.open(args.data_dir, require_initialized=False)

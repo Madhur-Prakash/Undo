@@ -1,4 +1,4 @@
-"""Tracked roots: add, scan, enable/disable, untrack."""
+"""Tracked roots: add, scan, enable/disable, deinit."""
 
 from __future__ import annotations
 
@@ -24,20 +24,20 @@ class RootsPane(DataPane):
         ("a", "add", "Add root"),
         ("s", "scan", "Scan"),
         ("e", "toggle_root", "Enable/disable"),
-        ("x", "untrack", "Untrack"),
+        ("x", "deinit", "Deinit"),
         ("f", "forget", "Delete history"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Label(
-            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e enable/disable · x untrack[/dim]"
+            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e enable/disable · x deinit (stop tracking)[/dim]"
         )
         with Horizontal():
             yield Button("Add", id="add", variant="primary")
             yield Button("Scan", id="scan")
             yield Button("Deep scan", id="deep")
             yield Button("Enable/disable", id="toggle")
-            yield Button("Untrack", id="untrack", variant="error")
+            yield Button("Deinit", id="deinit", variant="error")
         yield DataTable(id="roots", cursor_type="row", zebra_stripes=True)
 
     def on_mount(self) -> None:
@@ -79,7 +79,7 @@ class RootsPane(DataPane):
             "scan": self.action_scan,
             "deep": lambda: self.action_scan(True),
             "toggle": self.action_toggle_root,
-            "untrack": self.action_untrack,
+            "deinit": self.action_deinit,
         }.get(event.button.id or "")
         if handler:
             handler()
@@ -105,7 +105,7 @@ class RootsPane(DataPane):
         if root:
             self.run_op("set_root_enabled", "Updated", ref=root["id"], enabled=not root["enabled"])
 
-    def action_untrack(self) -> None:
+    def action_deinit(self) -> None:
         root = self._selected()
         if not root:
             return
@@ -119,7 +119,7 @@ class RootsPane(DataPane):
         self.app.push_screen(
             ConfirmModal(
                 f"Stop monitoring {root['path']}?\nIts history is kept and can still be restored.",
-                "Untrack",
+                "Deinit",
             ),
             done,
         )

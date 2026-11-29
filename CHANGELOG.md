@@ -5,6 +5,35 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-11-29
+
+Clearer command names. **Breaking:** scripts that use the old names must be updated.
+
+### Changed
+
+| Before | Now | What it does |
+|---|---|---|
+| `undo init` | `undo setup` | Set Undo up: data directory, database, settings, API token |
+| `undo track PATH` | `undo init PATH` | Start tracking a folder |
+| `undo untrack PATH` | `undo deinit PATH` | Stop tracking a folder (`--purge` deletes its history) |
+
+- The old names are **removed**: `undo track` and `undo untrack` now give *No such command*.
+- `undo init` always needs a folder (`undo init .` for the current one). An old script that
+  still runs plain `undo init` fails instead of tracking whatever folder it runs in.
+- The Windows installer, `install.sh`, the update scripts and the desktop app run `undo setup`.
+- The daemon's start-up flag is now `undo-daemon --setup` (was `--init`).
+- TUI: on *Roots*, `x` is now **Deinit** (stop tracking; history kept).
+- App: the tooltip of the "stop tracking and delete its history" button names
+  `undo deinit --purge`.
+- Messages say "not set up" (run `undo setup`) instead of "not initialised".
+- Development: `make setup`, `./make.sh setup`, `python scripts/dev.py setup` (was `init`).
+
+### Updating
+
+- Windows: install `Undo-Setup-2.0.0.exe` as usual; it runs `undo setup` for you.
+- Linux: run the update script or reinstall.
+- Then replace `init`, `track` and `untrack` in your own scripts and aliases.
+
 ## [1.2.1] - 2026-11-26
 
 ### Fixed
@@ -271,6 +300,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.0.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.0.0...v1.1.0

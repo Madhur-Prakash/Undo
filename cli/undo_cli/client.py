@@ -243,9 +243,7 @@ class RemoteBackend(Backend):
 def get_backend(data_dir: str | None = None, *, local_only: bool = False) -> Backend:
     paths = UndoPaths.resolve(data_dir)
     if not paths.is_initialized():
-        raise E.NotInitializedError(
-            f"Undo is not initialised in {paths.data_dir}. Run `undo init`."
-        )
+        raise E.NotInitializedError(f"Undo is not set up in {paths.data_dir}. Run `undo setup`.")
     if not local_only:
         found = discover(paths)
         if found:

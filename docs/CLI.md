@@ -19,7 +19,7 @@ Every `undo` command, option and setting. For step-by-step recipes see
 | 0 | success |
 | 1 | general error / failures during the operation |
 | 2 | invalid input (bad option, invalid setting value) |
-| 3 | not initialised (`undo init`) |
+| 3 | not set up yet (`undo setup`) |
 | 4 | not found |
 | 5 | conflict (e.g. restore destination exists; nothing was overwritten) |
 | 6 | data directory locked by another process |
@@ -28,11 +28,11 @@ Every `undo` command, option and setting. For step-by-step recipes see
 | 9 | API authentication failed |
 | 130 | interrupted |
 
-## Initialisation
+## Setup
 
 | Command | Description |
 |---|---|
-| `undo init` | Create data directory, settings, database (migrations) and API token. Idempotent. |
+| `undo setup` | Create data directory, settings, database (migrations) and API token. Idempotent. |
 | `undo config [--path] [--json]` | Show data/settings/log locations, daemon URL, autostart state. |
 | `undo doctor [--json]` | Health checks; exit 1 on errors (details below). |
 
@@ -40,15 +40,15 @@ Every `undo` command, option and setting. For step-by-step recipes see
 
 | Command | Description |
 |---|---|
-| `undo track PATH [--no-scan]` | Track a folder and everything below it (details below). |
-| `undo untrack PATH\|ID [--purge] [-y]` | Stop monitoring; history kept. `--purge` deletes the root's history (data reclaimed by `gc`). |
+| `undo init PATH [--no-scan]` | Track a folder and everything below it (details below). |
+| `undo deinit PATH\|ID [--purge] [-y]` | Stop monitoring; history kept. `--purge` deletes the root's history (data reclaimed by `gc`). |
 | `undo roots` | List roots with file/version counts, last scan and monitoring mode. |
 | `undo scan [PATH\|ID] [--deep]` | Reconcile now (all roots, one root, or a sub-directory). `--deep` re-hashes every file. |
 | `undo skipped [--root R] [-n N]` | Files not captured, and why. |
 
 **Details:**
 
-* `undo track`:
+* `undo init`:
   * relative paths such as `.` are resolved first;
   * overlapping folders, the data directory and (installed builds) Undo's program folder are
     refused;
@@ -243,7 +243,7 @@ are added once on upgrade; a default you removed never comes back.
 **Roots**
 
 * `a` add · `s` scan · `e` enable/disable
-* `x` untrack (history kept)
+* `x` deinit: stop tracking (history kept)
 * `f` delete history of the folder or a subfolder (all, or older than e.g. `30d`)
 
 **Files**

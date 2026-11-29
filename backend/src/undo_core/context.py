@@ -52,7 +52,7 @@ class UndoContext:
         paths = UndoPaths.resolve(data_dir)
         if require_initialized and not paths.is_initialized():
             raise NotInitializedError(
-                f"Undo is not initialised in {paths.data_dir}. Run `undo init` first."
+                f"Undo is not set up in {paths.data_dir}. Run `undo setup` first."
             )
         ctx = cls(paths)
         if paths.is_initialized():

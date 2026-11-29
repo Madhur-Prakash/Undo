@@ -76,7 +76,7 @@ if [ "$MODE" = dev ]; then
   uv tool install --force --reinstall --python 3.12 "$REPO/cli" --with "$REPO/backend"
   hash -r
   undo --version
-  undo init >/dev/null
+  undo setup >/dev/null
   step "Registering autostart and starting the daemon"
   undo service install
   undo status || true

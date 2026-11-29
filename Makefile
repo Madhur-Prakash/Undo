@@ -4,20 +4,20 @@
 PY ?= python
 DEV = $(PY) scripts/dev.py
 
-.PHONY: help init install dev backend cli tui gui test test-unit test-integration test-stress \
+.PHONY: help setup install dev backend cli tui gui test test-unit test-integration test-stress \
         lint format typecheck build clean docs
 
 help:
-	@echo "Targets: init install dev backend cli tui gui test test-unit test-integration"
+	@echo "Targets: setup install dev backend cli tui gui test test-unit test-integration"
 	@echo "         test-stress lint format typecheck build clean docs"
 
-init:             ## uv sync, initialise a dev data dir (.dev-home), flutter pub get
-	$(DEV) init
+setup:            ## uv sync, set up a dev data dir (.dev-home), flutter pub get
+	$(DEV) setup
 
 install:          ## install the `undo` command for this user (uv tool, editable)
 	$(DEV) install
 
-dev: init         ## initialise and run the daemon in the foreground with the dev data dir
+dev: setup        ## set up and run the daemon in the foreground with the dev data dir
 	$(DEV) backend
 
 backend:          ## run the daemon in the foreground (UNDO_HOME=.dev-home unless set)

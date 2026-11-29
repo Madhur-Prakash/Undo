@@ -248,7 +248,7 @@ class UndoService:
                     raise ConflictError(f"{target} is inside tracked root {existing.absolute_path}")
                 if is_within(existing.absolute_path, target):
                     raise ConflictError(
-                        f"{target} contains tracked root {existing.absolute_path}; untrack it first"
+                        f"{target} contains tracked root {existing.absolute_path}; deinit it first"
                     )
             root = Root(
                 absolute_path=str(target),

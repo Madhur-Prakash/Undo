@@ -172,7 +172,7 @@ def test_cli_uses_daemon_when_running(daemon: RunningDaemon, tmp_path: Path) -> 
     write(root / "f.txt", "hello")
     runner = CliRunner()
     base = ["--data-dir", str(daemon.manager.paths.data_dir)]
-    r = runner.invoke(app, [*base, "track", str(root), "--json"])
+    r = runner.invoke(app, [*base, "init", str(root), "--json"])
     assert r.exit_code == 0, r.output
     r = runner.invoke(app, [*base, "status", "--json"])
     assert r.exit_code == 0 and '"daemon_running": true' in r.output

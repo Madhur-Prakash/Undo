@@ -87,7 +87,7 @@ hash -r
 undo --version
 
 # Apply schema migrations and new default settings before the daemon starts.
-undo init >/dev/null
+undo setup >/dev/null
 
 # ------------------------------------------------------------------------- 4. restart
 started=0

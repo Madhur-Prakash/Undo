@@ -43,7 +43,7 @@ class ConnectionNotifier extends Notifier<DaemonConnection> {
     state = DaemonConnection(ConnectionPhase.offline,
         message: Discovery.isInitialized()
             ? 'The Undo daemon is not running.'
-            : 'Undo is not initialised on this computer yet.');
+            : 'Undo is not set up on this computer yet.');
   }
 
   Future<void> startDaemon() async {
