@@ -666,3 +666,33 @@ class MergeWriteResult {
   final String? note;
 }
 
+
+/// A file that was not captured, and why (`undo skipped`).
+class SkipInfo {
+  SkipInfo.fromJson(Map<String, dynamic> j)
+      : rootId = _i(j['root_id']),
+        relativePath = j['relative_path'] as String,
+        reason = j['reason'] as String,
+        detail = j['detail'] as String?,
+        lastSeen = _dt(j['last_seen']),
+        count = _i(j['count']);
+  final int rootId;
+  final String relativePath;
+  final String reason;
+  final String? detail;
+  final DateTime? lastSeen;
+  final int count;
+}
+
+/// One health check (`undo doctor`).
+class DoctorCheck {
+  DoctorCheck.fromJson(Map<String, dynamic> j)
+      : name = j['name'] as String,
+        ok = j['ok'] as bool? ?? false,
+        severity = j['severity'] as String? ?? 'info',
+        detail = j['detail'] as String? ?? '';
+  final String name;
+  final bool ok;
+  final String severity; // info | warning | error
+  final String detail;
+}

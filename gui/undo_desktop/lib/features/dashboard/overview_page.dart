@@ -10,6 +10,7 @@ import '../../shared/widgets.dart';
 import '../history/forget_dialog.dart';
 import '../history/version_details_dialog.dart';
 import '../restore/merge_editor.dart';
+import 'skipped_dialog.dart';
 import '../restore/rollback_dialog.dart';
 
 class OverviewPage extends ConsumerWidget {
@@ -65,12 +66,12 @@ class OverviewPage extends ConsumerWidget {
   }
 }
 
-class _StatsGrid extends StatelessWidget {
+class _StatsGrid extends ConsumerWidget {
   const _StatsGrid({required this.status});
   final StatusInfo status;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final saved = (status.logicalBytes - status.storedBytes).clamp(0, 1 << 62);
     final cards = [
       StatCard(
@@ -95,8 +96,9 @@ class _StatsGrid extends StatelessWidget {
       StatCard(
         label: 'Skipped files',
         value: '${status.skippedCount}',
-        note: 'excluded, too large or unreadable',
+        note: 'excluded, too large or unreadable · click for the list',
         icon: Icons.block,
+        onTap: () => showSkippedDialog(context, ref.read(apiProvider), roots: ref.read(rootsProvider).value ?? const []),
       ),
     ];
     return LayoutBuilder(builder: (context, c) {
@@ -218,6 +220,11 @@ class _RootsCard extends ConsumerWidget {
                     await runAction(context, () => api.setRootEnabled(r.id, !r.enabled));
                     refreshAll(ref);
                   },
+                ),
+                IconButton(
+                  tooltip: 'Skipped files: not captured, and why (undo skipped)',
+                  icon: const Icon(Icons.block),
+                  onPressed: () => showSkippedDialog(context, api, root: r),
                 ),
                 IconButton(
                   tooltip: 'Delete history of this folder or a subfolder (all, or only old versions)',

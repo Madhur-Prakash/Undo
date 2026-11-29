@@ -224,6 +224,16 @@ class UndoApi {
   Future<RetentionReport> retention({required bool dryRun}) async =>
       RetentionReport.fromJson(_m(await _req<Object>('POST', '/storage/retention', body: {'dry_run': dryRun})));
 
+  /// Health checks, like `undo doctor`.
+  Future<List<DoctorCheck>> doctor() async =>
+      _l(await _req<Object>('GET', '/doctor')).map(DoctorCheck.fromJson).toList();
+
+  /// Files not captured, and why, like `undo skipped [--root ID]`.
+  Future<List<SkipInfo>> skippedFiles({int? rootId, int limit = 1000}) async =>
+      _l(await _req<Object>('GET', '/files/skipped', query: {'root_id': rootId, 'limit': limit}))
+          .map(SkipInfo.fromJson)
+          .toList();
+
   // ----------------------------------------------------------------- settings
   Future<Map<String, dynamic>> settings() async => _m(await _req<Object>('GET', '/settings'));
   Future<Map<String, dynamic>> updateSettings(Map<String, dynamic> values) async =>

@@ -74,3 +74,35 @@ def test_tui_tabs_and_file_history(service: UndoService, tracked: RootRef) -> No
 
     asyncio.run(scenario())
     assert Path(data_dir).exists()
+
+
+def test_tui_checks_and_skipped_files(service: UndoService, tracked: RootRef) -> None:
+    """The TUI has `undo doctor` (Storage: Checks) and `undo skipped` (Roots: k), like the app."""
+    from textual.widgets import Static
+    from undo_cli.tui.screens.history import TextModal
+
+    write(tracked.path / "a.txt", "x")
+    service.scan()
+    data_dir = str(service.ctx.paths.data_dir)
+
+    async def scenario() -> None:
+        app = UndoTUI(State(data_dir=data_dir, local_only=True))
+        async with app.run_test(size=(160, 50)) as pilot:
+            await pilot.pause(0.5)
+            await pilot.press("6")
+            await pilot.pause(0.4)
+            await pilot.click("#pane-storage #doctor")
+            await pilot.pause(1.5)
+            result = app.query_one("#pane-storage").query_one("#result", Static)
+            assert "database integrity" in str(result.render())
+            await pilot.press("2")
+            await pilot.pause(0.6)
+            app.query_one("#pane-roots").query_one(DataTable).focus()
+            await pilot.press("k")
+            await pilot.pause(0.8)
+            assert isinstance(app.screen, TextModal)
+            assert "Skipped files in" in app.screen.title_text
+            await pilot.press("escape")
+            await pilot.press("q")
+
+    asyncio.run(scenario())

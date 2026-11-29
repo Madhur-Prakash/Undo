@@ -19,11 +19,12 @@ contents itself; every action goes through the daemon's local API (`127.0.0.1`, 
 | Files | Find a file and open its history |
 | History | Recent changes in all tracked folders |
 | Snapshots | Create, compare, restore and delete named snapshots of a folder |
-| Storage | Usage, verify, retention, garbage collection |
+| Storage | Usage, verify, retention, garbage collection, health checks (`undo doctor`) |
 | Settings | Every setting the CLI can change |
 
 **On a tracked folder** (*Overview*): roll back to a point in time, delete history, pause or resume
-(`undo pause` / `undo resume`), scan now, remove it from Undo with its history (`undo deinit`).
+(`undo pause` / `undo resume`), scan now, see skipped files and why (`undo skipped`), remove it
+from Undo with its history (`undo deinit`).
 
 **On a file** (its history): restore a version, compare two versions, compare a version with the
 file on disk, delete a version or the file's older history.

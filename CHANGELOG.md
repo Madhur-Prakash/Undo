@@ -34,6 +34,10 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
   (which only paused) is gone.
 - App: the pause/resume and remove buttons' tooltips name `undo pause`, `undo resume` and
   `undo deinit`.
+- Health checks and skipped files are in all three now (before: CLI only):
+  - `undo doctor`: app *Storage* › *Run checks*; TUI *Storage* › *Checks*.
+  - `undo skipped`: app *Skipped files* card (all folders) and a folder's block icon; TUI
+    *Roots* › `k`.
 - Messages say "not set up" (run `undo setup`) instead of "not initialised".
 - Development: `make setup`, `./make.sh setup`, `python scripts/dev.py setup` (was `init`).
 

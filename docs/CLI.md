@@ -95,6 +95,7 @@ The same actions everywhere:
 | Pause | pause icon | `e` | `undo pause PATH` |
 | Resume | play icon | `e` | `undo resume PATH` |
 | Delete history (all, or older than a date) | broom icon | `f` | `undo forget PATH` |
+| Skipped files, and why | block icon (all folders: *Skipped files* card) | `k` | `undo skipped [--root PATH]` |
 | Remove from Undo | ⊖ icon | `X` | `undo deinit PATH` |
 
 ```sh
@@ -290,6 +291,7 @@ are added once on upgrade; a default you removed never comes back.
 * `a` add · `s` scan · `e` pause / resume
 * `X` remove from Undo (deinit: deletes its history; asks first)
 * `f` delete history of the folder or a subfolder (all, or older than e.g. `30d`)
+* `k` skipped files: not captured, and why (`undo skipped --root`)
 
 **Files**
 
@@ -324,7 +326,8 @@ are added once on upgrade; a default you removed never comes back.
 
 **Storage**
 
-* buttons: Verify · GC preview · Run GC · Retention preview · Apply retention
+* buttons: Verify · GC preview · Run GC · Retention preview · Apply retention · Checks
+  (`undo doctor`)
 
 Restores always show a **Preview** first, and replacing existing files needs the *Overwrite* tick.
 

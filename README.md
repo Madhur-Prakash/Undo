@@ -181,7 +181,7 @@ uv tool install --editable ./cli --with-editable ./backend     # or: make instal
 
 ```sh
 undo setup                         # create the data directory, database and API token
-undo init ~/Documents            # start tracking a folder (captures its current state)
+undo init ~/Documents             # start tracking a folder (captures its current state)
 undo start                        # start the background daemon
 undo status
 ```
@@ -206,6 +206,9 @@ undo storage stats
 undo storage verify
 undo storage gc --dry-run
 undo exclude add "*.iso"
+undo pause ~/Documents                          # stop recording; history kept
+undo resume ~/Documents                         # record again (rescans first)
+undo deinit ~/Documents                         # remove from Undo and delete its history
 undo settings set capture.max_file_size 2GB
 undo history notes.txt --json                    # machine-readable output
 undo tui                                         # interactive dashboard

@@ -1,9 +1,10 @@
-"""Storage statistics, verification and garbage collection."""
+"""Storage statistics, verification, garbage collection and health checks (doctor)."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from rich.markup import escape
 from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal, VerticalScroll
@@ -27,6 +28,7 @@ class StoragePane(DataPane):
             yield Button("Run GC", id="gc", variant="warning")
             yield Button("Retention preview", id="retention")
             yield Button("Apply retention", id="retention-apply", variant="error")
+            yield Button("Checks", id="doctor")
         with VerticalScroll():
             yield Static(id="stats")
             yield Static(id="result")
@@ -47,6 +49,8 @@ class StoragePane(DataPane):
             self.run("garbage_collect", dry_run=True)
         elif bid == "retention":
             self.run("apply_retention", dry_run=True)
+        elif bid == "doctor":
+            self.run("doctor")
         elif bid == "retention-apply":
 
             def apply(ok: bool | None) -> None:
@@ -100,7 +104,14 @@ class StoragePane(DataPane):
         except UndoError as exc:
             self.app.call_from_thread(self.app.notify, exc.message, severity="error")
             return
-        if op == "verify_storage":
+        if op == "doctor":  # same checks as `undo doctor`
+            marks = {"warning": "[yellow]warn[/yellow]", "error": "[bold red]FAIL[/bold red]"}
+            text = "[bold]Checks[/bold]\n" + "\n".join(
+                f"{'[green]ok[/green]' if c['ok'] else marks.get(c['severity'], '[yellow]warn[/yellow]')}  "
+                f"{escape(c['name'])}: [dim]{escape(c['detail'])}[/dim]"
+                for c in r
+            )
+        elif op == "verify_storage":
             text = (
                 f"[bold]Verification[/bold]: {'[green]healthy[/green]' if r['healthy'] else '[red]problems found[/red]'}\n"
                 f"checked {r['checked_blobs']} blobs, {r['checked_chunks']} chunks · missing {len(r['missing'])} · "

@@ -114,18 +114,22 @@ class PageHeader extends StatelessWidget {
 }
 
 class StatCard extends StatelessWidget {
-  const StatCard({super.key, required this.label, required this.value, this.note, this.icon, this.color});
+  const StatCard({super.key, required this.label, required this.value, this.note, this.icon, this.color, this.onTap});
   final String label;
   final String value;
   final String? note;
   final IconData? icon;
   final Color? color;
+  final VoidCallback? onTap; // when set, the card opens details on click
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
@@ -140,6 +144,7 @@ class StatCard extends StatelessWidget {
           Text(value, style: theme.textTheme.headlineSmall?.copyWith(color: color)),
           if (note != null) Text(note!, style: theme.textTheme.bodySmall),
         ]),
+        ),
       ),
     );
   }

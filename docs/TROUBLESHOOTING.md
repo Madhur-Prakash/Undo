@@ -13,6 +13,10 @@ undo doctor        # checks permissions, database, disk space, token, inotify li
 undo logs -n 200   # the daemon's log, pretty-printed
 ```
 
+* `undo doctor` is also *Storage* › *Run checks* in the app, and *Storage* › *Checks* in the TUI.
+* `undo skipped` is also the *Skipped files* card or a folder's block icon in the app, and
+  *Roots* › `k` in the TUI.
+
 **On this page:**
 
 * [Installing and starting](#installing-and-starting)

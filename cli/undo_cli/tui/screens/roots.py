@@ -1,10 +1,12 @@
-"""Tracked roots: add, scan, pause/resume, delete history, remove (deinit)."""
+"""Tracked roots: add, scan, pause/resume, skipped files, delete history, remove (deinit)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
+from rich.table import Table
+from rich.text import Text
 from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal
@@ -27,17 +29,19 @@ class RootsPane(DataPane):
         ("e", "toggle_root", "Pause/resume"),
         ("X", "deinit", "Remove (deinit)"),
         ("f", "forget", "Delete history"),
+        ("k", "skipped", "Skipped files"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Label(
-            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e pause/resume · f delete history · X remove (deinit)[/dim]"
+            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e pause/resume · f delete history · k skipped files · X remove (deinit)[/dim]"
         )
         with Horizontal():
             yield Button("Add", id="add", variant="primary")
             yield Button("Scan", id="scan")
             yield Button("Deep scan", id="deep")
             yield Button("Pause/resume", id="toggle")
+            yield Button("Skipped files", id="skipped")
             yield Button("Remove", id="deinit", variant="error")
         yield DataTable(id="roots", cursor_type="row", zebra_stripes=True)
 
@@ -80,6 +84,7 @@ class RootsPane(DataPane):
             "scan": self.action_scan,
             "deep": lambda: self.action_scan(True),
             "toggle": self.action_toggle_root,
+            "skipped": self.action_skipped,
             "deinit": self.action_deinit,
         }.get(event.button.id or "")
         if handler:
@@ -148,6 +153,40 @@ class RootsPane(DataPane):
                 ask_path=True,
                 on_done=lambda _r: self.reload(),
             )
+
+    def action_skipped(self) -> None:
+        root = self._selected()
+        if root:
+            self.fetch_skipped(root)
+
+    @work(thread=True, group="roots-skipped")
+    def fetch_skipped(self, root: dict[str, Any]) -> None:
+        """Files of this root that were not captured, and why (like `undo skipped --root`)."""
+        try:
+            items = self.backend.call("skipped_files", root_id=root["id"], limit=1000)
+        except UndoError as exc:
+            self.app.call_from_thread(self.app.notify, exc.message, severity="error")
+            return
+        body: Any
+        if items:
+            body = Table(expand=True)
+            for col in ("Path", "Reason", "Detail", "Last seen", "Count"):
+                body.add_column(col, overflow="fold")
+            for s in items:
+                body.add_row(  # Text: a "[" in a file name is not markup
+                    Text(s["relative_path"]),
+                    Text(s["reason"]),
+                    Text(s.get("detail") or ""),
+                    when(s["last_seen"]),
+                    str(s["count"]),
+                )
+        else:
+            body = "Nothing skipped: every file in this folder was captured or excluded on purpose."
+        from undo_cli.tui.screens.history import TextModal
+
+        self.app.call_from_thread(
+            self.app.push_screen, TextModal(f"Skipped files in {root['path']}", body)
+        )
 
     @work(thread=True, group="roots-op")
     def run_op(self, op: str, message: str, **kwargs: Any) -> None:

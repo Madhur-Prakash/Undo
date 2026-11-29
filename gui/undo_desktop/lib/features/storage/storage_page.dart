@@ -1,4 +1,4 @@
-// Storage usage, savings, verification and garbage collection.
+// Storage usage, savings, verification, garbage collection and health checks.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -157,6 +157,24 @@ class _StoragePageState extends ConsumerState<StoragePage> {
                           },
                     icon: const Icon(Icons.auto_delete_outlined),
                     label: const Text('Apply retention now'),
+                  ),
+                  Tooltip(
+                    message: 'Check the data directory, database, disk space and monitoring (undo doctor)',
+                    child: OutlinedButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () => _run(() async {
+                                final checks = await api.doctor();
+                                final failed = checks.where((c) => !c.ok).length;
+                                final lines = [
+                                  for (final c in checks)
+                                    '${c.ok ? 'ok  ' : (c.severity == 'error' ? 'FAIL' : 'warn')}  ${c.name}: ${c.detail}',
+                                ];
+                                return '${failed == 0 ? 'All checks passed' : '$failed check(s) need attention'}\n${lines.join('\n')}';
+                              }),
+                      icon: const Icon(Icons.health_and_safety_outlined),
+                      label: const Text('Run checks'),
+                    ),
                   ),
                 ]),
                 if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
