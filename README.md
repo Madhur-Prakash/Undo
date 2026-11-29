@@ -8,7 +8,7 @@
 Every version of every file in the folders you choose, kept automatically.</p>
 
 <p>
-  <a href="CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3D5A80?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Latest version" src="https://img.shields.io/github/v/tag/Madhur-Prakash/Undo?sort=semver&label=version&color=3D5A80&style=flat-square"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/Madhur-Prakash/Undo?style=flat-square"></a>
   <a href="https://github.com/Madhur-Prakash/Undo/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Madhur-Prakash/Undo?style=flat-square"></a>
   <a href="https://github.com/Madhur-Prakash/Undo/issues"><img alt="Issues" src="https://img.shields.io/github/issues/Madhur-Prakash/Undo?style=flat-square"></a>
@@ -48,7 +48,7 @@ directory back the way it was last Tuesday.
 
 Think of Git, but for ordinary files, running quietly in the background.
 
-> [!WARNING]
+> [!NOTE]
 > **Undo is not a backup.** It keeps history on the *same machine*. Disk failure, theft or
 > ransomware that reaches the Undo data directory destroys the history too. Keep an independent
 > backup as well. See [Limitations](#limitations).
