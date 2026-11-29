@@ -296,9 +296,12 @@ class CaptureEngine:
             except Exception as exc:
                 log.exception("unexpected capture error", extra={"path": rel})
                 return CaptureResult(CaptureStatus.FAILED, rel, detail=str(exc))
-            ident = file_identity(st) or (
-                file_identity(os.stat(abs_path)) if os.path.exists(abs_path) else None
-            )
+            ident = file_identity(st)
+            if ident is None:
+                try:
+                    ident = file_identity(os.stat(abs_path))
+                except OSError:  # deleted or renamed right after it was stored
+                    ident = None
             try:
                 # GC never deletes blobs younger than its grace period, and the FK on
                 # versions.blob_hash makes a lost race fail loudly (retry) instead of dangling.

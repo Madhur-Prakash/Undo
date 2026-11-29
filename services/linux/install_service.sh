@@ -69,7 +69,8 @@ if [ "$SCOPE" = system ]; then
 fi
 
 $CTL daemon-reload
-$CTL enable --now undo.service
+$CTL enable undo.service
+$CTL restart undo.service   # a daemon that is already running picks up the new unit
 echo "Installed $UNIT"
 $CTL --no-pager status undo.service | head -n 5 || true
 if [ "$SCOPE" = user ]; then

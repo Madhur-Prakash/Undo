@@ -15,7 +15,7 @@ from undo_cli import sorting
 from undo_cli.output.render import size, when
 from undo_cli.tui.screens.history import TextModal
 from undo_cli.tui.screens.restore import RestoreModal
-from undo_cli.tui.widgets.common import ConfirmModal, DataPane, PromptModal, SortBar
+from undo_cli.tui.widgets.common import ConfirmModal, DataPane, PromptModal, SortBar, typed_path
 
 
 class SnapshotsPane(DataPane):
@@ -118,7 +118,7 @@ class SnapshotsPane(DataPane):
                 "create_snapshot",
                 name=values["name"].strip(),
                 description=values["description"].strip() or None,
-                root=values["root"].strip() or None,
+                root=typed_path(values["root"]),
                 scan=True,
             )
         except UndoError as exc:

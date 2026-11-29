@@ -24,6 +24,7 @@ class ConnectionNotifier extends Notifier<DaemonConnection> {
   @override
   DaemonConnection build() {
     ref.onDispose(() => _watchdog?.cancel());
+    _watchdog = Timer.periodic(const Duration(seconds: 15), (_) => _check());
     Future.microtask(connect);
     return const DaemonConnection(ConnectionPhase.connecting);
   }
@@ -64,21 +65,34 @@ class ConnectionNotifier extends Notifier<DaemonConnection> {
     try {
       await api.shutdown();
     } catch (_) {}
-    _watchdog?.cancel();
     _autostartTried = true; // do not immediately restart what the user stopped
+    _userStopped = true; // the watchdog keeps running but does not reconnect on its own
     state = const DaemonConnection(ConnectionPhase.offline, message: 'The daemon was stopped.');
   }
 
+  bool _userStopped = false;
+
   void _setConnected(DaemonEndpoint endpoint) {
+    _userStopped = false;
     state = DaemonConnection(ConnectionPhase.connected, api: UndoApi(endpoint));
-    _watchdog?.cancel();
-    _watchdog = Timer.periodic(const Duration(seconds: 15), (_) async {
-      if (state.phase != ConnectionPhase.connected) return;
-      final still = await Discovery.find();
-      if (still == null) {
+  }
+
+  /// Every 15 s (from launch): notice a lost daemon, follow a restarted one (new port or token), and
+  /// reconnect by itself when the daemon comes back (unless the user stopped it here).
+  Future<void> _check() async {
+    final phase = state.phase;
+    if (phase == ConnectionPhase.connecting || phase == ConnectionPhase.starting) return;
+    final found = await Discovery.find();
+    final current = state.api?.endpoint;
+    if (state.phase == ConnectionPhase.connected) {
+      if (found == null) {
         state = const DaemonConnection(ConnectionPhase.offline, message: 'Lost connection to the daemon.');
+      } else if (current == null || found.baseUrl != current.baseUrl || found.token != current.token) {
+        _setConnected(found); // restarted: new address or token
       }
-    });
+    } else if (state.phase == ConnectionPhase.offline && found != null && !_userStopped) {
+      _setConnected(found);
+    }
   }
 }
 

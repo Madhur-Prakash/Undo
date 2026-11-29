@@ -10,7 +10,13 @@ Every `undo` command, option and setting. For step-by-step recipes see
 * `--local` never talks to the daemon; writes then need the daemon to be stopped.
 * When a daemon is running, commands go through its API; otherwise they run in-process and take the
   data-directory lock for writes. Output is identical either way.
-* Most commands accept `--json` for automation.
+* Most commands accept `--json` for automation. Its output is pure JSON, so commands that would
+  ask first (`deinit`, `forget`, `delete-versions`, `storage gc`) need `-y` with `--json`:
+
+```sh
+undo forget ./old-logs -y --json
+undo storage gc -y --json
+```
 
 ## Exit codes
 

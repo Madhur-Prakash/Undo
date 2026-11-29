@@ -45,12 +45,32 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
   up instead of staying listed with a *Restore* that always failed.
 - Checking a saved resolution before a restore no longer reads the whole file into memory when
   it has grown large since.
-- `undo deinit --json` no longer deletes without confirmation; it now needs `-y`.
+- `--json` output is pure JSON. `undo deinit`, `undo forget`, `undo delete-versions` and
+  `undo storage gc` need `-y` with `--json`, instead of deleting without asking, mixing a table
+  into the JSON or asking a question inside it.
+- `undo storage gc --retention` asked "Proceed?" only *after* retention had already deleted
+  versions. It now previews both and asks before anything is deleted.
+- The TUI resolved typed relative paths (`.`, `../x`) in the daemon's folder instead of yours:
+  adding a folder, restore destinations, delete history, exclusion and snapshot folders.
+- The TUI showed "Removed …" or "Tracking …" before the action ran, even when it then failed.
+  The *Roots* State column now says *tracking* / *paused*.
+- The app kept using an old address and token after the daemon restarted (for example after an
+  update), so every request failed until the app was reopened. It now follows the restarted
+  daemon, and reconnects by itself when the daemon comes back.
+- The app did not expand `~` in `UNDO_HOME` (the backend does), so it could look in another
+  data folder.
+- `undo service install` (Linux) restarts an already-running daemon, so a changed unit (for
+  example a moved data folder) takes effect. Unit files quote paths with spaces and escape `%`.
+- Saving a resolution over a read-only file failed on Windows.
+- A file deleted right after being stored could make its capture fail with an unexpected error.
+- `undo pause`, `undo resume` and `undo deinit` errors (unknown folder, a path inside one) show
+  a clean message, without a *Usage:* line above it.
 
 ### Documentation
 
 - [CLI › Pause, resume and deinit](docs/CLI.md#pause-resume-and-deinit): what each does, and
   where to find it in the app, the TUI and the CLI.
+- CLI: destructive commands need `-y` with `--json`.
 - Troubleshooting: overlapping folders; new entry for *"already tracked but paused"*.
 
 ### Updating
@@ -59,6 +79,8 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
 - Linux: run the update script or reinstall.
 - Then update your own scripts and aliases: `init` → `setup`, `track` → `init`,
   `untrack` → `pause`, `untrack --purge` → `deinit`.
+- Scripts that run `deinit`, `forget`, `delete-versions` or `storage gc` with `--json` need `-y`
+  (without it they exit with code 2).
 
 ## [1.2.1] - 2026-11-26
 

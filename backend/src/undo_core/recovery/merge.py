@@ -19,6 +19,7 @@ import contextlib
 import hashlib
 import json
 import os
+import stat
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -76,8 +77,13 @@ def write_merged(path: Path, data: bytes) -> None:
             handle.write(data)
             fsync_file(handle)
         if path.exists():
+            mode = path.stat().st_mode
             with contextlib.suppress(OSError):
-                os.chmod(tmp, path.stat().st_mode & 0o7777)
+                os.chmod(tmp, mode & 0o7777)
+            if os.name == "nt" and not mode & stat.S_IWRITE:
+                # Windows refuses to replace a read-only file; the copy keeps the flag.
+                with contextlib.suppress(OSError):
+                    os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
         os.replace(tmp, path)
         fsync_dir(path.parent)
     except BaseException:

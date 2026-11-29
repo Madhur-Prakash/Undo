@@ -15,6 +15,7 @@ from undo_core.utils.errors import UndoError
 
 from undo_cli.output import render
 from undo_cli.output.render import size
+from undo_cli.tui.widgets.common import typed_path
 
 # Preview order: what needs attention first.
 ACTION_ORDER = {
@@ -84,7 +85,7 @@ class RestoreModal(ModalScreen[dict[str, Any] | None]):
         table.add_columns("Action", "Destination", "Version", "Size", "Detail")
 
     def _args(self, dry_run: bool) -> dict[str, Any]:
-        dest = self.query_one("#dest", Input).value.strip() or None
+        dest = typed_path(self.query_one("#dest", Input).value)
         return {
             **self.base,
             "destination": dest,

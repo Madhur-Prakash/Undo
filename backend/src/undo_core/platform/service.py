@@ -60,8 +60,15 @@ def daemon_command(paths: UndoPaths) -> list[str]:
 
 
 # --------------------------------------------------------------------------- systemd
+def _systemd_escape(value: str) -> str:
+    """systemd expands %-specifiers in unit values: a literal % is written %%."""
+    return value.replace("%", "%%")
+
+
 def systemd_unit(paths: UndoPaths, *, system: bool = False, user: str | None = None) -> str:
-    cmd = " ".join(f'"{c}"' if " " in c else c for c in daemon_command(paths))
+    cmd = " ".join(
+        f'"{_systemd_escape(c)}"' if " " in c else _systemd_escape(c) for c in daemon_command(paths)
+    )
     lines = [
         "[Unit]",
         "Description=Undo file version history daemon",
@@ -75,7 +82,7 @@ def systemd_unit(paths: UndoPaths, *, system: bool = False, user: str | None = N
         "Nice=10",
         "IOSchedulingClass=idle",
         "TimeoutStopSec=60",
-        f"Environment=UNDO_HOME={paths.data_dir}",
+        f'Environment="UNDO_HOME={_systemd_escape(str(paths.data_dir))}"',
     ]
     if system and user:
         lines.insert(lines.index("[Service]") + 1, f"User={user}")
@@ -106,7 +113,9 @@ def _install_systemd(paths: UndoPaths, system: bool) -> ServiceResult:
         unit_path = unit_dir / UNIT_NAME
         unit_path.write_text(systemd_unit(paths), encoding="utf-8")
         base = ["systemctl", "--user"]
-    for args in (["daemon-reload"], ["enable", "--now", UNIT_NAME]):
+    # restart (not just enable --now): a daemon that is already running must pick up the new
+    # unit, for example a moved data directory.
+    for args in (["daemon-reload"], ["enable", UNIT_NAME], ["restart", UNIT_NAME]):
         result = _run(base + args)
         if result.returncode != 0:
             return ServiceResult(

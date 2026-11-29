@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 from typing import Any
 
 from textual import work
@@ -10,6 +12,24 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Checkbox, Input, Label, Select, Static
 from undo_core.utils.errors import UndoError
+
+
+def typed_path(text: str | None) -> str | None:
+    """A path typed by the user, made absolute here.
+
+    The daemon has its own working directory, so a relative path sent as typed would name a
+    different folder there. Ids (digits) are passed through; a trailing slash is kept, since it
+    means "into this folder" for restores.
+    """
+    text = (text or "").strip()
+    if not text or text.isdigit():
+        return text or None
+    resolved = str(Path(text).expanduser().resolve())
+    return (
+        resolved + os.sep
+        if text.endswith(("/", "\\")) and not resolved.endswith(os.sep)
+        else resolved
+    )
 
 
 class StatCard(Static):

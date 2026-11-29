@@ -79,18 +79,29 @@ def gc(
 ) -> None:
     """Delete stored data no longer referenced by any version or snapshot."""
     out: dict = {}
-    if retention:
-        out["retention"] = call(
-            ctx, "apply_retention", spinner="Applying retention ...", dry_run=dry_run
-        )
-    if not dry_run and not yes and not json_out:
+    if not dry_run and not yes:
+        if json_out:
+            render.error("--json cannot ask for confirmation", "Add -y to go ahead without asking.")
+            raise typer.Exit(2)
+        # Ask before anything is deleted: retention removes versions, GC removes stored data.
+        if retention:
+            plan = call(ctx, "apply_retention", dry_run=True)
+            render.console.print(
+                f"Retention would remove {plan['versions_removed']} of "
+                f"{plan['versions_examined']} versions ({plan['files_affected']} files)."
+            )
         preview = call(ctx, "garbage_collect", dry_run=True)
         render.console.print(
             f"Would reclaim {render.size(preview['reclaimable_bytes'] + preview['orphan_bytes'])} "
             f"({preview['candidate_blobs']} blobs, {preview['candidate_chunks']} chunks, {preview['orphan_files']} orphan files)"
+            + (", plus what retention frees" if retention else "")
         )
         if not typer.confirm("Proceed?"):
             raise typer.Abort()
+    if retention:
+        out["retention"] = call(
+            ctx, "apply_retention", spinner="Applying retention ...", dry_run=dry_run
+        )
     out["gc"] = call(ctx, "garbage_collect", spinner="Collecting garbage ...", dry_run=dry_run)
     if json_out:
         render.print_json(out)

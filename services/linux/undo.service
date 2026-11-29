@@ -16,8 +16,8 @@ After=local-fs.target
 
 [Service]
 Type=simple
-ExecStart=@UNDO_PYTHON@ -m undo_core.daemon --data-dir @UNDO_HOME@
-Environment=UNDO_HOME=@UNDO_HOME@
+ExecStart="@UNDO_PYTHON@" -m undo_core.daemon --data-dir "@UNDO_HOME@"
+Environment="UNDO_HOME=@UNDO_HOME@"
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=60
