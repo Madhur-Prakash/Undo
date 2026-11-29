@@ -48,7 +48,7 @@ directory back the way it was last Tuesday.
 
 Think of Git, but for ordinary files, running quietly in the background.
 
-> [!WARNING]
+> [!NOTE]
 > **Undo is not a backup.** It keeps history on the *same machine*. Disk failure, theft or
 > ransomware that reaches the Undo data directory destroys the history too. Keep an independent
 > backup as well. See [Limitations](#limitations).
