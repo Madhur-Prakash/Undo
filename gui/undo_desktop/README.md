@@ -22,8 +22,8 @@ contents itself; every action goes through the daemon's local API (`127.0.0.1`, 
 | Storage | Usage, verify, retention, garbage collection |
 | Settings | Every setting the CLI can change |
 
-**On a tracked folder** (*Overview*): roll back to a point in time, delete history, pause, scan
-now, stop tracking.
+**On a tracked folder** (*Overview*): roll back to a point in time, delete history, pause or resume
+(`undo pause` / `undo resume`), scan now, remove it from Undo with its history (`undo deinit`).
 
 **On a file** (its history): restore a version, compare two versions, compare a version with the
 file on disk, delete a version or the file's older history.

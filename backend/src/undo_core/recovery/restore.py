@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -130,12 +131,17 @@ def _plan_resolved(
     if dest.is_symlink() or dest.is_dir():
         return RestoreAction.CONFLICT, "destination is not a regular file"
     try:
-        current = dest.read_bytes()
+        size = dest.stat().st_size
+        # Hashed in blocks: the file may have grown far beyond the merge editor's limit.
+        digest = hashlib.sha256()
+        with dest.open("rb") as handle:
+            for block in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(block)
     except OSError as exc:
         return RestoreAction.ERROR, f"cannot read destination: {exc}"
-    if expected_hash is not None and content_hash(current) != expected_hash:
+    if expected_hash is not None and digest.hexdigest() != expected_hash:
         return RestoreAction.CONFLICT, "the file changed after it was resolved; resolve it again"
-    if current == data:
+    if size == len(data) and digest.hexdigest() == content_hash(data):
         return RestoreAction.IDENTICAL, f"{RESOLVED_DETAIL}; the file already has this content"
     return RestoreAction.OVERWRITE, RESOLVED_DETAIL
 

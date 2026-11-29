@@ -217,7 +217,7 @@ undo init "$PWD"                    # PowerShell or bash: the current folder
 
 ```sh
 undo roots                           # find the wrong path
-undo deinit /home/you --purge -y    # replace with that path
+undo deinit /home/you -y    # replace with that path
 undo storage gc
 ```
 
@@ -233,11 +233,31 @@ undo init "$env:USERPROFILE\Documents"
 ### *"… is inside tracked root …"* or *"… contains tracked root …"*
 
 * **Cause:** tracked folders cannot overlap. A tracked folder already covers everything below it.
-* **Fix:** keep the parent only:
+  A *paused* folder counts too.
+* **Fix:** keep the parent only. Remove the other folder (pausing it is not enough):
 
 ```sh
 undo roots
 undo deinit /path/to/inner/folder
+```
+
+* This deletes that folder's history. To keep it, leave both folders as they are, and exclude
+  what you don't need with `undo exclude add`.
+
+### `undo init` says *"… is already tracked but paused"*
+
+* **Cause:** the folder was paused. It is still in `undo roots` as *disabled*, with its history.
+* **Fix:** resume it (the app's play icon, or `e` on *Roots* in the TUI):
+
+```sh
+undo resume /path/to/folder
+```
+
+* Or start over without its history:
+
+```sh
+undo deinit /path/to/folder
+undo init /path/to/folder
 ```
 
 ### `undo init` shows *"Tracking …"* for a long time
@@ -391,7 +411,7 @@ undo exclude list
 
 ### *stored* is larger than *original* in `undo status`
 
-* **Cause:** removed history (`undo deinit --purge`, retention) only frees space after garbage
+* **Cause:** removed history (`undo deinit`, retention) only frees space after garbage
   collection.
 * **Fix:**
 

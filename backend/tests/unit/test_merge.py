@@ -139,3 +139,22 @@ def test_rename_snapshot(ctx: UndoContext, service: UndoService, tracked: RootRe
     assert service.get_snapshot("before refactor").snapshot.id == info.id
     with pytest.raises(ConflictError):
         service.rename_snapshot(info.id, name="other")  # names are unique per folder
+
+
+def test_snapshot_named_with_digits_is_found_by_name(
+    ctx: UndoContext, service: UndoService, tracked: RootRef
+) -> None:
+    _old_and_new(ctx, tracked)
+    service.create_snapshot(name="2024", root=tracked.id, scan=False)
+    assert service.get_snapshot("2024").snapshot.name == "2024"  # no snapshot has id 2024
+
+
+def test_saved_merge_of_deleted_version_is_cleaned_up(
+    ctx: UndoContext, service: UndoService, tracked: RootRef
+) -> None:
+    old, _ = _old_and_new(ctx, tracked)
+    src = service.merge_source(old)
+    service.save_merge_draft(path=src.path, version_id=old, text="x")
+    assert len(service.list_merge_drafts()) == 1
+    service.forget(str(tracked.path / "notes.txt"))  # deletes every version of the file
+    assert service.list_merge_drafts() == []

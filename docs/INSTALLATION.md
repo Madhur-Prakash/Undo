@@ -515,7 +515,7 @@ systemctl --user kill -s KILL undo
 To stop tracking a folder and delete what was recorded for it:
 
 ```sh
-undo deinit /path/you/tracked --purge -y   # without --purge the history is kept
+undo deinit /path/you/tracked -y   # deletes its history (use undo pause to keep it)
 undo storage gc                             # frees the disk space
 ```
 
@@ -524,7 +524,7 @@ huge folder). Stop it, run the two commands, then start it again:
 
 ```sh
 systemctl --user stop undo
-undo deinit /path/you/tracked --purge -y
+undo deinit /path/you/tracked -y
 undo storage gc
 systemctl --user start undo
 ```

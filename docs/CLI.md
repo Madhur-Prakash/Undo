@@ -41,7 +41,9 @@ Every `undo` command, option and setting. For step-by-step recipes see
 | Command | Description |
 |---|---|
 | `undo init PATH [--no-scan]` | Track a folder and everything below it (details below). |
-| `undo deinit PATH\|ID [--purge] [-y]` | Stop monitoring; history kept. `--purge` deletes the root's history (data reclaimed by `gc`). |
+| `undo pause PATH\|ID` | Stop recording changes in a tracked folder; history kept. |
+| `undo resume PATH\|ID` | Record changes again (rescans first). |
+| `undo deinit PATH\|ID [-y]` | Remove a folder from Undo: stop tracking and delete its history. |
 | `undo roots` | List roots with file/version counts, last scan and monitoring mode. |
 | `undo scan [PATH\|ID] [--deep]` | Reconcile now (all roots, one root, or a sub-directory). `--deep` re-hashes every file. |
 | `undo skipped [--root R] [-n N]` | Files not captured, and why. |
@@ -54,10 +56,47 @@ Every `undo` command, option and setting. For step-by-step recipes see
     refused;
   * with the daemon running, the first scan happens in the background; without it, in the
     terminal (`--no-scan` skips it).
+* `undo pause`, `undo resume`, `undo deinit`: see [Pause, resume and deinit](#pause-resume-and-deinit).
 * `undo skipped` reasons: `excluded:<pattern>`, `too_large`, `permission_denied`,
   `symlink_not_followed`, `temporarily_unavailable`.
 * `undo doctor` checks: writability, database integrity, disk space, token permissions, roots,
   stored-data health, monitoring backend, inotify limits.
+
+### Pause, resume and deinit
+
+| | `undo pause PATH` | `undo deinit PATH` |
+|---|---|---|
+| New changes saved | no | no |
+| History and snapshots | kept | **deleted** |
+| Listed in `undo roots` | yes, *disabled* | no |
+| Disk space | unchanged | freed by `undo storage gc` |
+| Undo it | `undo resume PATH` | `undo init PATH` (new history) |
+
+* `undo resume` rescans the folder, so changes made while it was paused are recorded then.
+* `undo deinit` shows how many versions will be deleted and asks first (`-y` skips the question).
+  Your files are never touched.
+* `PATH` must be the tracked folder itself (or its id from `undo roots`). A path *inside* one is
+  refused, so a typo cannot pause or delete a whole folder:
+  * delete only a subfolder's history: `undo forget SUBFOLDER`;
+  * stop recording a subfolder: `undo exclude add PATTERN`.
+* A paused folder still counts as tracked: `undo init` on it says to resume it, and folders
+  inside or around it are refused until it is removed with `undo deinit`.
+
+The same actions everywhere:
+
+| | App (*Overview* › folder) | TUI (*Roots*) | CLI |
+|---|---|---|---|
+| Pause | pause icon | `e` | `undo pause PATH` |
+| Resume | play icon | `e` | `undo resume PATH` |
+| Delete history (all, or older than a date) | broom icon | `f` | `undo forget PATH` |
+| Remove from Undo | ⊖ icon | `X` | `undo deinit PATH` |
+
+```sh
+undo pause ~/projects/site
+undo resume ~/projects/site
+undo deinit ~/projects/old-site      # asks first
+undo storage gc                      # frees the space
+```
 
 ## Daemon
 
@@ -242,8 +281,8 @@ are added once on upgrade; a default you removed never comes back.
 
 **Roots**
 
-* `a` add · `s` scan · `e` enable/disable
-* `x` deinit: stop tracking (history kept)
+* `a` add · `s` scan · `e` pause / resume
+* `X` remove from Undo (deinit: deletes its history; asks first)
 * `f` delete history of the folder or a subfolder (all, or older than e.g. `30d`)
 
 **Files**

@@ -119,7 +119,10 @@ def find_snapshot(session: Session, ref: str) -> Snapshot:
     """
     ref = ref.strip()
     if ref.isdigit():
-        return get_snapshot(session, int(ref))
+        by_id = session.get(Snapshot, int(ref))
+        if by_id is not None:
+            return by_id
+        # not an id: a snapshot may be named with digits only (e.g. "2024")
     matches = session.scalars(select(Snapshot).where(Snapshot.name == ref)).all()
     if not matches:
 

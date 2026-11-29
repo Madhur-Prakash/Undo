@@ -228,7 +228,7 @@ make gui            # or ./make.sh gui    (flutter run -d windows|linux)
   * a development build uses the `undo` command (set `UNDO_CLI` if `undo` is not on `PATH`).
 * Every button calls the real backend.
 
-- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause, stop tracking), recent changes and snapshots
+- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause/resume, remove), recent changes and snapshots
 - **Files**: search live and deleted files, open a file's full history, restore or compare any version
 - **History**: chronological list of all changes; click for version details (hash, compression, restore, compare, preview)
 - **Snapshots**: create, compare two, restore (with preview), delete

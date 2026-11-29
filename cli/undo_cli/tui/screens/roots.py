@@ -1,4 +1,4 @@
-"""Tracked roots: add, scan, enable/disable, deinit."""
+"""Tracked roots: add, scan, pause/resume, delete history, remove (deinit)."""
 
 from __future__ import annotations
 
@@ -23,21 +23,21 @@ class RootsPane(DataPane):
     BINDINGS = [
         ("a", "add", "Add root"),
         ("s", "scan", "Scan"),
-        ("e", "toggle_root", "Enable/disable"),
-        ("x", "deinit", "Deinit"),
+        ("e", "toggle_root", "Pause/resume"),
+        ("X", "deinit", "Remove (deinit)"),
         ("f", "forget", "Delete history"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Label(
-            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e enable/disable · x deinit (stop tracking)[/dim]"
+            "[bold]Tracked roots[/bold]  [dim]a add · s scan · e pause/resume · f delete history · X remove (deinit)[/dim]"
         )
         with Horizontal():
             yield Button("Add", id="add", variant="primary")
             yield Button("Scan", id="scan")
             yield Button("Deep scan", id="deep")
-            yield Button("Enable/disable", id="toggle")
-            yield Button("Deinit", id="deinit", variant="error")
+            yield Button("Pause/resume", id="toggle")
+            yield Button("Remove", id="deinit", variant="error")
         yield DataTable(id="roots", cursor_type="row", zebra_stripes=True)
 
     def on_mount(self) -> None:
@@ -103,7 +103,13 @@ class RootsPane(DataPane):
     def action_toggle_root(self) -> None:
         root = self._selected()
         if root:
-            self.run_op("set_root_enabled", "Updated", ref=root["id"], enabled=not root["enabled"])
+            paused = root["enabled"]
+            self.run_op(
+                "set_root_enabled",
+                f"{'Paused' if paused else 'Resumed'} {root['path']}",
+                ref=root["id"],
+                enabled=not paused,
+            )
 
     def action_deinit(self) -> None:
         root = self._selected()
@@ -113,13 +119,19 @@ class RootsPane(DataPane):
         def done(ok: bool | None) -> None:
             if ok:
                 self.run_op(
-                    "remove_root", "Stopped tracking (history kept)", ref=root["id"], purge=False
+                    "remove_root",
+                    f"Removed {root['path']} and its history from Undo",
+                    ref=root["id"],
+                    purge=True,
                 )
 
         self.app.push_screen(
             ConfirmModal(
-                f"Stop monitoring {root['path']}?\nIts history is kept and can still be restored.",
-                "Deinit",
+                f"Remove {root['path']} from Undo?\n"
+                f"Its {root.get('version_count', 0)} versions and its snapshots are deleted; your files "
+                "are not touched.\nTo keep the history, pause it instead (e).",
+                "Remove",
+                "error",
             ),
             done,
         )

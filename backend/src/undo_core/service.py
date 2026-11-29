@@ -243,6 +243,11 @@ class UndoService:
         with self.db.write() as s:
             for existing in RootRepository(s).all():
                 if path_key(existing.absolute_path) == path_key(str(target)):
+                    if not existing.enabled:
+                        raise ConflictError(
+                            f"{target} is already tracked but paused (root {existing.id}); "
+                            f"resume it with `undo resume`"
+                        )
                     raise ConflictError(f"{target} is already tracked (root {existing.id})")
                 if is_within(target, existing.absolute_path):
                     raise ConflictError(f"{target} is inside tracked root {existing.absolute_path}")
@@ -700,7 +705,19 @@ class UndoService:
         return MergeDraft.model_validate(draft)
 
     def list_merge_drafts(self) -> list[MergeDraft]:
-        return [MergeDraft.model_validate(d) for d in merging.list_drafts(self.ctx.paths.data_dir)]
+        """Saved merges. Ones whose version no longer exists (history deleted, folder removed)
+        can never be resumed or restored, so they are cleaned up here."""
+        data_dir = self.ctx.paths.data_dir
+        drafts = merging.list_drafts(data_dir)
+        ids = {d["version_id"] for d in drafts if isinstance(d.get("version_id"), int)}
+        with self.db.read() as s:
+            existing = (
+                set(s.scalars(select(Version.id).where(Version.id.in_(ids)))) if ids else set()
+            )
+        gone = [str(d.get("path")) for d in drafts if d.get("version_id") not in existing]
+        if gone:
+            merging.delete_drafts(data_dir, gone)
+        return [MergeDraft.model_validate(d) for d in drafts if d.get("version_id") in existing]
 
     def save_merge_draft(
         self,

@@ -29,7 +29,7 @@ undo-data/
 * Tracking the data directory, or a folder inside it, is refused. Installed builds also refuse
   Undo's program folder.
 
-* Removing history (`undo deinit --purge`, retention) only deletes database rows.
+* Removing history (`undo deinit`, retention) only deletes database rows.
 * The space is freed by [garbage collection](#garbage-collection), so *stored* in `undo status`
   can stay high until the daemon's daily `gc` job runs, or until you run:
 
@@ -227,7 +227,7 @@ versions are always kept.
 | A file's older versions | `undo forget FILE --before 30d` | file history › **Delete history** › *Only versions older than* | file history › `f`, enter `30d` |
 | A folder's (or subfolder's) history | `undo forget FOLDER [--before 30d]` | *Overview* › folder › **Delete history** (bin icon) › *Choose subfolder* | *Roots* › `f`, edit the folder path |
 | Single versions | `undo delete-versions ID...` | file history › bin icon on the version | file history › `x` |
-| A whole tracked folder, and stop tracking it | `undo deinit FOLDER --purge` | *Overview* › folder › ⊖ | *Roots* › `f`, then `x` |
+| A whole tracked folder, and stop tracking it | `undo deinit FOLDER` | *Overview* › folder › ⊖ | *Roots* › `X` |
 | Old versions by the retention policy, now | `undo storage gc --retention` | *Storage* › **Apply retention now** | *Storage* › **Apply retention** |
 
 * `--before` always keeps each file's latest version, so every file stays restorable.

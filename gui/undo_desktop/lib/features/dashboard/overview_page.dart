@@ -211,8 +211,8 @@ class _RootsCard extends ConsumerWidget {
                 ),
                 IconButton(
                   tooltip: r.enabled
-                      ? 'Pause monitoring (history is kept; resume any time)'
-                      : 'Resume monitoring (scans for changes made while paused)',
+                      ? 'Pause: stop recording changes; history is kept (undo pause)'
+                      : 'Resume: rescans for changes made while paused (undo resume)',
                   icon: Icon(r.enabled ? Icons.pause_circle_outline : Icons.play_circle_outline),
                   onPressed: () async {
                     await runAction(context, () => api.setRootEnabled(r.id, !r.enabled));
@@ -230,7 +230,7 @@ class _RootsCard extends ConsumerWidget {
                   },
                 ),
                 IconButton(
-                  tooltip: 'Stop tracking and delete its history (undo deinit --purge)',
+                  tooltip: 'Remove from Undo: stop tracking and delete its history (undo deinit)',
                   icon: const Icon(Icons.remove_circle_outline),
                   onPressed: () async {
                     final ok = await confirmDialog(context,

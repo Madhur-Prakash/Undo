@@ -1,14 +1,44 @@
-"""init, deinit, roots, scan, skipped."""
+"""init, pause, resume, deinit, roots, scan, skipped."""
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import typer
 from rich.table import Table
 
-from undo_cli.commands.common import call, resolve_root, session
+from undo_cli.commands.common import Backend, call, resolve_root, session
 from undo_cli.output import render
+
+
+def _tracked_folder(b: Backend, ref: str) -> dict[str, Any]:
+    """The tracked folder named by id or by its own path.
+
+    A path *inside* a tracked folder is refused: pause, resume and deinit act on the whole
+    folder, so naming a subfolder by mistake must not pause or delete everything above it.
+    """
+    from undo_core.platform.paths import is_within, path_key, resolve_root_path
+
+    roots = b.call("list_roots")
+    if ref.isdigit():
+        for r in roots:
+            if int(r["id"]) == int(ref):
+                return dict(r)
+        raise typer.BadParameter(f"No tracked folder with id {ref} (see `undo roots`)")
+    target = resolve_root_path(ref)
+    for r in roots:
+        if path_key(r["path"]) == path_key(str(target)):
+            return dict(r)
+    inside = [r for r in roots if is_within(str(target), r["path"])]
+    if inside:
+        parent = max(inside, key=lambda r: len(r["path"]))["path"]
+        raise typer.BadParameter(
+            f"{target} is inside the tracked folder {parent}. Name that folder to act on all of "
+            "it; to delete only this part's history use `undo forget`, to skip it use "
+            "`undo exclude add`."
+        )
+    raise typer.BadParameter(f"{target} is not a tracked folder (see `undo roots`)")
 
 
 def register(app: typer.Typer) -> None:
@@ -44,31 +74,73 @@ def register(app: typer.Typer) -> None:
                 "[dim]Start the daemon (`undo start`) for continuous monitoring.[/dim]"
             )
 
+    @app.command()
+    def pause(
+        ctx: typer.Context,
+        path: str = typer.Argument(..., help="Tracked folder: its path or id (see `undo roots`)"),
+        json_out: bool = typer.Option(False, "--json"),
+    ) -> None:
+        """Pause a tracked folder: stop recording changes. Its history is kept."""
+        with session(ctx) as b:
+            root = _tracked_folder(b, path)
+            result = b.call("set_root_enabled", ref=root["id"], enabled=False)
+        if json_out:
+            render.print_json(result)
+            return
+        render.success(f"Paused {result['path']} (history kept)")
+        render.console.print(f'Resume with: [bold]undo resume "{result["path"]}"[/bold]')
+
+    @app.command()
+    def resume(
+        ctx: typer.Context,
+        path: str = typer.Argument(..., help="Tracked folder: its path or id (see `undo roots`)"),
+        json_out: bool = typer.Option(False, "--json"),
+    ) -> None:
+        """Resume a paused folder. It is rescanned, so changes made meanwhile are recorded."""
+        with session(ctx) as b:
+            root = _tracked_folder(b, path)
+            result = b.call("set_root_enabled", ref=root["id"], enabled=True)
+            mode = b.mode
+        if json_out:
+            render.print_json(result)
+            return
+        render.success(f"Resumed {result['path']}")
+        if mode == "daemon":
+            render.console.print("[dim]The daemon is rescanning it in the background.[/dim]")
+        else:
+            render.console.print(
+                "[dim]Start the daemon (`undo start`) to record changes; it rescans on start.[/dim]"
+            )
+
     @app.command("deinit")
     def deinit(
         ctx: typer.Context,
-        path: str = typer.Argument(..., help="Tracked folder: path or id (see `undo roots`)"),
-        purge: bool = typer.Option(
-            False, "--purge", help="Also delete all recorded history of this root"
-        ),
+        path: str = typer.Argument(..., help="Tracked folder: its path or id (see `undo roots`)"),
         yes: bool = typer.Option(False, "--yes", "-y", help="Do not ask for confirmation"),
         json_out: bool = typer.Option(False, "--json"),
     ) -> None:
-        """Stop tracking a folder. Its history is kept unless --purge is given."""
-        if purge and not yes:
-            typer.confirm(
-                f"Delete ALL history for {path}? Stored data becomes eligible for garbage collection.",
-                abort=True,
-            )
+        """Remove a folder from Undo: stop tracking it and delete its history and snapshots.
+
+        Your files are not touched. To stop recording but keep the history, use `undo pause`.
+        The disk space is freed by the next garbage collection (`undo storage gc`).
+        """
+        if json_out and not yes:
+            raise typer.BadParameter("--json cannot ask for confirmation: add -y")
         with session(ctx) as b:
-            root_id = resolve_root(b, path)
-            result = b.call("remove_root", ref=root_id, purge=purge)
+            root = _tracked_folder(b, path)
+            if not yes:
+                render.console.print(
+                    f"[bold]{root['path']}[/bold]: {root.get('version_count', 0)} versions of "
+                    f"{root.get('file_count', 0)} files will be deleted from Undo (your files are not "
+                    "touched). To keep them, use `undo pause` instead."
+                )
+                typer.confirm("Remove this folder and its history from Undo?", abort=True)
+            result = b.call("remove_root", ref=root["id"], purge=True)
         if json_out:
             render.print_json(result)
-        else:
-            render.success(
-                f"{'Purged' if purge else 'Stopped tracking (history kept)'}: {result['path']}"
-            )
+            return
+        render.success(f"Removed {result['path']} and its history from Undo")
+        render.console.print("[dim]Free the disk space now with: undo storage gc[/dim]")
 
     @app.command()
     def roots(ctx: typer.Context, json_out: bool = typer.Option(False, "--json")) -> None:

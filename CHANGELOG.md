@@ -15,24 +15,50 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
 |---|---|---|
 | `undo init` | `undo setup` | Set Undo up: data directory, database, settings, API token |
 | `undo track PATH` | `undo init PATH` | Start tracking a folder |
-| `undo untrack PATH` | `undo deinit PATH` | Stop tracking a folder (`--purge` deletes its history) |
+| `undo untrack PATH --purge` | `undo deinit PATH` | Remove a folder from Undo: stop tracking it and delete its history |
+| `undo untrack PATH` | `undo pause PATH` | Stop recording a folder; history kept |
 
 - The old names are **removed**: `undo track` and `undo untrack` now give *No such command*.
 - `undo init` always needs a folder (`undo init .` for the current one). An old script that
   still runs plain `undo init` fails instead of tracking whatever folder it runs in.
 - The Windows installer, `install.sh`, the update scripts and the desktop app run `undo setup`.
 - The daemon's start-up flag is now `undo-daemon --setup` (was `--init`).
-- TUI: on *Roots*, `x` is now **Deinit** (stop tracking; history kept).
-- App: the tooltip of the "stop tracking and delete its history" button names
-  `undo deinit --purge`.
+- New `undo resume PATH`: record a paused folder again (it is rescanned). The CLI can now pause
+  and resume like the app and the TUI.
+- `undo deinit` always deletes the folder's history (it asks first, showing how many versions);
+  `--purge` is gone. Use `undo pause` to keep the history.
+- `undo pause`, `undo resume` and `undo deinit` need the tracked folder itself (or its id): a
+  path inside one is refused, so a typo cannot pause or delete a whole folder.
+- `undo init` on a paused folder says to resume it.
+- TUI *Roots*: `e` pause/resume, **`X` remove from Undo** (like the app's ⊖); the old `x`
+  (which only paused) is gone.
+- App: the pause/resume and remove buttons' tooltips name `undo pause`, `undo resume` and
+  `undo deinit`.
 - Messages say "not set up" (run `undo setup`) instead of "not initialised".
 - Development: `make setup`, `./make.sh setup`, `python scripts/dev.py setup` (was `init`).
+
+### Fixed
+
+- A snapshot named with digits only (for example "2024") can now be found by its name; before,
+  the name was always read as an id.
+- Saved merges whose version no longer exists (history deleted, or folder removed) are cleaned
+  up instead of staying listed with a *Restore* that always failed.
+- Checking a saved resolution before a restore no longer reads the whole file into memory when
+  it has grown large since.
+- `undo deinit --json` no longer deletes without confirmation; it now needs `-y`.
+
+### Documentation
+
+- [CLI › Pause, resume and deinit](docs/CLI.md#pause-resume-and-deinit): what each does, and
+  where to find it in the app, the TUI and the CLI.
+- Troubleshooting: overlapping folders; new entry for *"already tracked but paused"*.
 
 ### Updating
 
 - Windows: install `Undo-Setup-2.0.0.exe` as usual; it runs `undo setup` for you.
 - Linux: run the update script or reinstall.
-- Then replace `init`, `track` and `untrack` in your own scripts and aliases.
+- Then update your own scripts and aliases: `init` → `setup`, `track` → `init`,
+  `untrack` → `pause`, `untrack --purge` → `deinit`.
 
 ## [1.2.1] - 2026-11-26
 

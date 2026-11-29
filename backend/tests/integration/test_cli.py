@@ -108,8 +108,14 @@ def test_full_cli_flow(cli, tmp_path: Path) -> None:  # type: ignore[no-untyped-
     assert any(c["name"] == "database integrity" and c["ok"] for c in doctor)  # type: ignore[union-attr]
     roots = _json(cli("roots", "--json"))
     assert roots[0]["file_count"] == 2  # type: ignore[index]
-    cli("deinit", str(work))
+    cli("pause", str(work))
     assert not _json(cli("roots", "--json"))[0]["enabled"]  # type: ignore[index]
+    assert cli("init", str(work), ok=False).exit_code != 0  # paused: "resume it" instead
+    cli("resume", str(work))
+    assert _json(cli("roots", "--json"))[0]["enabled"]  # type: ignore[index]
+    assert cli("pause", str(work / "sub"), ok=False).exit_code != 0  # not the tracked folder
+    cli("deinit", str(work), "-y")
+    assert _json(cli("roots", "--json")) == []  # removed with its history
     assert "undo" in cli("--version").output
 
 
