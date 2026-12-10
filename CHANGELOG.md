@@ -5,7 +5,7 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-10
 
 Open any old version in its app, without restoring it.
 
@@ -40,6 +40,12 @@ Open any old version in its app, without restoring it.
   deleted.
 - CLI reference, Recovery, Troubleshooting (*printed a path instead of opening*, *changes to an
   opened file were not saved*, *opened copies are not deleted*), API, README.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.1.0.exe` as usual.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
+- No command or setting changed; history, settings and tracked folders are kept.
 
 ## [2.0.0] - 2026-11-29
 
@@ -392,7 +398,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
-[Unreleased]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...HEAD
+[2.1.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.1.0...v1.2.0

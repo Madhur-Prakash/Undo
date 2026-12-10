@@ -11,8 +11,8 @@ matter. Thank you for reporting them responsibly.
 
 | Version | Security fixes |
 |---|---|
-| 2.0.x (latest) | Yes |
-| 1.x | No: update to the [latest release](https://github.com/Madhur-Prakash/Undo/releases/latest) |
+| 2.1.x (latest) | Yes |
+| 2.0.x and 1.x | No: update to the [latest release](https://github.com/Madhur-Prakash/Undo/releases/latest) |
 
 ## Reporting a vulnerability
 

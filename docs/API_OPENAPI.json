@@ -3,7 +3,7 @@
   "info": {
     "title": "Undo local API",
     "description": "Local, token-protected API of the Undo daemon.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "paths": {
     "/api/v1/ping": {
