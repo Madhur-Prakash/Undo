@@ -219,7 +219,7 @@ It finds Inno Setup 6 or 7 in the usual folders, or uses `ISCC=/path/to/ISCC.exe
 | Option | Effect |
 |---|---|
 | `--pull` | Run `git pull --ff-only` first |
-| `--no-build` | Install the newest `gui/installer/Undo-Setup-*.exe` that is already built |
+| `--no-build` | Install the newest `Undo-Setup-*.exe` already built, in `gui/installer/` or `releases/windows/` |
 | `--dev` | For a `uv tool install` development setup: reinstall with uv, restart the daemon, re-register autostart |
 
 ### Uninstalling

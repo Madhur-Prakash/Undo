@@ -40,6 +40,13 @@ Open any old version in its app, without restoring it.
   deleted.
 - CLI reference, Recovery, Troubleshooting (*printed a path instead of opening*, *changes to an
   opened file were not saved*, *opened copies are not deleted*), API, README.
+- [Development › Releasing](docs/DEVELOPMENT.md#releasing): the full checklist, keeping finished
+  files in `releases/`, and checking the archive's wheel versions before publishing.
+
+### Changed
+
+- `bash scripts/update_windows.sh --no-build` also finds installers kept in `releases/windows/`,
+  not only a fresh build in `gui/installer/`.
 
 ### Updating
 

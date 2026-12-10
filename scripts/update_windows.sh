@@ -4,6 +4,7 @@
 #   bash scripts/update_windows.sh              # build the installer from this code, install it
 #   bash scripts/update_windows.sh --pull       # git pull first
 #   bash scripts/update_windows.sh --no-build   # install the newest Undo-Setup-*.exe already built
+#                                               # (gui/installer/ or releases/windows/)
 #   bash scripts/update_windows.sh --dev        # development install (uv tool) instead of the installer
 #
 # Installed app (the default, for anyone who installed Undo-Setup-<version>.exe):
@@ -126,8 +127,9 @@ if [ "$BUILD" = 1 ]; then
   [ "$ok" = 1 ] || fail "the installer did not build; read the log named above in gui/installer/build/"
 fi
 
-SETUP="$(ls -t "$REPO"/gui/installer/Undo-Setup-*.exe 2>/dev/null | head -n1 || true)"
-[ -n "$SETUP" ] || fail "no gui/installer/Undo-Setup-*.exe found; run without --no-build"
+# A fresh build is in gui/installer/; finished releases are kept in releases/windows/.
+SETUP="$(ls -t "$REPO"/gui/installer/Undo-Setup-*.exe "$REPO"/releases/windows/Undo-Setup-*.exe 2>/dev/null | head -n1 || true)"
+[ -n "$SETUP" ] || fail "no Undo-Setup-*.exe in gui/installer/ or releases/windows/; run without --no-build"
 step "Installer: $(basename "$SETUP")"
 
 step "Closing the app and stopping the daemon"
