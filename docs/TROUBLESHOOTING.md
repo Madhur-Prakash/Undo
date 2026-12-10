@@ -411,6 +411,35 @@ undo exclude list
 
 ---
 
+### `undo open` printed a path instead of opening the file
+
+* **Cause:** no desktop to open it in: a Linux server, SSH, or no `xdg-open`.
+* **Fix:** copy the file from that path, or restore the version where you can open it:
+
+```sh
+undo open 12 -p                                    # just make the copy and print its path
+undo restore PATH --version 12 --to ~/old-copies   # a lasting copy
+```
+
+### Changes to an opened file were not saved
+
+* **Cause:** `undo open` opens a temporary **read-only copy**, deleted after an hour. It is not
+  your tracked file.
+* **Fix:** to get that version back, restore it: `undo restore PATH --version ID` (add `--to DIR`
+  to keep the current file).
+
+### Opened copies are not deleted
+
+* **Cause:** an app still has the copy open; Windows locks it.
+* **Fix:** close the app, then:
+
+```sh
+undo open --clean
+```
+
+* Copies are also deleted an hour after they were made (while the daemon runs), and all of them
+  when the daemon starts or stops. They live in `<data dir>/opened/`.
+
 ## Storage and disk space
 
 ### *stored* is larger than *original* in `undo status`

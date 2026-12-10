@@ -44,6 +44,8 @@ OPS: dict[str, tuple[str, str, str]] = {
     "activity": ("GET", "/history/log", "query"),
     "get_version": ("GET", "/versions/{version_id}", "query"),
     "version_content": ("GET", "/versions/{version_id}/preview", "query"),
+    "open_version": ("POST", "/versions/{version_id}/open", "body"),
+    "clear_opened": ("DELETE", "/opened", "query"),
     "diff_versions": ("GET", "/versions/diff", "query"),
     "diff_version_with_file": ("GET", "/versions/{version_id}/diff-file", "query"),
     "merge_source": ("GET", "/versions/{version_id}/merge-source", "query"),
@@ -101,6 +103,8 @@ WRITE_OPS = {
     "remove_exclusion",
     "set_setting",
     "update_settings",
+    "open_version",  # pins the blob while the copy is written
+    "clear_opened",
 }
 # Dry runs only read, so they do not need the lock in local mode.
 _DRY_RUN_CAPABLE = {

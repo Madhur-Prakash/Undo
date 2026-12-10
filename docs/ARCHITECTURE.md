@@ -37,7 +37,7 @@ that keep data safe under concurrency.
 | `storage/` | `BlobStore`, compression, deduplication, verification, garbage collection |
 | `versioning/` | Capture, version bookkeeping, history, snapshots, retention, diff, forget |
 | `filesystem/` | Exclusions, scanner, reconciler, event processor, watchers |
-| `recovery/` | Safe restore, folder and snapshot restore, deleted files, merge |
+| `recovery/` | Safe restore, folder and snapshot restore, deleted files, merge, opened copies |
 | `daemon/` | Process lock, health counters, scheduler, startup recovery and discovery (`lifecycle.py`), `DaemonManager` |
 | `api/` | FastAPI app factory, auth dependency, request schemas, routes |
 | `platform/` | Paths, permissions, autostart (systemd; Windows Run key) |
@@ -53,7 +53,9 @@ Inside the packages:
 * `filesystem/`: `Reconciler`, `EventProcessor`, `WatcherManager`; platform adapters `linux.py`
   (inotify limits) and `windows.py` (ReadDirectoryChangesW, USN probe).
 * `recovery/`: restore safety primitives, file and tree restore, point-in-time and snapshot
-  resolution, deleted files, `merge` (resolve a restore like a merge conflict).
+  resolution, deleted files, `merge` (resolve a restore like a merge conflict), `opened`
+  (temporary read-only copies for `undo open`, removed after an hour and when the daemon starts
+  or stops).
 
 ## Communication
 

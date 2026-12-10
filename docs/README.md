@@ -17,11 +17,14 @@
 | Install Undo | [Installation](INSTALLATION.md) |
 | Choose what to track | [What to track](INSTALLATION.md#choosing-what-to-track) |
 | Get a file back | [Recovery](RECOVERY.md) |
+| Open an old version in its app (video, photo, PDF) | [Storage › Opened copies](STORAGE.md#opened-copies) |
 | Resolve a conflict | [Comparing and resolving](RECOVERY.md#comparing-and-resolving-conflicts) |
 | Look up a command or setting | [CLI reference](CLI.md) |
 | Fix a problem | [Troubleshooting](TROUBLESHOOTING.md) |
 | Check that Undo starts automatically | [Windows](INSTALLATION.md#starting-at-sign-in), [Linux](INSTALLATION.md#5-start-the-daemon-and-keep-it-running) |
 | Move the data directory | [Storage › Moving](STORAGE.md#moving-the-data-directory) |
+| Know how renames and moves are kept | [Recovery › Renames and moves](RECOVERY.md#renames-and-moves) |
+| Track photos and videos | [Storage › Photos, videos](STORAGE.md#photos-videos-and-other-large-files) |
 | Update Windows | [Windows › Updating](INSTALLATION.md#updating) |
 | Update a Linux server | [Linux › Updating](INSTALLATION.md#updating-1) |
 | Work on the code | [Development](DEVELOPMENT.md) |

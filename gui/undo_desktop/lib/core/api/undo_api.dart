@@ -98,6 +98,13 @@ class UndoApi {
   Future<VersionDetail> version(int id) async => VersionDetail.fromJson(_m(await _req<Object>('GET', '/versions/$id')));
   Future<VersionContent> preview(int id) async =>
       VersionContent.fromJson(_m(await _req<Object>('GET', '/versions/$id/preview')));
+  /// Temporary read-only copy of a version to open in its app (`undo open`).
+  Future<OpenedVersion> openVersion(int id) async =>
+      OpenedVersion.fromJson(_m(await _req<Object>('POST', '/versions/$id/open')));
+
+  /// Delete all temporary copies made by [openVersion] (`undo open --clean`).
+  Future<OpenedCleanup> clearOpened() async =>
+      OpenedCleanup.fromJson(_m(await _req<Object>('DELETE', '/opened')));
   Future<VersionDiff> diff(int a, int b) async =>
       VersionDiff.fromJson(_m(await _req<Object>('GET', '/versions/diff', query: {'a': a, 'b': b})));
 

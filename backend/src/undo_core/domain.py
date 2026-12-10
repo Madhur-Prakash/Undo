@@ -451,6 +451,20 @@ class MergeWriteResult(_Model):
     note: str | None = None
 
 
+class OpenedVersion(_Model):
+    """A temporary read-only copy of a version, made to be opened in another app."""
+
+    version_id: int
+    path: str  # the copy, under <data dir>/opened/
+    size: int
+    expires_at: datetime  # removed automatically after this time
+
+
+class OpenedCleanup(_Model):
+    removed: int  # temporary copies deleted
+    in_use: int  # still open in an app; removed on a later pass
+
+
 class DoctorCheck(_Model):
     name: str
     ok: bool

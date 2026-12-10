@@ -517,3 +517,61 @@ def register(app: typer.Typer) -> None:
         typer.echo(d["text"], nl=False)
         if d["truncated"]:
             render.warn("output truncated")
+
+    @app.command("open")
+    def open_cmd(
+        ctx: typer.Context,
+        version_id: int | None = typer.Argument(None, help="Version id (from `undo history`)"),
+        print_path: bool = typer.Option(
+            False, "--print-path", "-p", help="Make the copy and print its path; don't open it"
+        ),
+        clean: bool = typer.Option(False, "--clean", help="Delete all temporary copies now"),
+        json_out: bool = typer.Option(False, "--json"),
+    ) -> None:
+        """Open a version in its default app (video player, image viewer, …).
+
+        Undo writes a temporary read-only copy under the data directory and opens that; the
+        tracked file is not touched. Copies are deleted after an hour, when the daemon starts or
+        stops, or with `undo open --clean`.
+        """
+        from undo_cli.launch import can_launch, launch
+
+        if clean:
+            if version_id is not None:
+                render.error("Give a version id or --clean, not both")
+                raise typer.Exit(2)
+            r = call(ctx, "clear_opened")
+            if json_out:
+                render.print_json(r)
+                return
+            render.success(
+                f"Deleted {r['removed']} temporary cop{'y' if r['removed'] == 1 else 'ies'}"
+            )
+            if r["in_use"]:
+                render.warn(
+                    f"{r['in_use']} still open in an app; close it and run `undo open --clean` again"
+                )
+            return
+        if version_id is None:
+            render.error(
+                "Missing version id", "Find it with `undo history PATH`, then `undo open ID`."
+            )
+            raise typer.Exit(2)
+        r = call(ctx, "open_version", version_id=version_id, spinner="Writing a temporary copy...")
+        launched = None if print_path or json_out else launch(r["path"])
+        if json_out:
+            render.print_json(r)
+            return
+        if print_path:
+            typer.echo(r["path"])
+            return
+        if launched is None:
+            render.success(f"Opened version {version_id} ({render.size(r['size'])})")
+        else:
+            reason = launched if can_launch() else "no desktop session (e.g. over SSH)"
+            render.warn(f"Not opened: {reason}. The copy is at:")
+            typer.echo(r["path"])
+        render.console.print(
+            f"[dim]Temporary read-only copy, deleted after {render.when(r['expires_at'], seconds=False)}"
+            " (or `undo open --clean`). Your file is not touched.[/dim]"
+        )

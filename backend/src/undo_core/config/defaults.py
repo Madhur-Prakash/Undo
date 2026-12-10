@@ -14,6 +14,9 @@ DEFAULT_CHUNK_SIZE = 4 * MIB
 DEFAULT_MAX_FILE_SIZE = 4 * GIB
 READ_BUFFER = 1 * MIB
 
+# Temporary copies made by `undo open` are removed this long after they were made.
+OPENED_KEEP_SECONDS = 3600
+
 # Default exclusion patterns. Trailing "/" means "directory with this name" (anywhere in a
 # tracked folder, with everything below it); other patterns match file or directory names.
 # They cover version-control internals, tool caches, temporary and log files, and installed packages:

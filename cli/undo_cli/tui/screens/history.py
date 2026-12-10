@@ -98,6 +98,7 @@ class FileHistoryScreen(Screen[None]):
         ("r", "restore", "Restore version"),
         ("d", "diff", "Diff with previous"),
         ("v", "view", "View content"),
+        ("o", "open", "Open in app"),
         ("i", "info", "Version details"),
         ("x", "delete_version", "Delete version"),
         ("f", "forget", "Delete history"),
@@ -144,7 +145,7 @@ class FileHistoryScreen(Screen[None]):
             f"{'[red]deleted ' + when(f['deleted_at']) + '[/red]' if f['is_deleted'] else '[green]live[/green]'} · "
             f"{f['version_count']} versions · size {size(f.get('size'))}"
             + (f"\n[dim]former paths: {', '.join(former)}[/dim]" if former else "")
-            + "\n[dim]r restore · d diff with previous · v view · i details · "
+            + "\n[dim]r restore · d diff with previous · v view · o open in app · i details · "
             "x delete version · f delete history · c compare with disk · m merge into file · "
             "Esc back[/dim]"
         )
@@ -230,7 +231,7 @@ class FileHistoryScreen(Screen[None]):
         body = (
             c["text"]
             if c["is_text"]
-            else f"Binary content ({size(c['size'])}). Use restore to get a copy."
+            else f"Binary content ({size(c['size'])}). Press o to open it in its app."
         )
         if c["truncated"] and c["is_text"]:
             body += "\n\n[... truncated ...]"
@@ -239,6 +240,36 @@ class FileHistoryScreen(Screen[None]):
         self.app.call_from_thread(
             self.app.push_screen, TextModal(f"Version {version_id}", Text(body))
         )
+
+    def action_open(self) -> None:
+        v = self._selected()
+        if not v:
+            return
+        if not v["blob_hash"]:
+            self.app.notify(
+                "This version records a deletion; open an earlier one", severity="warning"
+            )
+            return
+        self.open_version(v["id"])
+
+    @work(thread=True, group="open")
+    def open_version(self, version_id: int) -> None:
+        """Temporary read-only copy, opened in its default app (like `undo open`)."""
+        from undo_cli.launch import launch
+
+        self.app.call_from_thread(self.app.notify, f"Opening version {version_id} ...")
+        try:
+            r = self.app.backend.call("open_version", version_id=version_id)  # type: ignore[attr-defined]
+        except UndoError as exc:
+            self.app.call_from_thread(self.app.notify, exc.message, severity="error")
+            return
+        problem = launch(r["path"])
+        if problem is None:
+            message = f"Opened version {version_id}: a temporary copy, deleted after an hour."
+            self.app.call_from_thread(self.app.notify, message)
+        else:
+            message = f"Not opened ({problem}). Temporary copy (deleted after an hour): {r['path']}"
+            self.app.call_from_thread(self.app.notify, message, severity="warning", timeout=15)
 
     def action_compare_disk(self) -> None:
         v = self._selected()

@@ -1711,6 +1711,105 @@
         }
       }
     },
+    "/api/v1/versions/{version_id}/open": {
+      "post": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Open Version",
+        "description": "Write a temporary read-only copy under <data dir>/opened/ (removed after an hour).",
+        "operationId": "open_version_api_v1_versions__version_id__open_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Version Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedVersion"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/opened": {
+      "delete": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Clear Opened",
+        "description": "Delete the temporary copies made by open; copies still open in an app are kept.",
+        "operationId": "clear_opened_api_v1_opened_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "expired_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only copies older than an hour",
+              "default": false,
+              "title": "Expired Only"
+            },
+            "description": "Only copies older than an hour"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedCleanup"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/versions/{version_id}/content": {
       "get": {
         "tags": [
@@ -4033,6 +4132,54 @@
           "bytes_written"
         ],
         "title": "MergeWriteResult"
+      },
+      "OpenedCleanup": {
+        "properties": {
+          "removed": {
+            "type": "integer",
+            "title": "Removed"
+          },
+          "in_use": {
+            "type": "integer",
+            "title": "In Use"
+          }
+        },
+        "type": "object",
+        "required": [
+          "removed",
+          "in_use"
+        ],
+        "title": "OpenedCleanup"
+      },
+      "OpenedVersion": {
+        "properties": {
+          "version_id": {
+            "type": "integer",
+            "title": "Version Id"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version_id",
+          "path",
+          "size",
+          "expires_at"
+        ],
+        "title": "OpenedVersion",
+        "description": "A temporary read-only copy of a version, made to be opened in another app."
       },
       "PathHistoryInfo": {
         "properties": {

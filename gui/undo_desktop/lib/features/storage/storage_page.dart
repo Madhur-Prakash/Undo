@@ -159,6 +159,21 @@ class _StoragePageState extends ConsumerState<StoragePage> {
                     label: const Text('Apply retention now'),
                   ),
                   Tooltip(
+                    message: 'Delete the temporary copies made by Open now (undo open --clean). '
+                        'They are also deleted after an hour, and when the daemon starts or stops.',
+                    child: OutlinedButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () => _run(() async {
+                                final r = await api.clearOpened();
+                                return 'Deleted ${r.removed} temporary opened cop${r.removed == 1 ? 'y' : 'ies'}'
+                                    '${r.inUse > 0 ? '; ${r.inUse} still open in an app (close it and try again)' : ''}';
+                              }),
+                      icon: const Icon(Icons.layers_clear_outlined),
+                      label: const Text('Delete opened copies'),
+                    ),
+                  ),
+                  Tooltip(
                     message: 'Check the data directory, database, disk space and monitoring (undo doctor)',
                     child: OutlinedButton.icon(
                       onPressed: _busy

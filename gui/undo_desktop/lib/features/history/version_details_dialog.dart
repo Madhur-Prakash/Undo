@@ -1,4 +1,4 @@
-// Version details: timestamp, size, hash, compression; restore, compare and preview actions.
+// Version details: timestamp, size, hash, compression; preview, open, compare and restore actions.
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
 import '../../core/util/format.dart';
+import '../../core/util/launch.dart';
 import '../../shared/widgets.dart';
 import '../restore/merge_editor.dart';
 import '../restore/restore_dialog.dart';
@@ -47,6 +48,16 @@ class VersionDetailsDialog extends ConsumerWidget {
                 onPressed: () => showPreview(context, ref, d.version),
                 icon: const Icon(Icons.visibility_outlined),
                 label: const Text('Preview'),
+              ),
+            if (d.version.hasContent)
+              Tooltip(
+                message: 'Open a temporary read-only copy in its app (undo open). '
+                    'Your file is not touched; the copy is deleted after an hour.',
+                child: OutlinedButton.icon(
+                  onPressed: () => openVersion(context, ref, d.version),
+                  icon: const Icon(Icons.open_in_new),
+                  label: const Text('Open'),
+                ),
               ),
             if (d.version.hasContent && d.previousVersionId != null)
               OutlinedButton.icon(
@@ -189,6 +200,7 @@ Future<void> showPreview(
               return EmptyState(
                 icon: Icons.insert_drive_file_outlined,
                 title: 'Binary content (${formatBytes(c.size)})',
+                message: 'Use Open to view it in its app.',
               );
             }
             return Container(
@@ -214,5 +226,20 @@ Future<void> showPreview(
         ),
       ],
     ),
+  );
+}
+
+/// Writes a temporary read-only copy of [v] and opens it in its default app (`undo open`).
+Future<void> openVersion(BuildContext context, WidgetRef ref, VersionInfo v) async {
+  final opened = await runAction(context, () => ref.read(apiProvider).openVersion(v.id));
+  if (opened == null || !context.mounted) return;
+  final problem = await openInDefaultApp(opened.path);
+  if (!context.mounted) return;
+  showMessage(
+    context,
+    problem == null
+        ? 'Opened ${v.name} (version ${v.id}): a temporary copy, deleted after an hour'
+        : 'Could not open it ($problem). Temporary copy: ${opened.path}',
+    error: problem != null,
   );
 }

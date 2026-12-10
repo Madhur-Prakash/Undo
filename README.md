@@ -71,6 +71,8 @@ Think of Git, but for ordinary files, running quietly in the background.
   publishing, crash recovery and safe garbage collection.
 - **Recovery**: restore a file to the latest version, a specific version, a point in time or the
   version before a change. Recover deleted files. Restore whole directories. Dry runs everywhere.
+- **Open any old version** in its app (video player, image viewer, PDF reader) without restoring
+  it: `undo open ID` writes a temporary read-only copy, deleted after an hour.
 - **Safe restore**: never overwrites silently. Overwriting needs an explicit flag, and the content
   being replaced is versioned first.
 - **Renames and moves** keep their history. Search by current *or former* path.

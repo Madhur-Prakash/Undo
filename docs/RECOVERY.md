@@ -119,9 +119,35 @@ undo restore ~/project --at 2026-11-24T14:00 --to ~/project-as-of-2pm   # into a
 | A snapshot | `undo snapshot restore NAME [--path SUBDIR]` |
 | Anything, somewhere else | add `--to DIR` |
 | Preview only | add `--dry-run` |
+| Just look at an old version (video, photo, PDF, …) | `undo open ID`: a temporary read-only copy in its app ([details](STORAGE.md#opened-copies)) |
 
 `PATH` may be a file's current path or any former path (renames and moves are tracked).
 Times without an offset are local time; relative times count back from now.
+
+## Renames and moves
+
+A renamed or moved file keeps its whole history. Undo records a **RENAME** (same folder) or
+**MOVE** (another folder) version that points at the content already stored, so no data is copied.
+
+* **Moving a folder** moves the history of every file inside it.
+* **Find it by any name:** `undo search OLD-NAME` matches former paths; `undo history` lists them.
+* **Restore from either path:** the old one or the new one.
+
+How Undo notices:
+
+* **Daemon running:** the operating system reports the move and Undo records it at once.
+* **Missed** (daemon stopped, events dropped): the next scan pairs each vanished file with a new one:
+  1. by file ID (NTFS file index on Windows, inode on Linux), if the name or size also matches;
+  2. else by identical content and size, if exactly one file matches.
+  3. no match: a deletion of the old path and a new file. Both histories stay recoverable.
+
+Edge cases:
+
+| You do | Undo records |
+|---|---|
+| Rename and edit at once | the rename, then the edit as a new version |
+| Move onto an existing file name | the file that was there as deleted ("replaced by move"); its history is kept |
+| Move out of the tracked folder, or into an excluded one | a deletion; the last version stays recoverable |
 
 ## Restore guarantees
 

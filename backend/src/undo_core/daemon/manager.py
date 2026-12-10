@@ -14,6 +14,7 @@ from pathlib import Path
 import uvicorn
 
 from undo_core import API_VERSION, __version__
+from undo_core.config.defaults import OPENED_KEEP_SECONDS
 from undo_core.config.token import ensure_token
 from undo_core.context import UndoContext
 from undo_core.daemon.health import HealthState
@@ -26,6 +27,7 @@ from undo_core.filesystem.adapters import get_adapter
 from undo_core.filesystem.event_processor import EventProcessor
 from undo_core.filesystem.watcher import WatcherManager
 from undo_core.platform.paths import UndoPaths
+from undo_core.recovery.opened import clear_opened
 from undo_core.roots import root_ref
 from undo_core.service import UndoService
 from undo_core.utils.errors import NotInitializedError, UndoError
@@ -230,6 +232,22 @@ class DaemonManager:
         for err in report.errors[:5]:
             self.state.error(err)
 
+    def _clear_opened(self, *, expired_only: bool) -> None:
+        """Remove temporary `undo open` copies; never lets an error stop the daemon."""
+        if self.ctx is None:
+            return
+        try:
+            result = clear_opened(
+                self.ctx.paths.data_dir, older_than=OPENED_KEEP_SECONDS if expired_only else None
+            )
+            if result.removed or result.in_use:
+                log.info(
+                    "temporary opened copies cleaned",
+                    extra={"removed": result.removed, "in_use": result.in_use},
+                )
+        except Exception as exc:
+            log.warning("could not clean opened copies", extra={"error": str(exc)})
+
     def _schedule_jobs(self) -> None:
         ctx, service, sched = self.ctx, self.service, self.scheduler
         assert ctx is not None and service is not None and sched is not None
@@ -252,6 +270,7 @@ class DaemonManager:
             self.watchers.sync(self._enabled_roots())
             with ctx.db.write() as s:
                 PinRepository(s).purge_older_than(utcnow() - timedelta(hours=6))
+            self._clear_opened(expired_only=True)
 
         s = ctx.settings
         sched.add(
@@ -308,6 +327,7 @@ class DaemonManager:
                 extra={"data_dir": str(self.paths.data_dir), "version": __version__},
             )
             self.state.recovery = startup_recovery(self.ctx)
+            self._clear_opened(expired_only=False)  # temporary `undo open` copies
             self.service = UndoService(self.ctx, hooks=self)
             token = ensure_token(self.paths.token_path)
             self._start_components()
@@ -331,6 +351,7 @@ class DaemonManager:
             self._stop_components()
             remove_daemon_info(self.paths)
             if self.ctx is not None:
+                self._clear_opened(expired_only=False)
                 with contextlib.suppress(Exception):
                     self.ctx.db.checkpoint()
                 self.ctx.close()

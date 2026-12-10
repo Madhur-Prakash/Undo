@@ -1,4 +1,5 @@
-"""Storage statistics, verification, garbage collection and health checks (doctor)."""
+"""Storage statistics, verification, garbage collection, health checks (doctor) and
+deleting temporary opened copies."""
 
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ class StoragePane(DataPane):
             yield Button("Retention preview", id="retention")
             yield Button("Apply retention", id="retention-apply", variant="error")
             yield Button("Checks", id="doctor")
+            yield Button("Clear opened", id="clear-opened")
         with VerticalScroll():
             yield Static(id="stats")
             yield Static(id="result")
@@ -51,6 +53,8 @@ class StoragePane(DataPane):
             self.run("apply_retention", dry_run=True)
         elif bid == "doctor":
             self.run("doctor")
+        elif bid == "clear-opened":
+            self.run("clear_opened")
         elif bid == "retention-apply":
 
             def apply(ok: bool | None) -> None:
@@ -104,7 +108,11 @@ class StoragePane(DataPane):
         except UndoError as exc:
             self.app.call_from_thread(self.app.notify, exc.message, severity="error")
             return
-        if op == "doctor":  # same checks as `undo doctor`
+        if op == "clear_opened":  # same as `undo open --clean`
+            text = f"[bold]Opened copies[/bold]: deleted {r['removed']}"
+            if r["in_use"]:
+                text += f" · {r['in_use']} still open in an app (close it and try again)"
+        elif op == "doctor":  # same checks as `undo doctor`
             marks = {"warning": "[yellow]warn[/yellow]", "error": "[bold red]FAIL[/bold red]"}
             text = "[bold]Checks[/bold]\n" + "\n".join(
                 f"{'[green]ok[/green]' if c['ok'] else marks.get(c['severity'], '[yellow]warn[/yellow]')}  "

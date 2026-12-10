@@ -696,3 +696,25 @@ class DoctorCheck {
   final String severity; // info | warning | error
   final String detail;
 }
+
+/// A temporary read-only copy of a version, made to open it in another app (`undo open`).
+class OpenedVersion {
+  OpenedVersion.fromJson(Map<String, dynamic> j)
+      : versionId = _i(j['version_id']),
+        path = j['path'] as String,
+        size = _i(j['size']),
+        expiresAt = _dt(j['expires_at']);
+  final int versionId;
+  final String path;
+  final int size;
+  final DateTime? expiresAt;
+}
+
+/// Result of deleting temporary copies (`undo open --clean`).
+class OpenedCleanup {
+  OpenedCleanup.fromJson(Map<String, dynamic> j)
+      : removed = _i(j['removed']),
+        inUse = _i(j['in_use']);
+  final int removed;
+  final int inUse;
+}

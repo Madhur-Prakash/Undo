@@ -50,6 +50,8 @@ random port is used). The actual address is in `<data>/daemon.json`.
 | `GET /versions/{id}` | | `VersionDetail` |
 | `GET /versions/{id}/preview` | `max_bytes` | `VersionContent` |
 | `GET /versions/{id}/content` | | raw bytes (streamed) |
+| `POST /versions/{id}/open` | | `OpenedVersion` (`path`, `size`, `expires_at`): a temporary read-only copy under `<data dir>/opened/`; the client opens it |
+| `DELETE /opened?expired_only=bool` | | `OpenedCleanup` (`removed`, `in_use`): delete temporary copies |
 | `GET /versions/{id}/diff-file?path=` | path optional (default: the file's location) | `FileDiff`: the file on disk vs the version |
 | `GET /versions/{id}/merge-source?path=` | | `MergeSource`: both sides as lines, hunks, `current_hash`, line ending, saved draft |
 | `POST /merge/write` | `{path, text, version_id, expected_hash}` | `MergeWriteResult` (refused if the file changed since `expected_hash`) |

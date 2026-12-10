@@ -5,6 +5,42 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Open any old version in its app, without restoring it.
+
+### Added
+
+- `undo open VERSION`: opens a version in its default app (video player, image viewer, PDF
+  reader, …). Undo writes a temporary **read-only** copy and opens that; the tracked file is not
+  touched and nothing is recorded.
+  - `-p` / `--print-path` makes the copy and prints its path; `--json` returns it.
+  - On a Linux server or over SSH (no desktop) it prints the path instead of opening.
+- `undo open --clean`: deletes all temporary copies now.
+- Same actions in the TUI and the app:
+
+| | App | TUI | CLI |
+|---|---|---|---|
+| Open a version | open icon on a version, or *Open* in its details | file history › `o` | `undo open ID` |
+| Delete opened copies | *Storage* › *Delete opened copies* | *Storage* › *Clear opened* | `undo open --clean` |
+
+- Local API: `POST /versions/{id}/open`, `DELETE /opened`.
+
+### Temporary copies are deleted completely
+
+- Each copy (its folder and file) is deleted an hour after it was made: by the daemon's check
+  every 30 s, and before each new copy.
+- All copies are deleted when the daemon starts and when it stops.
+- A copy still open in an app that locks it (Windows) is deleted on a later pass.
+- Copies live in `<data dir>/opened/`.
+
+### Documentation
+
+- [Storage › Opened copies](docs/STORAGE.md#opened-copies): where copies go and when they are
+  deleted.
+- CLI reference, Recovery, Troubleshooting (*printed a path instead of opening*, *changes to an
+  opened file were not saved*, *opened copies are not deleted*), API, README.
+
 ## [2.0.0] - 2026-11-29
 
 Clearer command names. **Breaking:** scripts that use the old names must be updated.
@@ -75,6 +111,10 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
 - [CLI › Pause, resume and deinit](docs/CLI.md#pause-resume-and-deinit): what each does, and
   where to find it in the app, the TUI and the CLI.
 - CLI: destructive commands need `-y` with `--json`.
+- [Recovery › Renames and moves](docs/RECOVERY.md#renames-and-moves): how renames are detected,
+  and what happens when a file moves out of a tracked folder or onto an existing name.
+- [Storage › Photos, videos](docs/STORAGE.md#photos-videos-and-other-large-files): tracked but
+  not compressed, full copy per edit, no preview. Setting a list (`skip_extensions`) replaces it.
 - Troubleshooting: overlapping folders; new entry for *"already tracked but paused"*.
 
 ### Updating
@@ -352,6 +392,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[Unreleased]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...HEAD
 [2.0.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.1.0...v1.2.0

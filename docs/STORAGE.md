@@ -22,6 +22,7 @@ undo-data/
 ├── trash/               objects being removed by an in-flight garbage collection
 ├── quarantine/          corrupt objects replaced during repair
 ├── merge-drafts/        saved merges: progress and resolutions (deleted once the file is restored)
+├── opened/             temporary read-only copies made by `undo open` (deleted after an hour)
 └── logs/undo.log        JSON-lines log, rotated (10 MiB × 5)
 ```
 
@@ -154,6 +155,17 @@ undo --data-dir D:\UndoData status
 Each blob records `compression_algorithm` (`zstd`, `none` or `chunked`), the level used, the
 original size and the stored size. Frames are written with zstd content checksums.
 
+* **Where:** app *Settings* › *Compression*; TUI *Settings* (`7`), select the key, Enter.
+* **Data that does not shrink** is stored raw even if its type is not in the list.
+* **Setting `skip_extensions` replaces the whole list.** To add a type, set the full list again:
+
+```sh
+undo settings show compression
+undo settings set compression.skip_extensions '[".mp4", ".mov", ".zip", ".jpg", ".png", ".braw"]'
+```
+
+In the app and the TUI the field shows the current list, so you can add to it.
+
 ## Deduplication
 
 * **Whole-file** (always on): identical content anywhere in any tracked root, in any version, is
@@ -166,7 +178,76 @@ original size and the stored size. Frames are written with zstd content checksum
   Fixed-size chunking helps with in-place edits (VM images, large binaries) but not with
   insertions that shift data.
 
+Chunking changes only how Undo stores its copies; your files on disk are never split.
+
+| Helps | Rarely helps |
+|---|---|
+| VM disks (`.vhdx`, `.vmdk`, `.qcow2`) | re-exported video and photos (most bytes change) |
+| databases (`.sqlite`, `.mdf`) | archives and Office files (`.zip`, `.docx`) |
+| big files edited in place | text with insertions near the start |
+
+* **Turn on:** app *Settings* › *Chunk deduplication*, or `undo settings set chunking.enabled true`.
+* **Cost:** more database rows; slightly slower capture and restore of big files.
+
 The public API is identical for both kinds: callers only see blob hashes.
+
+## Photos, videos and other large files
+
+* **Tracked like any file:** every change is a new version you can restore.
+* **Not compressed:** images, audio, video and archives are already compressed, so they are
+  stored as they are (see [Compression](#compression)).
+* **Every edit is a full copy:** re-saving a 2 GB video three times stores about 6 GB. Limit it
+  with [retention](#retention), or exclude the folder.
+* **Duplicates are free:** the same file in ten folders is stored once.
+* **Size limit:** files over 4 GiB are skipped (`too_large` in `undo skipped`). Raise it:
+
+```sh
+undo settings set capture.max_file_size 20GB
+```
+
+* **Half-written files** (an export or copy still running) are captured once their size and
+  modification time stop changing.
+* **No preview inside Undo:** content preview and compare are for text. To watch or view an old
+  version, open it in its app (see [Opened copies](#opened-copies)); the original is not touched:
+
+```sh
+undo history "C:\Videos\intro.mp4"
+undo open 12
+```
+
+  In the app: the open icon on a version (or *Open* in its details). In the TUI: `o`.
+
+* **Skip media you don't need versioned:**
+
+```sh
+undo exclude add "Raw Footage/"
+undo exclude add "*.mov"
+```
+
+## Opened copies
+
+`undo open VERSION` (TUI `o`, app *Open*) writes a temporary copy of a version and opens it in
+the system's default app.
+
+* **Where:** `<data dir>/opened/v<version>-<time>-<random>/<file name>`. The file keeps its name,
+  so the right app opens it.
+* **Read-only:** it is a copy. Edits do not reach the tracked file; to get a version back, restore it.
+* **Verified:** the content is checked against its hash while it is written.
+* **Nothing is recorded:** opening adds no version and changes no history.
+
+They are deleted completely, folder and file:
+
+| When | What is deleted |
+|---|---|
+| An hour after a copy was made | that copy (daemon check every 30 s, and before each new copy) |
+| The daemon starts or stops | all copies |
+| `undo open --clean`, app *Storage* › *Delete opened copies*, TUI *Storage* › *Clear opened* | all copies, now |
+
+* A copy still open in an app that locks it (common on Windows) is skipped and deleted on a
+  later pass; `--clean` reports how many are still in use.
+* Without the daemon (local mode), expired copies are deleted the next time you open one, or with
+  `undo open --clean`.
+* Copies take disk space until deleted: opening a 4 GB video writes 4 GB.
 
 ## Metadata (SQLite)
 

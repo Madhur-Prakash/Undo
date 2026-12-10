@@ -20,6 +20,8 @@ from undo_core.domain import (
     MergeDraft,
     MergeSource,
     MergeWriteResult,
+    OpenedCleanup,
+    OpenedVersion,
     VersionContent,
     VersionDetail,
     VersionDiff,
@@ -149,6 +151,21 @@ def preview(
     service: UndoService = Depends(get_service),
 ) -> VersionContent:
     return service.version_content(version_id, max_bytes=max_bytes)
+
+
+@router.post("/versions/{version_id}/open", response_model=OpenedVersion)
+def open_version(version_id: int, service: UndoService = Depends(get_service)) -> OpenedVersion:
+    """Write a temporary read-only copy under <data dir>/opened/ (removed after an hour)."""
+    return service.open_version(version_id)
+
+
+@router.delete("/opened", response_model=OpenedCleanup)
+def clear_opened(
+    expired_only: bool = Query(False, description="Only copies older than an hour"),
+    service: UndoService = Depends(get_service),
+) -> OpenedCleanup:
+    """Delete the temporary copies made by open; copies still open in an app are kept."""
+    return service.clear_opened(expired_only=expired_only)
 
 
 @router.get("/versions/{version_id}/content")

@@ -139,6 +139,8 @@ undo storage gc                      # frees the space
 | `undo diff-file VERSION [PATH] [-u]` | Compare a version with the file on disk. |
 | `undo diff A B [-u]` | Compare two versions side by side. |
 | `undo cat VERSION` | Print a text version. |
+| `undo open VERSION [-p] [--json]` | Open a version in its default app (video player, image viewer, PDF reader, …) via a temporary copy. |
+| `undo open --clean` | Delete all temporary copies now. |
 | `undo forget PATH [--before TIME] [--dry-run] [-y]` | Remove a file's or folder's history (details below). |
 | `undo delete-versions ID... [-y]` | Delete individual versions. Refuses a file's latest version (use `forget`) and versions in a snapshot. |
 
@@ -161,6 +163,14 @@ undo storage gc                      # frees the space
     or snapshot restore);
   * offers to resume saved progress;
   * tracked files only; not binary; at most 2 MiB.
+* `undo open`:
+  * writes a **read-only temporary copy** under `<data dir>/opened/` and opens that; the
+    tracked file is not touched and no version is recorded;
+  * `-p` (`--print-path`) makes the copy and prints its path without opening it;
+  * on a Linux server or over SSH (no desktop) it prints the path instead;
+  * copies are deleted after an hour, when the daemon starts or stops, or with `--clean`;
+    a copy still open in an app that locks it (Windows) is deleted on a later pass;
+  * a version that records a deletion has no content: open an earlier one.
 * `undo forget`:
   * `--before` (ISO, or relative such as `30d`, `2w`) removes only older versions and keeps each
     file's latest version;
@@ -233,6 +243,9 @@ undo config --path        # where config.json is
 `undo settings show [SECTION|KEY]` and `undo settings set KEY VALUE`. Sizes accept units
 (`500MB`, `2GiB`), lists accept JSON or comma-separated values, `none` clears optional values.
 
+* **Setting a list replaces it** (`compression.skip_extensions`, `exclusions.defaults`). Run
+  `undo settings show KEY` first and set the full list with your change.
+
 | Key | Default | |
 |---|---|---|
 | `compression.enabled` / `compression.level` | true / 3 | Zstandard |
@@ -299,7 +312,7 @@ are added once on upgrade; a default you removed never comes back.
 
 **File history**
 
-* `v` view content · `i` details · `r` restore
+* `v` view content · `o` open in its app (like `undo open`) · `i` details · `r` restore
 * `d` compare with the previous version · `c` compare with the file on disk
 * `m` merge into the file
 * `x` delete this version (not the latest) · `f` delete the file's history
@@ -327,7 +340,7 @@ are added once on upgrade; a default you removed never comes back.
 **Storage**
 
 * buttons: Verify · GC preview · Run GC · Retention preview · Apply retention · Checks
-  (`undo doctor`)
+  (`undo doctor`) · Clear opened (`undo open --clean`)
 
 Restores always show a **Preview** first, and replacing existing files needs the *Overwrite* tick.
 

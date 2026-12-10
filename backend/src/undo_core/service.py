@@ -10,14 +10,14 @@ import os
 import shutil
 import sys
 from collections.abc import Iterator
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Protocol
 
 from sqlalchemy import delete, func, select, update
 
 from undo_core import API_VERSION, __version__
-from undo_core.config.defaults import BUILTIN_EXCLUSIONS
+from undo_core.config.defaults import BUILTIN_EXCLUSIONS, OPENED_KEEP_SECONDS
 from undo_core.context import UndoContext
 from undo_core.database.models import (
     Blob,
@@ -56,6 +56,8 @@ from undo_core.domain import (
     MergeDraft,
     MergeSource,
     MergeWriteResult,
+    OpenedCleanup,
+    OpenedVersion,
     ReconcileReport,
     RestoreResult,
     RetentionReport,
@@ -82,6 +84,7 @@ from undo_core.platform.paths import (
     validate_relative,
 )
 from undo_core.recovery import merge as merging
+from undo_core.recovery import opened as opened_copies
 from undo_core.recovery.deleted_files import list_deleted
 from undo_core.recovery.directory_restore import entries_at, entries_from_snapshot
 from undo_core.recovery.restore import RestoreEntry
@@ -448,6 +451,38 @@ class UndoService:
         if detail.blob is None:
             raise InvalidInputError(f"Version {version_id} has no content (deletion marker)")
         return detail, self.ctx.store.iter_content(detail.blob.hash)
+
+    def open_version(self, version_id: int) -> OpenedVersion:
+        """Write a temporary read-only copy of a version for opening in another app.
+
+        The tracked file is not touched. The copy is removed automatically after
+        OPENED_KEEP_SECONDS (see :mod:`undo_core.recovery.opened`).
+        """
+        detail = self.get_version(version_id)
+        if detail.blob is None:
+            raise InvalidInputError(
+                f"Version {version_id} has no content (it records a deletion); open an earlier one"
+            )
+        path, size = opened_copies.write_opened(
+            self.ctx.paths.data_dir,
+            self.ctx.store,
+            version_id=version_id,
+            digest=detail.blob.hash,
+            name=detail.file.name,
+        )
+        return OpenedVersion(
+            version_id=version_id,
+            path=str(path),
+            size=size,
+            expires_at=utcnow() + timedelta(seconds=OPENED_KEEP_SECONDS),
+        )
+
+    def clear_opened(self, *, expired_only: bool = False) -> OpenedCleanup:
+        """Delete temporary copies made by open_version: all of them, or only expired ones."""
+        result = opened_copies.clear_opened(
+            self.ctx.paths.data_dir, older_than=OPENED_KEEP_SECONDS if expired_only else None
+        )
+        return OpenedCleanup(removed=result.removed, in_use=result.in_use)
 
     def diff_versions(self, a: int, b: int) -> VersionDiff:
         va, vb = self.get_version(a), self.get_version(b)

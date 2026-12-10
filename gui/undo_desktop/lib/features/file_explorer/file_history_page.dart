@@ -1,4 +1,4 @@
-// One file's versions, path history and restore/recover actions.
+// One file's versions, path history and open/restore/recover actions.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -132,6 +132,12 @@ class FileHistoryPage extends ConsumerWidget {
                         refreshAll(ref);
                       }
                     },
+                  ),
+                if (v.hasContent)
+                  IconButton(
+                    tooltip: 'Open in its app (temporary read-only copy, deleted after an hour)',
+                    icon: const Icon(Icons.open_in_new),
+                    onPressed: () => openVersion(context, ref, v),
                   ),
                 if (v.hasContent)
                   TextButton.icon(
