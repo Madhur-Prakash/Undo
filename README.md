@@ -85,9 +85,10 @@ Think of Git, but for ordinary files, running quietly in the background.
 
 ## Screenshots
 
+* The video at the top shows the CLI (`undo history`, `undo recover`) and the terminal UI in action.
 * The desktop app (Flutter, Material 3) has six sections: Overview, Files, History, Snapshots,
   Storage and Settings.
-* Screenshots are not committed to the repository. To see the real app:
+* Screenshots of the desktop app are not committed to the repository. To see the real app:
 
 ```sh
 make gui            # or: ./make.sh gui
