@@ -40,6 +40,8 @@ Every version of every file in the folders you choose, kept automatically.</p>
 
 </div>
 
+https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
+
 ---
 
 **Undo** watches the folders you choose and automatically keeps every version of every file: no
