@@ -322,6 +322,17 @@ are added once on upgrade; a default you removed never comes back.
 
 * `c` create · `d` compare · `r` restore · `n` rename · `x` delete
 
+Creating a snapshot (`c`) opens a form with three fields:
+
+| Field | What to enter |
+|---|---|
+| Name | Required. Must be unique within the folder. |
+| Description | Optional. |
+| Root | The folder to snapshot. Pick it from the list of tracked folders; the first one is selected to start with. |
+
+Press *Create*: Undo scans the folder, then records every file's current version, the same as
+`undo snapshot create`.
+
 **Restore preview**
 
 * `c` compare the selected file with the disk
