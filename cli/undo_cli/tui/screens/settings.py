@@ -20,6 +20,16 @@ CHOICES: dict[str, list[tuple[str, str]]] = {
         ("hourly", "hourly"),
         ("daily", "daily"),
         ("weekly", "weekly"),
+        ("custom (snapshots.every)", "custom"),
+    ],
+    "snapshots.weekday": [
+        ("Monday", "mon"),
+        ("Tuesday", "tue"),
+        ("Wednesday", "wed"),
+        ("Thursday", "thu"),
+        ("Friday", "fri"),
+        ("Saturday", "sat"),
+        ("Sunday", "sun"),
     ],
     "daemon.log_level": [
         ("DEBUG (most detail)", "DEBUG"),
@@ -35,7 +45,12 @@ HELP: dict[str, str] = {
     "(a folder with no changes is skipped)",
     "snapshots.keep": "Automatic snapshots kept per folder (1-1000); older ones are deleted. "
     "Your own snapshots are never deleted automatically",
-    "updates.check": "Check GitHub for a newer Undo release, at most every 6 hours "
+    "snapshots.every": "For schedule custom: how often, a number and m, h or d "
+    "(90m, 6h, 2d; 5m to 365d)",
+    "snapshots.at": "For daily and weekly: local time of day, 24-hour (09:00). Empty: daily is "
+    "24 hours after the last one, weekly is midnight",
+    "snapshots.weekday": "For weekly: the day of the week",
+    "updates.check": "Check GitHub for the latest version of Undo "
     "(nothing about your files is sent)",
 }
 

@@ -52,6 +52,20 @@ class FakeApi implements UndoApi {
   @override
   Future<VersionDetail> version(int id) async => VersionDetail.fromJson(_m('version'));
   @override
+  Future<SnapshotSchedule> snapshotSchedule() async => SnapshotSchedule.fromJson({
+        'schedule': 'daily',
+        'every': '6h',
+        'at': '09:00',
+        'weekday': 'mon',
+        'keep': 7,
+        'summary': 'Every day at 09:00',
+        'next_run': '2030-01-02T09:00:00Z',
+        'last_run': '2030-01-01T09:00:00Z',
+        'automatic_count': 1,
+        'folder_count': 1,
+        'daemon_running': true,
+      });
+  @override
   Future<UpdateInfo> checkUpdate({bool force = false}) async {
     updateChecks++;
     return UpdateInfo.fromJson(_m('update'));
@@ -167,6 +181,48 @@ void main() {
     await _settle(tester);
     expect(api.updateChecks, 1);
     expect(find.textContaining('Undo 9.9.9 is available'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('settings: schedule controls follow the chosen schedule', (tester) async {
+    await _pump(tester, const SettingsPage(), size: const Size(1280, 900));
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('Automatic snapshots'), 400, scrollable: scrollable);
+    // daily: a time, no interval or day
+    expect(find.text('Time'), findsOneWidget);
+    expect(find.text('Every'), findsNothing);
+    expect(find.text('Day'), findsNothing);
+    expect(find.textContaining('Saved: Every day at 09:00'), findsOneWidget);
+    expect(find.textContaining('Keep 7: each folder keeps its newest 7'), findsOneWidget);
+
+    Future<void> choose(String label) async {
+      await tester.tap(find.text('Every day').first);
+      await _settle(tester);
+      await tester.tap(find.text(label).last);
+      await _settle(tester);
+    }
+
+    await choose('Custom interval');
+    expect(find.text('Every'), findsOneWidget);
+    expect(find.text('hours'), findsOneWidget, reason: 'default every = 6h');
+    expect(find.text('Time'), findsNothing);
+    expect(find.textContaining('every 6 hours'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Custom interval').first);
+    await _settle(tester);
+    await tester.tap(find.text('Every week').last);
+    await _settle(tester);
+    expect(find.text('Day'), findsOneWidget);
+    expect(find.text('Time'), findsOneWidget);
+    expect(find.textContaining('every Monday at'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('snapshots page shows the schedule line', (tester) async {
+    await _pump(tester, const SnapshotsPage());
+    expect(find.textContaining('Automatic snapshots: Every day at 09:00'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Change'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

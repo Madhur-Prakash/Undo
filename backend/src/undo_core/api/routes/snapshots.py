@@ -15,6 +15,7 @@ from undo_core.domain import (
     SnapshotDetail,
     SnapshotDiff,
     SnapshotInfo,
+    SnapshotSchedule,
 )
 from undo_core.service import UndoService
 
@@ -35,6 +36,12 @@ def create_snapshot(
     return service.create_snapshot(
         name=body.name, root=body.root, description=body.description, scan=body.scan
     )
+
+
+@router.get("/snapshots/schedule", response_model=SnapshotSchedule)
+def snapshot_schedule(service: UndoService = Depends(get_service)) -> SnapshotSchedule:
+    """The automatic-snapshot schedule in words, and when the next one is due."""
+    return service.snapshot_schedule()
 
 
 @router.get("/snapshots/{a}/diff/{b}", response_model=SnapshotDiff)

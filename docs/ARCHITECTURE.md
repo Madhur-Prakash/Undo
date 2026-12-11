@@ -50,7 +50,9 @@ Inside the packages:
 * `storage/`: `BlobStore` ingests, verifies and reads content and pins it during restores; chunk
   deduplication accounting.
 * `versioning/`: `CaptureEngine` (safe capture), `version_manager` (create, modify, delete and
-  move bookkeeping), `forget` (removing history on purpose).
+  move bookkeeping), `forget` (removing history on purpose), `schedule` (when automatic
+  snapshots are due: intervals, a time of day, a weekday; the next run and the schedule in
+  words).
 * `filesystem/`: `Reconciler`, `EventProcessor`, `WatcherManager`; platform adapters `linux.py`
   (inotify limits) and `windows.py` (ReadDirectoryChangesW, USN probe).
 * `recovery/`: restore safety primitives, file and tree restore, point-in-time and snapshot

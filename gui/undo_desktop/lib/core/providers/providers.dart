@@ -111,6 +111,8 @@ final rootsProvider = FutureProvider.autoDispose<List<RootInfo>>((ref) => ref.wa
 final activityProvider =
     FutureProvider.autoDispose.family<List<VersionInfo>, int>((ref, limit) => ref.watch(apiProvider).activity(limit: limit));
 final snapshotsProvider = FutureProvider.autoDispose<List<SnapshotInfo>>((ref) => ref.watch(apiProvider).snapshots());
+final snapshotScheduleProvider =
+    FutureProvider.autoDispose<SnapshotSchedule>((ref) => ref.watch(apiProvider).snapshotSchedule());
 final storageProvider = FutureProvider.autoDispose<StorageStats>((ref) => ref.watch(apiProvider).storageStats());
 final settingsProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) => ref.watch(apiProvider).settings());
 final exclusionsProvider = FutureProvider.autoDispose<List<ExclusionInfo>>((ref) => ref.watch(apiProvider).exclusions());
@@ -177,6 +179,7 @@ void refreshAll(WidgetRef ref) {
   ref.invalidate(rootsProvider);
   ref.invalidate(activityProvider);
   ref.invalidate(snapshotsProvider);
+  ref.invalidate(snapshotScheduleProvider);
   ref.invalidate(storageProvider);
   ref.invalidate(settingsProvider);
   ref.invalidate(exclusionsProvider);

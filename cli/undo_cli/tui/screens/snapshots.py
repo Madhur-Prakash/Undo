@@ -8,7 +8,7 @@ from rich.text import Text
 from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal
-from textual.widgets import Button, Checkbox, DataTable, Label, Select
+from textual.widgets import Button, Checkbox, DataTable, Label, Select, Static
 from undo_core.utils.errors import UndoError
 
 from undo_cli import sorting
@@ -17,11 +17,43 @@ from undo_cli.tui.screens.history import TextModal
 from undo_cli.tui.screens.restore import RestoreModal
 from undo_cli.tui.widgets.common import ConfirmModal, DataPane, PromptModal, SortBar, typed_path
 
+SCHEDULE_CHOICES = [
+    ("Off (no automatic snapshots)", "off"),
+    ("Every hour", "hourly"),
+    ("Every day (at a time below, or 24 h after the last one)", "daily"),
+    ("Every week (on a day and time below)", "weekly"),
+    ("Custom interval (below)", "custom"),
+]
+WEEKDAY_CHOICES = [
+    (name, key)
+    for key, name in zip(
+        ("mon", "tue", "wed", "thu", "fri", "sat", "sun"),
+        ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
+        strict=True,
+    )
+]
+
+
+def schedule_line(s: dict[str, Any] | None) -> str:
+    """'Automatic snapshots: Every day at 09:00 · next 12 Dec 09:00 · keep 7 per folder'."""
+    if not s:
+        return ""
+    if s["schedule"] == "off":
+        return "Automatic snapshots: off (press s to set a schedule)"
+    parts = [f"Automatic snapshots: {s['summary']}"]
+    if not s.get("daemon_running"):
+        parts.append("[yellow]only while the daemon runs[/yellow]")
+    elif s.get("next_run"):
+        parts.append(f"next {when(s['next_run'])}")
+    parts.append(f"keep {s['keep']} per folder")
+    return " · ".join(parts)
+
 
 class SnapshotsPane(DataPane):
     DEFAULT_CSS = """
     SnapshotsPane Horizontal { height: 3; }
     SnapshotsPane DataTable { height: 1fr; }
+    SnapshotsPane #auto-line { height: auto; color: $text-muted; }
     """
     BINDINGS = [
         ("c", "create", "Create"),
@@ -30,13 +62,15 @@ class SnapshotsPane(DataPane):
         ("x", "delete", "Delete"),
         ("n", "rename", "Rename"),
         ("e", "export", "Export .zip"),
+        ("s", "schedule", "Automatic snapshots"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Label(
             "[bold]Snapshots[/bold]  [dim]c create · d compare · r restore · n rename · "
-            "e export as .zip · x delete[/dim]"
+            "e export as .zip · x delete · s automatic snapshots[/dim]"
         )
+        yield Static("", id="auto-line")
         with Horizontal():
             yield Button("Create", id="create", variant="primary")
             yield Button("Compare", id="diff")
@@ -44,6 +78,7 @@ class SnapshotsPane(DataPane):
             yield Button("Rename", id="rename")
             yield Button("Export", id="export")
             yield Button("Delete", id="delete", variant="error")
+            yield Button("Schedule", id="schedule")
             yield SortBar(sorting.SNAPSHOT_SORTS, "created", id="sortbar")
         yield DataTable(id="snaps", cursor_type="row", zebra_stripes=True)
 
@@ -54,9 +89,20 @@ class SnapshotsPane(DataPane):
         super().on_mount()
 
     def fetch(self) -> Any:
-        return self.backend.call("list_snapshots")
+        snaps = self.backend.call("list_snapshots")
+        try:
+            schedule = self.backend.call("snapshot_schedule")
+        except Exception:  # a daemon older than 2.2.1
+            schedule = None
+        return {"snaps": snaps, "schedule": schedule}
 
-    def show(self, snaps: list[dict[str, Any]]) -> None:
+    def show(self, data: dict[str, Any] | list[dict[str, Any]]) -> None:
+        if isinstance(data, dict):
+            self._schedule = data["schedule"]
+            self.query_one("#auto-line", Static).update(schedule_line(self._schedule))
+            snaps = data["snaps"]
+        else:
+            snaps = data
         self._rows = snaps
         self._snaps = {str(s["id"]): s for s in snaps}
         bar = self.query_one("#sortbar", SortBar)
@@ -193,6 +239,54 @@ class SnapshotsPane(DataPane):
             ),
             done,
         )
+
+    def action_schedule(self) -> None:
+        current = getattr(self, "_schedule", None) or {}
+
+        def done(values: dict[str, str] | None) -> None:
+            if values is not None:
+                self.run_schedule(values)
+
+        self.app.push_screen(
+            PromptModal(
+                "Automatic snapshots",
+                [
+                    ("schedule", "When", current.get("schedule", "off")),
+                    (
+                        "every",
+                        "Custom: how often, a number and m, h or d (90m, 6h, 2d; 5m to 365d)",
+                        current.get("every", "6h"),
+                    ),
+                    (
+                        "at",
+                        "Daily / weekly: local time, 24-hour (09:00); empty = daily is 24 h after "
+                        "the last one, weekly is midnight",
+                        current.get("at", ""),
+                    ),
+                    ("weekday", "Weekly: day", current.get("weekday", "mon")),
+                    (
+                        "keep",
+                        "Automatic snapshots kept per folder (1-1000); yours are never deleted",
+                        str(current.get("keep", 7)),
+                    ),
+                ],
+                "Save",
+                choices={"schedule": SCHEDULE_CHOICES, "weekday": WEEKDAY_CHOICES},
+            ),
+            done,
+        )
+
+    @work(thread=True, group="snap-op")
+    def run_schedule(self, values: dict[str, str]) -> None:
+        changes = {k: v.strip() for k, v in values.items()}
+        try:
+            self.backend.call("update_settings", values={"snapshots": changes})
+            schedule = self.backend.call("snapshot_schedule")
+        except UndoError as exc:
+            self.app.call_from_thread(self.app.notify, exc.message, severity="error")
+            return
+        self.app.call_from_thread(self.app.notify, f"Automatic snapshots: {schedule['summary']}")
+        self.app.call_from_thread(self.reload)
 
     def action_export(self) -> None:
         snap = self._selected()

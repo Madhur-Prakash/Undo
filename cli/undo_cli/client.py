@@ -59,6 +59,7 @@ OPS: dict[str, tuple[str, str, str]] = {
     "recover": ("POST", "/restore/recover", "body"),
     "create_snapshot": ("POST", "/snapshots", "body"),
     "list_snapshots": ("GET", "/snapshots", "query"),
+    "snapshot_schedule": ("GET", "/snapshots/schedule", "query"),
     "get_snapshot": ("GET", "/snapshots/{ref}", "query"),
     "diff_snapshots": ("GET", "/snapshots/{a}/diff/{b}", "query"),
     "restore_snapshot": ("POST", "/snapshots/{ref}/restore", "body"),

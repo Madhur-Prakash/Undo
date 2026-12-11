@@ -5,6 +5,62 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-11
+
+Choose exactly when automatic snapshots are taken: at a time of day, on a day of the week, or
+every custom interval. See the schedule and the next run everywhere.
+
+### Added
+
+- New schedules and options (`snapshots.*` settings):
+
+| Schedule | When a snapshot is taken |
+|---|---|
+| Every hour (`hourly`) | an hour after the folder's previous automatic snapshot |
+| Every day (`daily`) at a time (`at`, e.g. `09:00`) | every day at that local time |
+| Every day without a time | 24 hours after the previous one (as in 2.2.0) |
+| Every week (`weekly`) | on `weekday` (default Monday) at `at` (default 00:00) |
+| Custom interval (`custom`) | every `every`: e.g. `90m`, `6h`, `2d` (5 minutes to 365 days) |
+
+- A time missed while the computer was off is caught up when the daemon next runs. Each
+  folder's first automatic snapshot is still taken within 5 minutes.
+- The schedule in words and the next run (*"Every day at 09:00 · next 12 Dec 09:00"*):
+
+| App | TUI | CLI |
+|---|---|---|
+| *Settings* › *Automatic snapshots*: *When*, then *Every* (number + minutes/hours/days), *Day*, *Time* (time picker) and *Keep*, with a plain-words explanation; a line on *Snapshots* with *Change* | *Snapshots* › `s` (or *Schedule*) opens one form; the line above the buttons shows the schedule and next run; *Settings* has dropdowns for `snapshots.schedule` and `snapshots.weekday` | `undo snapshot schedule [off\|hourly\|daily\|weekly\|custom] [--at 09:00] [--weekday fri] [--every 6h] [--keep N]`; an `auto snapshots` line in `undo status` |
+
+- Local API: `GET /snapshots/schedule`.
+- Settings `snapshots.every`, `snapshots.at` and `snapshots.weekday`; invalid values (an
+  interval under 5 minutes, a time like `25:00`) are refused with a message.
+
+### Changed
+
+- Automatic snapshots are described with the schedule, e.g. *"Taken automatically (every day at
+  09:00)"*.
+- App: *Settings* › *Updates* now reads *"Checks GitHub for the latest version of Undo"*. The TUI's
+  help for `updates.check` says the same.
+
+### Fixed
+
+- App: the *Schedule* dropdown in *Settings* › *Automatic snapshots* stretched across the whole
+  card with its text centred. Dropdowns are now as wide as their content.
+
+### Documentation
+
+- [CLI › Snapshots](docs/CLI.md#snapshots): `undo snapshot schedule`, a table of what each
+  schedule does, when the first snapshot comes, and what *keep* means.
+- Settings table, TUI keys, Local API, Troubleshooting (*No automatic snapshots appear*).
+- Recovery, Storage and Architecture use `undo snapshot schedule` and describe the new
+  `schedule` module.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.2.1.exe` as usual.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from
+  `undo-linux-2.2.1.tar.gz`.
+- Your schedule is kept: `daily` without a time works as before. Nothing else changes.
+
 ## [2.2.0] - 2026-12-11
 
 Automatic snapshots, export to .zip, an update check, and snapshot pickers. Long text is never
@@ -599,6 +655,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.0...v2.1.1

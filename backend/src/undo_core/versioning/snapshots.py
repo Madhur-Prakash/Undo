@@ -9,6 +9,7 @@ modified while the scan runs are captured at whatever state they had when read.
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
@@ -25,37 +26,42 @@ from undo_core.domain import (
 )
 from undo_core.utils.errors import ConflictError, InvalidInputError, NotFoundError
 from undo_core.utils.timeutil import to_aware, utcnow
-
-# snapshots.schedule -> seconds between automatic snapshots of a folder.
-AUTO_SCHEDULE_SECONDS: dict[str, int] = {"hourly": 3600, "daily": 86_400, "weekly": 7 * 86_400}
-# A run up to this much early still counts, so a daily snapshot does not drift later each day
-# by the daemon's check interval.
-_AUTO_SLACK_SECONDS = 600
+from undo_core.versioning import schedule
 
 
-def automatic_snapshot_due(session: Session, root_id: int, interval: int) -> bool:
-    """True if the folder needs a new automatic snapshot.
-
-    That is when it has none yet, or its newest one is at least ``interval`` old *and*
-    something in the folder changed since (a new version was recorded).
-    """
-    last = session.scalar(
+def last_automatic_at(session: Session, root_id: int) -> datetime | None:
+    """When the folder's newest automatic snapshot was taken (naive UTC), or None."""
+    return session.scalar(
         select(Snapshot.created_at)
         .where(Snapshot.root_id == root_id, Snapshot.automatic.is_(True))
         .order_by(Snapshot.created_at.desc())
         .limit(1)
     )
-    if last is None:
-        return True
-    if (utcnow() - last).total_seconds() < interval - _AUTO_SLACK_SECONDS:
-        return False
-    changed = session.scalar(
-        select(Version.id)
-        .join(File, File.id == Version.file_id)
-        .where(File.root_id == root_id, Version.timestamp > last)
-        .limit(1)
+
+
+def changed_since(session: Session, root_id: int, since: datetime) -> bool:
+    """True if a new version was recorded in the folder after ``since`` (naive UTC)."""
+    return (
+        session.scalar(
+            select(Version.id)
+            .join(File, File.id == Version.file_id)
+            .where(File.root_id == root_id, Version.timestamp > since)
+            .limit(1)
+        )
+        is not None
     )
-    return changed is not None
+
+
+def automatic_snapshot_due(session: Session, root_id: int, policy: Any, now: datetime) -> bool:
+    """True if the folder needs a new automatic snapshot now.
+
+    That is when the schedule says so (see :mod:`undo_core.versioning.schedule`) *and* it has
+    none yet or something in it changed since the newest one.
+    """
+    last = last_automatic_at(session, root_id)
+    if not schedule.is_due(policy, last, now):
+        return False
+    return last is None or changed_since(session, root_id, last)
 
 
 def prune_automatic(session: Session, root_id: int, keep: int) -> list[SnapshotInfo]:

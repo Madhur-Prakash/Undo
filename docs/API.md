@@ -66,6 +66,7 @@ random port is used). The actual address is in `<data>/daemon.json`.
 | `POST /restore/version` | `{version_id, destination?, overwrite, dry_run}` | `RestoreResult` |
 | `POST /restore/recover` | `{path, destination?, overwrite, dry_run}` | `RestoreResult` |
 | `GET /snapshots?root=` · `POST /snapshots` | `{name, root?, description?, scan}` | `SnapshotInfo[]` / `SnapshotInfo`; `automatic` is true for snapshots taken on `snapshots.schedule` |
+| `GET /snapshots/schedule` | | `SnapshotSchedule` (`schedule`, `every`, `at`, `weekday`, `keep`, `summary`, `next_run`, `last_run`, `automatic_count`, `folder_count`, `daemon_running`): automatic snapshots in words, and when the next is due. Change it with `PATCH /settings` (`{"snapshots": {...}}`) |
 | `GET /snapshots/{ref}` | id or name | `SnapshotDetail` |
 | `GET /snapshots/{a}/diff/{b}` | | `SnapshotDiff` |
 | `POST /snapshots/{ref}/restore` | `{destination?, prefix, overwrite, dry_run}` | `RestoreResult` |

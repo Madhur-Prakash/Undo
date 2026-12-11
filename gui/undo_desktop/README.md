@@ -20,7 +20,7 @@ contents itself; every action goes through the daemon's local API (`127.0.0.1`, 
 | History | Recent changes in all tracked folders |
 | Snapshots | Create, compare (tick two, or pick them in *Compare*), restore, export as .zip, rename and delete named snapshots of a folder; automatic ones carry an *auto* badge |
 | Storage | Usage, verify, retention, garbage collection, health checks (`undo doctor`), delete opened copies |
-| Settings | Every setting the CLI can change, including *Automatic snapshots* (schedule, how many to keep) and *Updates* (check on/off, *Check now*) |
+| Settings | Every setting the CLI can change, including *Automatic snapshots* (every hour, day at a time, week on a day, or a custom interval; how many to keep; the next run) and *Updates* (check on/off, *Check now*) |
 
 **On a tracked folder** (*Overview*): roll back to a point in time, delete history, pause or resume
 (`undo pause` / `undo resume`), scan now, see skipped files and why (`undo skipped`), remove it

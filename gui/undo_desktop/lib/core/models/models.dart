@@ -105,6 +105,33 @@ class UpdateInfo {
   final String? error;
 }
 
+/// The automatic-snapshot schedule in words, with the next due time (`GET /snapshots/schedule`).
+class SnapshotSchedule {
+  SnapshotSchedule.fromJson(Map<String, dynamic> j)
+    : schedule = j['schedule'] as String? ?? 'off',
+      every = j['every'] as String? ?? '6h',
+      at = j['at'] as String? ?? '',
+      weekday = j['weekday'] as String? ?? 'mon',
+      keep = _i(j['keep']),
+      summary = j['summary'] as String? ?? '',
+      nextRun = _dt(j['next_run']),
+      lastRun = _dt(j['last_run']),
+      automaticCount = _i(j['automatic_count']),
+      folderCount = _i(j['folder_count']),
+      daemonRunning = j['daemon_running'] as bool? ?? false;
+  final String schedule;
+  final String every;
+  final String at;
+  final String weekday;
+  final int keep;
+  final String summary;
+  final DateTime? nextRun;
+  final DateTime? lastRun;
+  final int automaticCount;
+  final int folderCount;
+  final bool daemonRunning;
+}
+
 /// A .zip written from a snapshot or a version.
 class ExportResult {
   ExportResult.fromJson(Map<String, dynamic> j)

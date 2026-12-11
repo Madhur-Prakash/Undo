@@ -450,12 +450,14 @@ undo open --clean
 * **Fix:** check the setting and the daemon:
 
 ```sh
-undo settings show snapshots      # schedule: hourly, daily or weekly
+undo snapshot schedule            # the schedule in words, and the next run (not "Off")
 undo status                       # daemon: running
 ```
 
 * The daemon checks every 5 minutes, so the first one appears within about 5 minutes of turning
-  it on. Paused folders get none.
+  it on, and later ones up to 5 minutes after their time. Paused folders get none.
+* `daily` with `--at` uses the computer's local time; a time missed while it was off is caught
+  up when the daemon next runs.
 
 ### Export says *"already exists"* or *"is not a folder"*
 

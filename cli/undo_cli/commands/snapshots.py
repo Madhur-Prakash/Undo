@@ -214,6 +214,68 @@ def restore(
         raise typer.Exit(EXIT_CONFLICT)
 
 
+def schedule_rows(s: dict) -> list[tuple[str, object]]:
+    """Rows describing the automatic-snapshot schedule (also used by `undo status`)."""
+    rows: list[tuple[str, object]] = [("schedule", s["summary"])]
+    if s["schedule"] != "off":
+        if not s["daemon_running"]:
+            rows.append(("next", Text("only while the daemon runs (undo start)", style="yellow")))
+        elif s.get("next_run"):
+            rows.append(("next", render.when(s["next_run"], seconds=False)))
+        rows.append(("keep", f"{s['keep']} automatic snapshots per folder"))
+        rows.append(
+            (
+                "last",
+                render.when(s.get("last_run"), seconds=False) if s.get("last_run") else "none yet",
+            )
+        )
+    return rows
+
+
+@snapshot_app.command("schedule")
+def schedule_cmd(
+    ctx: typer.Context,
+    schedule: str | None = typer.Argument(
+        None, help="off, hourly, daily, weekly or custom; leave out to show the schedule"
+    ),
+    every: str | None = typer.Option(
+        None, "--every", help="For custom: how often, e.g. 90m, 6h, 2d (5m to 365d)"
+    ),
+    at: str | None = typer.Option(
+        None, "--at", help='For daily and weekly: local time, e.g. 09:00 ("" = no fixed time)'
+    ),
+    weekday: str | None = typer.Option(
+        None, "--weekday", help="For weekly: mon, tue, wed, thu, fri, sat or sun"
+    ),
+    keep: int | None = typer.Option(
+        None, "--keep", help="Automatic snapshots kept per folder (1-1000)"
+    ),
+    json_out: bool = typer.Option(False, "--json"),
+) -> None:
+    """Show or set when automatic snapshots are taken.
+
+    Examples: `undo snapshot schedule daily --at 09:00`,
+    `undo snapshot schedule weekly --weekday fri --at 18:00`,
+    `undo snapshot schedule custom --every 6h --keep 20`, `undo snapshot schedule off`.
+    """
+    changes: dict[str, object] = {}
+    if schedule is not None:
+        changes["schedule"] = schedule.strip().lower()
+    for key, value in (("every", every), ("at", at), ("weekday", weekday), ("keep", keep)):
+        if value is not None:
+            changes[key] = value.strip().lower() if isinstance(value, str) else value
+    with session(ctx) as b:
+        if changes:
+            b.call("update_settings", values={"snapshots": changes})
+        s = b.call("snapshot_schedule")
+    if json_out:
+        render.print_json(s)
+        return
+    if changes:
+        render.success("Automatic snapshots updated")
+    render.console.print(render.kv_panel("Automatic snapshots", schedule_rows(s)))
+
+
 @snapshot_app.command("export")
 def export(
     ctx: typer.Context,

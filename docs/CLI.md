@@ -112,7 +112,7 @@ undo storage gc                      # frees the space
 | `undo start [-f/--foreground]` | Start the background daemon (detached) or run it in this terminal. |
 | `undo stop` | Graceful shutdown via the API. |
 | `undo restart` | Stop and start. |
-| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals, and whether a newer Undo is out (the last update check). Works without a daemon. |
+| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals, the automatic-snapshot schedule with its next run, and whether a newer Undo is out (the last update check). Works without a daemon. |
 | `undo update-check [--json]` | Ask GitHub now whether a newer Undo release is out (details below). |
 | `undo logs [-n N] [-f] [--raw]` | Show / follow the JSON log, pretty-printed. |
 | `undo service install [--system]` | Start the daemon automatically, and now (details below). |
@@ -216,6 +216,7 @@ undo storage gc                      # frees the space
 | `undo snapshot list [--root R] [-s KEY] [-r]` | List snapshots, newest first. `--sort` by `created`, `name`, `root`, `files` or `size`. |
 | `undo snapshot show ID\|NAME` | Files in the snapshot. |
 | `undo snapshot diff [A] [B]` | Added / removed / modified between two snapshots. Leave them out (or give only A) to pick from a numbered list. |
+| `undo snapshot schedule [off\|hourly\|daily\|weekly\|custom] [--at HH:MM] [--weekday DAY] [--every 6h] [--keep N]` | Show or set when automatic snapshots are taken (details below). |
 | `undo snapshot export ID\|NAME --to DIR\|FILE.zip [--overwrite]` | Write every file of a snapshot into a `.zip` (named after the snapshot when `--to` is a folder), each checked against its hash. |
 | `undo snapshot restore ID\|NAME [--to DIR] [--path SUBDIR] [--overwrite] [--dry-run]` | Restore. |
 | `undo snapshot rename ID\|NAME [NEW_NAME] [-d TEXT]` | Rename a snapshot and/or change its description (`-d ""` clears it). Names are unique per folder. |
@@ -231,17 +232,40 @@ undo snapshot show "try 1"
 undo snapshot show 1
 ```
 
-**Automatic snapshots:**
+**Automatic snapshots** (`undo snapshot schedule`):
 
-* Turn them on with `undo settings set snapshots.schedule daily` (or `hourly`, `weekly`; `off`
-  stops them). The daemon must be running.
-* Every tracked folder gets a snapshot named like `auto 2026-12-11 09:00`, described "Taken
-  automatically (daily)". A folder with no changes since its last automatic snapshot is skipped.
-* `snapshots.keep` (default 7) automatic snapshots are kept per folder; older ones are deleted.
-  Snapshots you create yourself are never deleted automatically.
-* `undo snapshot list` marks them in the *Auto* column; `--json` has `"automatic": true`.
-* The daemon checks every 5 minutes which folders are due, so after the computer was off, a
-  missed snapshot is taken soon after the daemon starts.
+```sh
+undo snapshot schedule                                   # show it, with the next run
+undo snapshot schedule daily --at 09:00                  # every day at 09:00 (local time)
+undo snapshot schedule weekly --weekday fri --at 18:00   # every Friday at 18:00
+undo snapshot schedule custom --every 6h                 # every 6 hours (90m, 2d, ...)
+undo snapshot schedule hourly --keep 24                  # every hour, keep the last 24
+undo snapshot schedule off
+```
+
+| Schedule | When a snapshot is taken |
+|---|---|
+| `off` | never (default) |
+| `hourly` | an hour after the folder's previous automatic snapshot |
+| `daily` with `--at HH:MM` | every day at that local time |
+| `daily` without a time | 24 hours after the previous one |
+| `weekly` | every `--weekday` (default Monday) at `--at` (default 00:00) |
+| `custom` | every `--every`: a number and `m`, `h` or `d`, from `5m` to `365d` |
+
+* Each folder's **first** automatic snapshot is taken within 5 minutes of turning it on; after
+  that the schedule applies.
+* The daemon checks every 5 minutes, so a snapshot comes up to 5 minutes after its time. A time
+  missed while the computer was off is caught up soon after the daemon starts. No daemon, no
+  automatic snapshots.
+* A folder with **no changes** since its last automatic snapshot is skipped. Paused folders get
+  none.
+* **Keep** (`--keep`, default 7): each folder keeps its newest *N* automatic snapshots; when a
+  new one makes it *N + 1*, the oldest automatic one is deleted. Snapshots you create yourself
+  are never deleted automatically and do not count.
+* Names look like `auto 2026-12-11 09:00`. `undo snapshot list` marks them in the *Auto* column;
+  `--json` has `"automatic": true`.
+* The same settings: `snapshots.schedule`, `snapshots.every`, `snapshots.at`,
+  `snapshots.weekday`, `snapshots.keep` (`undo settings set ...`).
 
 ## Storage
 
@@ -302,7 +326,10 @@ undo config --path        # where config.json is
 | `daemon.verify_interval_seconds` | 0 | scheduled verification (0 = off) |
 | `daemon.log_level` | INFO | |
 | `ui.theme` | system | GUI theme |
-| `snapshots.schedule` | off | automatic snapshots: `off`, `hourly`, `daily`, `weekly` ([details](#snapshots)) |
+| `snapshots.schedule` | off | automatic snapshots: `off`, `hourly`, `daily`, `weekly`, `custom` ([details](#snapshots)) |
+| `snapshots.every` | 6h | for `custom`: how often (`90m`, `6h`, `2d`; 5m to 365d) |
+| `snapshots.at` | (empty) | for `daily` / `weekly`: local time, `HH:MM`; empty: daily is 24 h after the last one, weekly is midnight |
+| `snapshots.weekday` | mon | for `weekly`: `mon` … `sun` |
 | `snapshots.keep` | 7 | automatic snapshots kept per folder (1–1000) |
 | `updates.check` | true | check GitHub for a newer release, at most every 6 hours ([details](#daemon)) |
 
@@ -359,6 +386,9 @@ are added once on upgrade; a default you removed never comes back.
 * `c` create · `d` compare · `r` restore · `n` rename · `e` export as `.zip` · `x` delete
 * *Compare* (`d`): pick the other snapshot from a dropdown; it starts on the previous snapshot of
   the same folder
+* `s` automatic snapshots: when (off, hourly, daily, weekly, custom), the interval, time of
+  day, weekday and how many to keep. The line above the buttons shows the schedule and the next
+  run.
 * *Export* (`e`): type a folder (it starts on your Downloads folder) or a path ending in `.zip`;
   if the `.zip` exists, you are asked before it is replaced
 * The *Auto* column marks automatic snapshots (`snapshots.schedule`)
@@ -392,7 +422,7 @@ Press *Create*: Undo scans the folder, then records every file's current version
 **Settings**
 
 * `Enter` on a setting changes it. Settings with fixed values (`snapshots.schedule`,
-  `daemon.log_level`, `ui.theme`) and on/off settings use a dropdown.
+  `snapshots.weekday`, `daemon.log_level`, `ui.theme`) and on/off settings use a dropdown.
 
 **Storage**
 

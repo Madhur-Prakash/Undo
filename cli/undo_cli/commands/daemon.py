@@ -52,6 +52,10 @@ def _status_payload(ctx: typer.Context) -> dict:
         backend = LocalBackend(paths)
     try:
         status = backend.call("status")
+        try:
+            status["snapshot_schedule"] = backend.call("snapshot_schedule")
+        except Exception:  # a daemon older than 2.2.1 has no schedule endpoint
+            status["snapshot_schedule"] = None
     finally:
         backend.close()
     status["daemon_running"] = found is not None
@@ -159,6 +163,12 @@ def register(app: typer.Typer) -> None:
             ),
             ("skipped files", data["skipped_count"]),
         ]
+        auto = data.get("snapshot_schedule")
+        if auto and auto["schedule"] != "off":
+            text = auto["summary"]
+            if auto.get("next_run") and data["daemon_running"]:
+                text += f" · next {render.when(auto['next_run'], seconds=False)}"
+            rows.append(("auto snapshots", text))
         update = data.get("update")
         if update:
             rows.append(("updates", _update_text(update)))

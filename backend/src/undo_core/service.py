@@ -68,6 +68,7 @@ from undo_core.domain import (
     SnapshotDetail,
     SnapshotDiff,
     SnapshotInfo,
+    SnapshotSchedule,
     StatusInfo,
     StorageStats,
     UpdateInfo,
@@ -104,7 +105,7 @@ from undo_core.utils.errors import (
 )
 from undo_core.utils.logging import get_logger
 from undo_core.utils.timeutil import parse_timestamp, to_aware, to_db, utcnow
-from undo_core.versioning import history, snapshots
+from undo_core.versioning import history, schedule, snapshots
 from undo_core.versioning.capture import RootRef
 from undo_core.versioning.diff import (
     MAX_DIFF_BYTES,
@@ -1051,18 +1052,18 @@ class UndoService:
         Only automatic snapshots are pruned, down to snapshots.keep per folder.
         """
         policy = self.ctx.settings.snapshots
-        interval = snapshots.AUTO_SCHEDULE_SECONDS.get(policy.schedule)
-        if not interval:
+        if policy.schedule == "off":
             return []
+        now = datetime.now(UTC)
         with self.db.read() as s:
             roots = [r.id for r in RootRepository(s).all(enabled_only=True)]
         made: list[SnapshotInfo] = []
         for root_id in roots:
             with self.db.read() as s:
-                due = snapshots.automatic_snapshot_due(s, root_id, interval)
+                due = snapshots.automatic_snapshot_due(s, root_id, policy, now)
             if due:
                 try:
-                    made.append(self._take_automatic_snapshot(root_id, policy.schedule))
+                    made.append(self._take_automatic_snapshot(root_id, schedule.describe(policy)))
                 except UndoError as exc:
                     log.warning(
                         "automatic snapshot failed",
@@ -1072,7 +1073,43 @@ class UndoService:
                 snapshots.prune_automatic(s, root_id, policy.keep)
         return made
 
-    def _take_automatic_snapshot(self, root_id: int, schedule: str) -> SnapshotInfo:
+    def snapshot_schedule(self) -> SnapshotSchedule:
+        """The automatic-snapshot schedule in words, and when the next one is due."""
+        policy = self.ctx.settings.snapshots
+        now = datetime.now(UTC)
+        next_at: datetime | None = None
+        last_at: datetime | None = None
+        with self.db.read() as s:
+            roots = [r.id for r in RootRepository(s).all(enabled_only=True)]
+            for root_id in roots:
+                raw = snapshots.last_automatic_at(s, root_id)
+                last = to_aware(raw) if raw is not None else None
+                if last is not None and (last_at is None or last > last_at):
+                    last_at = last
+                when = schedule.next_run(policy, last, now)
+                if when is not None:
+                    next_at = when if next_at is None else min(next_at, when)
+            count = (
+                s.scalar(
+                    select(func.count()).select_from(Snapshot).where(Snapshot.automatic.is_(True))
+                )
+                or 0
+            )
+        return SnapshotSchedule(
+            schedule=policy.schedule,
+            every=policy.every,
+            at=policy.at,
+            weekday=policy.weekday,
+            keep=policy.keep,
+            summary=schedule.describe(policy),
+            next_run=next_at,
+            last_run=last_at,
+            automatic_count=count,
+            folder_count=len(roots),
+            daemon_running=self.hooks is not None,
+        )
+
+    def _take_automatic_snapshot(self, root_id: int, summary: str) -> SnapshotInfo:
         stamp = datetime.now().astimezone()
         name = f"auto {stamp:%Y-%m-%d %H:%M}"
         with self.db.read() as s:
@@ -1084,7 +1121,7 @@ class UndoService:
         return self.create_snapshot(
             name=name,
             root=root_id,
-            description=f"Taken automatically ({schedule})",
+            description=f"Taken automatically ({summary[0].lower() + summary[1:]})",
             automatic=True,
         )
 

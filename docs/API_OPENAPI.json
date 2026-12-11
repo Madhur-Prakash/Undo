@@ -3,7 +3,7 @@
   "info": {
     "title": "Undo local API",
     "description": "Local, token-protected API of the Undo daemon.",
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
   "paths": {
     "/api/v1/ping": {
@@ -2203,6 +2203,33 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/snapshots/schedule": {
+      "get": {
+        "tags": [
+          "snapshots"
+        ],
+        "summary": "Snapshot Schedule",
+        "description": "The automatic-snapshot schedule in words, and when the next one is due.",
+        "operationId": "snapshot_schedule_api_v1_snapshots_schedule_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotSchedule"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/api/v1/snapshots/{a}/diff/{b}": {
@@ -5365,6 +5392,84 @@
         },
         "type": "object",
         "title": "SnapshotRestoreRequest"
+      },
+      "SnapshotSchedule": {
+        "properties": {
+          "schedule": {
+            "type": "string",
+            "title": "Schedule"
+          },
+          "every": {
+            "type": "string",
+            "title": "Every"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "weekday": {
+            "type": "string",
+            "title": "Weekday"
+          },
+          "keep": {
+            "type": "integer",
+            "title": "Keep"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "next_run": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run"
+          },
+          "last_run": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run"
+          },
+          "automatic_count": {
+            "type": "integer",
+            "title": "Automatic Count",
+            "default": 0
+          },
+          "folder_count": {
+            "type": "integer",
+            "title": "Folder Count",
+            "default": 0
+          },
+          "daemon_running": {
+            "type": "boolean",
+            "title": "Daemon Running",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "schedule",
+          "every",
+          "at",
+          "weekday",
+          "keep",
+          "summary"
+        ],
+        "title": "SnapshotSchedule",
+        "description": "The automatic-snapshot settings, in words, with the next due time."
       },
       "StatusInfo": {
         "properties": {

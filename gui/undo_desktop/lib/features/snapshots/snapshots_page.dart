@@ -1,6 +1,7 @@
 // Snapshots: create, compare, restore, delete.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
@@ -55,6 +56,7 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
           IconButton(tooltip: 'Refresh', onPressed: () => ref.invalidate(snapshotsProvider), icon: const Icon(Icons.refresh)),
         ],
       ),
+      const _ScheduleLine(),
       Expanded(
         child: AsyncView<List<SnapshotInfo>>(
           value: snaps,
@@ -365,6 +367,37 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
         ),
         actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
       ),
+    );
+  }
+}
+
+/// "Automatic snapshots: Every day at 09:00 · next …", with a button to change it in Settings.
+class _ScheduleLine extends ConsumerWidget {
+  const _ScheduleLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(snapshotScheduleProvider).value;
+    if (s == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final text = s.schedule == 'off'
+        ? 'Automatic snapshots: off'
+        : [
+            'Automatic snapshots: ${s.summary}',
+            if (!s.daemonRunning) 'only while the daemon runs'
+            else if (s.nextRun != null) 'next ${formatDateTime(s.nextRun)}',
+            'keep ${s.keep} per folder',
+          ].join(' · ');
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+        Icon(Icons.schedule, size: 18, color: theme.colorScheme.onSurfaceVariant),
+        Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        TextButton(
+          onPressed: () => context.go('/settings'),
+          child: Text(s.schedule == 'off' ? 'Set a schedule' : 'Change'),
+        ),
+      ]),
     );
   }
 }

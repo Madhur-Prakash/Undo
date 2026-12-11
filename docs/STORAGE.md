@@ -282,11 +282,11 @@ Configured in `retention.*`; applied by the daemon every `retention.interval_sec
 * the latest content of deleted files,
 * every version referenced by a snapshot.
 
-Retention never deletes snapshots. Automatic snapshots (`snapshots.schedule`) are pruned
-separately: each folder keeps its newest `snapshots.keep` automatic snapshots (default 7), and
-the daemon deletes older ones after taking a new one. Snapshots you create yourself are never
-deleted automatically. Data that only a deleted snapshot used becomes free for garbage
-collection.
+Retention never deletes snapshots. Automatic snapshots (`undo snapshot schedule`, see
+[CLI › Snapshots](CLI.md#snapshots)) are pruned separately: each folder keeps its newest
+`snapshots.keep` automatic snapshots (default 7), and the daemon deletes older ones after taking
+a new one. Snapshots you create yourself are never deleted automatically. Data that only a
+deleted snapshot used becomes free for garbage collection.
 
 **Everything else:**
 

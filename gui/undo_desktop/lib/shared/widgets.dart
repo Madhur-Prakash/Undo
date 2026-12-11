@@ -237,13 +237,18 @@ class AppDropdown<T> extends StatelessWidget {
     final capped = maxWidth != null;
     return Container(
       constraints: const BoxConstraints(minHeight: 40),
-      alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         border: Border.all(color: scheme.outline),
         borderRadius: BorderRadius.circular(4),
       ),
-      child: DropdownButtonHideUnderline(
+      // As wide as the chosen item (not the whole row when the parent allows more, e.g. in a
+      // Wrap), vertically centred in the box.
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        widthFactor: 1,
+        heightFactor: 1,
+        child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
           value: value,
           hint: hint,
@@ -259,6 +264,7 @@ class AppDropdown<T> extends StatelessWidget {
             FocusManager.instance.primaryFocus?.unfocus();
             onChanged(v);
           },
+        ),
         ),
       ),
     );

@@ -221,6 +221,10 @@ class UndoApi {
           body: {'destination': destination, 'overwrite': overwrite, 'dry_run': dryRun})));
   Future<void> deleteSnapshot(int id) => _req<Object>('DELETE', '/snapshots/$id');
 
+  /// The automatic-snapshot schedule and when the next one is due (`undo snapshot schedule`).
+  Future<SnapshotSchedule> snapshotSchedule() async =>
+      SnapshotSchedule.fromJson(_m(await _req<Object>('GET', '/snapshots/schedule')));
+
   /// Write every file of a snapshot into a .zip (`undo snapshot export`).
   Future<ExportResult> exportSnapshot(int id, String destination, {bool overwrite = false}) async =>
       ExportResult.fromJson(_m(await _req<Object>('POST', '/snapshots/$id/export',

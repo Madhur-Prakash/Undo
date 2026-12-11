@@ -77,7 +77,8 @@ Think of Git, but for ordinary files, running quietly in the background.
   being replaced is versioned first.
 - **Renames and moves** keep their history. Search by current *or former* path.
 - **Snapshots**: named, metadata-only checkpoints of a whole folder; compare and restore them.
-  Take them automatically every hour, day or week (`snapshots.schedule`), keeping the last N.
+  Take them automatically every hour, day (at a set time), week (on a set day) or a custom
+  interval such as every 6 hours, keeping the last N (`undo snapshot schedule`).
 - **Export as .zip**: a whole snapshot or one version of a file, every file checked against its
   hash (`undo snapshot export`, `undo export`).
 - **Update check**: the app, the TUI and `undo status` say when a newer Undo is out (asks GitHub
@@ -143,7 +144,7 @@ Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/r
 ### Linux server
 
 ```sh
-VERSION=2.2.0
+VERSION=2.2.1
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux
@@ -221,7 +222,7 @@ undo snapshot diff before-cleanup after-cleanup
 undo snapshot diff                              # pick both snapshots from a list
 undo snapshot export before-cleanup --to ~/Desktop   # every file of it in a .zip
 undo export 42 --to ~/Desktop                   # one version in a .zip
-undo settings set snapshots.schedule daily      # automatic snapshots, last 7 kept
+undo snapshot schedule daily --at 09:00         # automatic snapshots, last 7 kept
 undo update-check                               # is a newer Undo out?
 undo search invoice                             # matches former paths too
 undo log --since 1d

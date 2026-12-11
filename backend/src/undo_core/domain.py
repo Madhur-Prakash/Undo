@@ -185,6 +185,22 @@ class SnapshotInfo(_Model):
     automatic: bool = False  # taken on the snapshots.schedule setting
 
 
+class SnapshotSchedule(_Model):
+    """The automatic-snapshot settings, in words, with the next due time."""
+
+    schedule: str  # off | hourly | daily | weekly | custom
+    every: str  # custom interval, e.g. "6h"
+    at: str  # daily / weekly time of day, "09:00"; "" = none
+    weekday: str  # weekly: mon..sun
+    keep: int
+    summary: str  # e.g. "Every day at 09:00"
+    next_run: datetime | None = None  # the earliest folder's next snapshot; None when off
+    last_run: datetime | None = None  # the newest automatic snapshot
+    automatic_count: int = 0
+    folder_count: int = 0  # enabled (not paused) folders
+    daemon_running: bool = False  # automatic snapshots are only taken while the daemon runs
+
+
 class ExportResult(_Model):
     """A .zip written from a snapshot or a version."""
 

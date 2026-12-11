@@ -72,7 +72,179 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
     for (final c in _text.values) {
       c.dispose();
     }
+    _everyCount.dispose();
     super.dispose();
+  }
+
+  // ------------------------------------------------------------ automatic snapshots
+
+  /// snapshots.every ("6h") split into its number and unit (m, h or d).
+  (String, String) _everyParts() {
+    final m = RegExp(r'^(\d+)([mhd])$').firstMatch((_get('snapshots', 'every') as String?) ?? '6h');
+    return m == null ? ('6', 'h') : (m.group(1)!, m.group(2)!);
+  }
+
+  late final TextEditingController _everyCount = TextEditingController(text: _everyParts().$1);
+
+  void _setEvery(String count, String unit) => _set('snapshots', 'every', '${count.trim()}$unit');
+
+  Future<void> _pickTime() async {
+    final at = (_get('snapshots', 'at') as String?) ?? '';
+    final parts = at.split(':');
+    final initial = parts.length == 2
+        ? TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]))
+        : const TimeOfDay(hour: 9, minute: 0);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: initial,
+      helpText: 'Time of the automatic snapshot',
+      builder: (ctx, child) =>
+          MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
+    );
+    if (picked == null) return;
+    String two(int n) => n.toString().padLeft(2, '0');
+    _set('snapshots', 'at', '${two(picked.hour)}:${two(picked.minute)}');
+  }
+
+  static const _weekdays = {
+    'mon': 'Monday',
+    'tue': 'Tuesday',
+    'wed': 'Wednesday',
+    'thu': 'Thursday',
+    'fri': 'Friday',
+    'sat': 'Saturday',
+    'sun': 'Sunday',
+  };
+
+  /// What the chosen schedule does, in plain words (before it is saved).
+  String _scheduleExplanation(String schedule, String at, String weekday, String count, String unit, int keep) {
+    final units = {'m': 'minute', 'h': 'hour', 'd': 'day'};
+    final when = switch (schedule) {
+      'hourly' => 'every hour',
+      'daily' => at.isEmpty ? 'every day, 24 hours after the previous one' : 'every day at $at (local time)',
+      'weekly' => 'every ${_weekdays[weekday]} at ${at.isEmpty ? '00:00' : at} (local time)',
+      'custom' => count == '1' ? 'every ${units[unit]}' : 'every $count ${units[unit]}s',
+      _ => '',
+    };
+    if (schedule == 'off') {
+      return 'No automatic snapshots. Choose a schedule to have Undo snapshot every tracked folder for you.';
+    }
+    return 'Undo takes a snapshot of every tracked folder $when, while the daemon runs. '
+        'The first one of each folder is taken within 5 minutes; a time missed while the computer '
+        'was off is caught up when Undo next runs. A folder with no changes since its last '
+        'automatic snapshot is skipped.\n'
+        'Keep $keep: each folder keeps its newest $keep automatic snapshots; when there are more, '
+        'the oldest automatic ones are deleted. Snapshots you create yourself are never deleted.';
+  }
+
+  Widget _autoSnapshotsSection(BuildContext context) {
+    final schedule = (_get('snapshots', 'schedule') as String?) ?? 'off';
+    final at = (_get('snapshots', 'at') as String?) ?? '';
+    final weekday = (_get('snapshots', 'weekday') as String?) ?? 'mon';
+    final keep = ((_get('snapshots', 'keep') as num?) ?? 7).toInt();
+    final (count, unit) = _everyParts();
+    final label = Theme.of(context).textTheme.labelLarge;
+    Widget field(String title, Widget child) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [Text(title, style: label), const SizedBox(height: 6), child],
+        );
+    return SectionCard(
+      title: 'Automatic snapshots',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 16,
+            runSpacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.start,
+            children: [
+              field(
+                'When',
+                AppDropdown<String>(
+                  value: schedule,
+                  items: const [
+                    DropdownMenuItem(value: 'off', child: Text('Off')),
+                    DropdownMenuItem(value: 'hourly', child: Text('Every hour')),
+                    DropdownMenuItem(value: 'daily', child: Text('Every day')),
+                    DropdownMenuItem(value: 'weekly', child: Text('Every week')),
+                    DropdownMenuItem(value: 'custom', child: Text('Custom interval')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) _set('snapshots', 'schedule', v);
+                  },
+                ),
+              ),
+              if (schedule == 'custom')
+                field(
+                  'Every',
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    SizedBox(
+                      width: 90,
+                      child: TextField(
+                        controller: _everyCount,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(isDense: true),
+                        onChanged: (v) => _setEvery(v, unit),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    AppDropdown<String>(
+                      value: unit,
+                      items: const [
+                        DropdownMenuItem(value: 'm', child: Text('minutes')),
+                        DropdownMenuItem(value: 'h', child: Text('hours')),
+                        DropdownMenuItem(value: 'd', child: Text('days')),
+                      ],
+                      onChanged: (u) {
+                        if (u != null) _setEvery(_everyCount.text, u);
+                      },
+                    ),
+                  ]),
+                ),
+              if (schedule == 'weekly')
+                field(
+                  'Day',
+                  AppDropdown<String>(
+                    value: weekday,
+                    items: [
+                      for (final e in _weekdays.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) _set('snapshots', 'weekday', v);
+                    },
+                  ),
+                ),
+              if (schedule == 'daily' || schedule == 'weekly')
+                field(
+                  'Time',
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    OutlinedButton.icon(
+                      onPressed: _pickTime,
+                      icon: const Icon(Icons.schedule),
+                      label: Text(at.isNotEmpty ? at : (schedule == 'daily' ? 'No fixed time' : '00:00')),
+                    ),
+                    if (at.isNotEmpty)
+                      TextButton(onPressed: () => _set('snapshots', 'at', ''), child: const Text('Clear')),
+                  ]),
+                ),
+              if (schedule != 'off')
+                SizedBox(
+                  width: 240,
+                  child: _number('snapshots', 'keep', 'Keep per folder', help: '1 to 1000 · default 7'),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _scheduleExplanation(schedule, at, weekday, count, unit, keep),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
+          const _SavedSchedule(),
+        ],
+      ),
+    );
   }
 
   dynamic _get(String section, String key) => _values[section]?[key];
@@ -151,7 +323,10 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
       success: 'Settings saved',
     );
     if (mounted) setState(() => _saving = false);
-    if (result != null) ref.invalidate(settingsProvider);
+    if (result != null) {
+      ref.invalidate(settingsProvider);
+      ref.invalidate(snapshotScheduleProvider);
+    }
   }
 
   /// A labelled text field. The full label sits above the box and wraps when long (never cut
@@ -651,58 +826,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
           ),
         ),
         const SizedBox(height: 16),
-        SectionCard(
-          title: 'Automatic snapshots',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'The daemon takes a snapshot of every tracked folder on this schedule, named like '
-                '"auto 2026-12-11 09:00". A folder with no changes since its last automatic snapshot '
-                'is skipped. Only automatic snapshots are deleted when there are more than you keep; '
-                'snapshots you create yourself always stay.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 16,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Schedule', style: Theme.of(context).textTheme.labelLarge),
-                      const SizedBox(height: 6),
-                      AppDropdown<String>(
-                        value: (_get('snapshots', 'schedule') as String?) ?? 'off',
-                        items: const [
-                          DropdownMenuItem(value: 'off', child: Text('Off')),
-                          DropdownMenuItem(value: 'hourly', child: Text('Every hour')),
-                          DropdownMenuItem(value: 'daily', child: Text('Every day')),
-                          DropdownMenuItem(value: 'weekly', child: Text('Every week')),
-                        ],
-                        onChanged: (v) {
-                          if (v != null) _set('snapshots', 'schedule', v);
-                        },
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    width: 240,
-                    child: _number(
-                      'snapshots',
-                      'keep',
-                      'Automatic snapshots to keep per folder',
-                      help: '1 to 1000 · default 7',
-                      enabled: ((_get('snapshots', 'schedule') as String?) ?? 'off') != 'off',
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        _autoSnapshotsSection(context),
         const SizedBox(height: 16),
         SectionCard(
           title: 'Updates',
@@ -713,8 +837,8 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                 'updates',
                 'check',
                 'Check for new versions',
-                help: 'Asks GitHub for the newest Undo release at most every 6 hours, and shows it on '
-                    'Overview and in `undo status`. Nothing about your files is sent.',
+                help: 'Checks GitHub for the latest version of Undo and shows it on Overview and in '
+                    '`undo status`. Nothing about your files is sent.',
               ),
               const SizedBox(height: 8),
               const _CheckUpdateButton(),
@@ -955,5 +1079,26 @@ class _CheckUpdateButtonState extends ConsumerState<_CheckUpdateButton> {
           label: const Text('Download'),
         ),
     ]);
+  }
+}
+
+/// The saved schedule as the daemon sees it, and when the next automatic snapshot is due.
+class _SavedSchedule extends ConsumerWidget {
+  const _SavedSchedule();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(snapshotScheduleProvider).value;
+    if (s == null) return const SizedBox.shrink();
+    final style = Theme.of(context).textTheme.bodyMedium;
+    if (s.schedule == 'off') return Text('Saved: off.', style: style);
+    final parts = <String>[
+      'Saved: ${s.summary}',
+      if (!s.daemonRunning) 'automatic snapshots are taken only while the daemon runs'
+      else if (s.nextRun != null) 'next: ${formatDateTime(s.nextRun!.toLocal())}',
+      if (s.lastRun != null) 'last: ${formatDateTime(s.lastRun!.toLocal())}',
+      '${s.automaticCount} automatic snapshot${s.automaticCount == 1 ? '' : 's'} now',
+    ];
+    return Text(parts.join(' · '), style: style);
   }
 }

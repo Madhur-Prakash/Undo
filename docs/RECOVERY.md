@@ -228,8 +228,8 @@ To improve your chances:
 3. Periodically copy the data directory to protected storage (with the daemon stopped, or after
    `undo snapshot create`): it is self-contained (`undo.db` plus `blobs/`).
 4. Take a named snapshot before risky operations; snapshots are exempt from retention. Turn on
-   automatic snapshots (`undo settings set snapshots.schedule daily`) so there is always a recent
-   one.
+   automatic snapshots (`undo snapshot schedule daily --at 09:00`, or every few hours with
+   `custom --every 6h`) so there is always a recent one.
 5. Export important snapshots as a `.zip` to a disk you then disconnect
    (`undo snapshot export NAME --to /media/backup`): a plain archive that needs no Undo to open.
 

@@ -134,10 +134,24 @@ class UiSettings(_Section):
 
 
 class SnapshotSettings(_Section):
-    schedule: Literal["off", "hourly", "daily", "weekly"] = Field(
+    schedule: Literal["off", "hourly", "daily", "weekly", "custom"] = Field(
         "off",
-        description="Take a snapshot of every tracked folder this often (while the daemon runs). "
-        "A folder with no changes since its last automatic snapshot is skipped.",
+        description="Take a snapshot of every tracked folder on this schedule (while the daemon "
+        "runs). custom: every `every`. A folder with no changes since its last automatic "
+        "snapshot is skipped.",
+    )
+    every: str = Field(
+        "6h",
+        description="For schedule custom: how often, as a number and m, h or d "
+        "(90m, 6h, 2d); 5m to 365d.",
+    )
+    at: str = Field(
+        "",
+        description="For daily and weekly: the local time of day, 24-hour (09:00). Empty: daily "
+        "means 24 hours after the last one, weekly means midnight.",
+    )
+    weekday: Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"] = Field(
+        "mon", description="For weekly: the day of the week."
     )
     keep: int = Field(
         7,
@@ -146,6 +160,20 @@ class SnapshotSettings(_Section):
         description="Automatic snapshots kept per folder; older ones are deleted. "
         "Snapshots you take yourself are never deleted automatically.",
     )
+
+    @field_validator("every")
+    @classmethod
+    def _check_every(cls, value: str) -> str:
+        from undo_core.versioning.schedule import normalize_every
+
+        return normalize_every(value)
+
+    @field_validator("at", mode="before")
+    @classmethod
+    def _check_at(cls, value: str | None) -> str:  # "none" / empty clears it
+        from undo_core.versioning.schedule import normalize_at
+
+        return normalize_at(value or "")
 
 
 class UpdateSettings(_Section):
