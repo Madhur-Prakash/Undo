@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # Remove the Undo systemd service. Your data directory is NOT deleted.
-#   ./uninstall_service.sh            # user service
-#   sudo ./uninstall_service.sh --system
+#   sh uninstall_service.sh                 # user service
+#   sudo sh uninstall_service.sh --system
 set -eu
 
 if [ "${1:-}" = "--system" ]; then

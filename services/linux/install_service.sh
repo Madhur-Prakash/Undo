@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # Install the Undo daemon as a systemd service.
 #
-#   ./install_service.sh                 # user service (no root needed)
-#   sudo ./install_service.sh --system --user alice   # system service running as alice
+#   sh install_service.sh                          # user service (no root needed)
+#   sudo sh install_service.sh --system --user alice   # system service running as alice
 #
 # Options:
 #   --python PATH     Python interpreter that has undo-core installed (default: auto-detect)
@@ -30,9 +30,16 @@ done
 command -v systemctl >/dev/null 2>&1 || { echo "systemctl not found" >&2; exit 1; }
 
 if [ -z "$PYTHON" ]; then
-  if command -v undo >/dev/null 2>&1; then
-    # The interpreter from the undo launcher's shebang (uv tool / pipx / venv).
-    PYTHON="$(head -n1 "$(command -v undo)" | sed 's/^#!//' | awk '{print $1}')"
+  # The undo launcher: in PATH, or (sudo resets PATH) in the service account's ~/.local/bin,
+  # where uv tool and pipx put it.
+  LAUNCHER="$(command -v undo 2>/dev/null || true)"
+  if [ -z "$LAUNCHER" ] && [ -n "$RUN_AS" ]; then
+    RUN_AS_HOME="$(getent passwd "$RUN_AS" | cut -d: -f6)"
+    [ -x "$RUN_AS_HOME/.local/bin/undo" ] && LAUNCHER="$RUN_AS_HOME/.local/bin/undo"
+  fi
+  if [ -n "$LAUNCHER" ]; then
+    # The interpreter from the launcher's shebang (uv tool / pipx / venv).
+    PYTHON="$(head -n1 "$LAUNCHER" | sed 's/^#!//' | awk '{print $1}')"
   fi
   [ -x "${PYTHON:-}" ] || PYTHON="$(command -v python3)"
 fi

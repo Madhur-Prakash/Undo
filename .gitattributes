@@ -1,0 +1,6 @@
+# Shell scripts run on Linux: always LF line endings, even when checked out on Windows
+# (core.autocrlf=true would otherwise give them CRLF, and sh then fails on "\r").
+#
+# Git attributes cannot make a file executable. The executable bit is the file's mode in git
+# (100755). For a new script, run once:  git add --chmod=+x path/to/script.sh
+*.sh text eol=lf

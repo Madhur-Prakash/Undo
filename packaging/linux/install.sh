@@ -34,7 +34,7 @@ if [ "$SERVICE" = 1 ]; then
   if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
     undo service install
   else
-    echo "systemd user session not available; start the daemon with 'undo start' or use services/install_service.sh --system"
+    echo "systemd user session not available; start the daemon with 'undo start' or install the system service: sudo sh services/install_service.sh --system --user $USER"
   fi
 fi
 
