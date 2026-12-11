@@ -94,3 +94,21 @@ def test_settings_validation() -> None:
     for bad in ({"every": "4m"}, {"every": "6x"}, {"every": "400d"}, {"at": "25:00"}, {"at": "9"}):
         with pytest.raises(ValueError):
             SnapshotSettings(**bad)  # type: ignore[arg-type]
+
+
+def test_off_is_text_for_schedule_but_false_for_switches(tmp_path: object) -> None:
+    """2.2.2: "off" turned snapshots.schedule into False ("Input should be 'off', ...")."""
+    from pathlib import Path
+
+    from undo_core.config.settings import SettingsStore
+
+    store = SettingsStore(Path(str(tmp_path)) / "config.json")
+    store.set_value("snapshots.schedule", "custom")
+    store.set_value("snapshots.schedule", "off")
+    assert store.get_value("snapshots.schedule") == "off"
+    store.update({"snapshots": {"schedule": "off"}})  # what the app and the TUI send
+    assert store.get_value("snapshots.schedule") == "off"
+    store.set_value("updates.check", "off")
+    assert store.get_value("updates.check") is False
+    store.set_value("updates.check", "yes")
+    assert store.get_value("updates.check") is True

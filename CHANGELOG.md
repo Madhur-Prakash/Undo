@@ -5,6 +5,51 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-11
+
+Bug fixes for automatic-snapshot settings.
+
+### Fixed
+
+- **Turning automatic snapshots off failed** with *"Invalid settings: snapshots.schedule: Input
+  should be 'off', 'hourly', 'daily', 'weekly' or 'custom'"*, in the TUI, the app and
+  `undo snapshot schedule off`. The word *off* was read as "false" for every setting; it now
+  means false only for on/off settings (`off`, `no`, `false` still turn those off).
+- **TUI: choosing a schedule now asks for its details**, like the app. *Snapshots* › `s`, or
+  `Enter` on any `snapshots.*` row in *Settings*, opens two steps: first *when*, then only what
+  that choice needs:
+
+| Choice | Second step asks for |
+|---|---|
+| Off | nothing: saved straight away |
+| Every hour | how many to keep |
+| Every day | a time (empty: 24 hours after the last one) and how many to keep |
+| Every week | a day, a time and how many to keep |
+| Custom interval | the interval (`90m`, `6h`, `2d`) and how many to keep |
+
+- **Settings stay where you were after a change.**
+  - App: saving no longer scrolls *Settings* back to the top.
+  - TUI: the cursor stays on the setting you changed, and the list keeps its scroll position.
+    The same goes for *Snapshots* and *Exclusions* after a change.
+- App: the snapshot *Time* is now two dropdowns, hour and minute (24-hour, every 5 minutes),
+  instead of a clock dial. The first choice, *No fixed time* (daily) or *Midnight* (weekly),
+  clears it.
+- App: *Settings* › *Automatic snapshots* has its own *Save* button, and says *"Not saved yet"*
+  while the card has changes that are not saved (it used to show the old *"Saved: off"* next to
+  a new choice).
+
+### Documentation
+
+- [CLI › Terminal UI](docs/CLI.md#terminal-ui): the two-step schedule form, and `Enter` on
+  `snapshots.*` settings.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.2.2.exe` as usual.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from
+  `undo-linux-2.2.2.tar.gz`.
+- No setting or data changes.
+
 ## [2.2.1] - 2026-12-11
 
 Choose exactly when automatic snapshots are taken: at a time of day, on a day of the week, or
@@ -655,6 +700,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.2.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.1...v2.1.2

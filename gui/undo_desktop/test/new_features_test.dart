@@ -30,6 +30,7 @@ class FakeApi implements UndoApi {
   final exports = <String>[];
   int conflicts = 0; // export calls that answer "already exists" before succeeding
   int updateChecks = 0;
+  final saved = <Map<String, dynamic>>[];
 
   @override
   DaemonEndpoint get endpoint => const DaemonEndpoint(baseUrl: 'http://127.0.0.1:1', token: 't', pid: 1);
@@ -51,6 +52,11 @@ class FakeApi implements UndoApi {
   Future<List<MergeDraft>> mergeDrafts() async => [];
   @override
   Future<VersionDetail> version(int id) async => VersionDetail.fromJson(_m('version'));
+  @override
+  Future<Map<String, dynamic>> updateSettings(Map<String, dynamic> values) async {
+    saved.add(values);
+    return _m('settings');
+  }
   @override
   Future<SnapshotSchedule> snapshotSchedule() async => SnapshotSchedule.fromJson({
         'schedule': 'daily',
@@ -190,9 +196,18 @@ void main() {
     await tester.scrollUntilVisible(find.text('Automatic snapshots'), 400, scrollable: scrollable);
     // daily: a time, no interval or day
     expect(find.text('Time'), findsOneWidget);
+    expect(find.textContaining('Saved: Every day at 09:00'), findsOneWidget);
+    // the time is two dropdowns (no clock dial): pick 09, then the minutes appear
+    expect(find.text('No fixed time'), findsOneWidget);
+    await tester.tap(find.text('No fixed time'));
+    await _settle(tester);
+    await tester.tap(find.text('09').last);
+    await _settle(tester);
+    expect(find.text(':'), findsOneWidget);
+    expect(find.textContaining('every day at 09:00'), findsOneWidget);
+    expect(find.byType(TimePickerDialog), findsNothing);
     expect(find.text('Every'), findsNothing);
     expect(find.text('Day'), findsNothing);
-    expect(find.textContaining('Saved: Every day at 09:00'), findsOneWidget);
     expect(find.textContaining('Keep 7: each folder keeps its newest 7'), findsOneWidget);
 
     Future<void> choose(String label) async {
@@ -203,6 +218,8 @@ void main() {
     }
 
     await choose('Custom interval');
+    expect(find.textContaining('Not saved yet'), findsOneWidget, reason: 'changed but not saved');
+    expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
     expect(find.text('Every'), findsOneWidget);
     expect(find.text('hours'), findsOneWidget, reason: 'default every = 6h');
     expect(find.text('Time'), findsNothing);
@@ -216,6 +233,26 @@ void main() {
     expect(find.text('Day'), findsOneWidget);
     expect(find.text('Time'), findsOneWidget);
     expect(find.textContaining('every Monday at'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('settings: saving keeps the page where it was', (tester) async {
+    final api = await _pump(tester, const SettingsPage(), size: const Size(1280, 900));
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('Automatic snapshots'), 400, scrollable: scrollable);
+    final before = tester.state<ScrollableState>(scrollable).position.pixels;
+    expect(before, greaterThan(200), reason: 'scrolled down to the schedule card');
+
+    await tester.tap(find.text('Every day').first);
+    await _settle(tester);
+    await tester.tap(find.text('Every hour').last);
+    await _settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await _settle(tester);
+    expect(api.saved.single, {'snapshots': {'schedule': 'hourly'}});
+
+    final after = tester.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
+    expect(after, before, reason: 'the page did not jump to the top after saving');
     expect(tester.takeException(), isNull);
   });
 

@@ -144,7 +144,7 @@ Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/r
 ### Linux server
 
 ```sh
-VERSION=2.2.1
+VERSION=2.2.2
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux

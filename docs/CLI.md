@@ -386,9 +386,10 @@ are added once on upgrade; a default you removed never comes back.
 * `c` create · `d` compare · `r` restore · `n` rename · `e` export as `.zip` · `x` delete
 * *Compare* (`d`): pick the other snapshot from a dropdown; it starts on the previous snapshot of
   the same folder
-* `s` automatic snapshots: when (off, hourly, daily, weekly, custom), the interval, time of
-  day, weekday and how many to keep. The line above the buttons shows the schedule and the next
-  run.
+* `s` automatic snapshots, in two steps: first *when* (off, every hour, every day, every week,
+  custom interval); then only what that choice needs: custom asks for the interval (`90m`, `6h`,
+  `2d`), daily for a time, weekly for a day and a time, and all of them for how many to keep.
+  *Off* is saved straight away. The line above the buttons shows the schedule and the next run.
 * *Export* (`e`): type a folder (it starts on your Downloads folder) or a path ending in `.zip`;
   if the `.zip` exists, you are asked before it is replaced
 * The *Auto* column marks automatic snapshots (`snapshots.schedule`)
@@ -421,8 +422,10 @@ Press *Create*: Undo scans the folder, then records every file's current version
 
 **Settings**
 
-* `Enter` on a setting changes it. Settings with fixed values (`snapshots.schedule`,
-  `snapshots.weekday`, `daemon.log_level`, `ui.theme`) and on/off settings use a dropdown.
+* `Enter` on a setting changes it. Settings with fixed values (`daemon.log_level`, `ui.theme`)
+  and on/off settings use a dropdown.
+* `Enter` on any `snapshots.*` row opens the same two-step schedule form as *Snapshots* › `s`.
+* After a change the cursor stays on the same setting; the list does not jump to the top.
 
 **Storage**
 

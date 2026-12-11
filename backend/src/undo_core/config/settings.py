@@ -207,8 +207,12 @@ _SIZE_KEYS = {
 }
 
 
-def _coerce(key: str, raw: Any) -> Any:
-    """Convert CLI string input into JSON-compatible values before validation."""
+def _coerce(key: str, raw: Any, current: Any = None) -> Any:
+    """Convert CLI string input into JSON-compatible values before validation.
+
+    ``current`` is the setting's present value. Words like on/off/yes/no become true/false only
+    for on/off settings: for others they are plain text (snapshots.schedule = "off").
+    """
     if not isinstance(raw, str):
         return raw
     text = raw.strip()
@@ -216,10 +220,13 @@ def _coerce(key: str, raw: Any) -> Any:
         return None
     if key in _SIZE_KEYS:
         return parse_size(text)
-    if text.lower() in ("true", "yes", "on"):
-        return True
-    if text.lower() in ("false", "no", "off"):
-        return False
+    if isinstance(current, bool):
+        if text.lower() in ("true", "yes", "on", "1"):
+            return True
+        if text.lower() in ("false", "no", "off", "0"):
+            return False
+    elif current is None and text.lower() in ("true", "false"):
+        return text.lower() == "true"
     if text.startswith("[") or text.startswith("{"):
         try:
             return json.loads(text)
@@ -310,7 +317,7 @@ class SettingsStore:
         data = self.as_dict()
         if section not in data or name not in data[section]:
             raise InvalidInputError(f"Unknown setting {key!r}")
-        data[section][name] = _coerce(key, raw)
+        data[section][name] = _coerce(key, raw, data[section][name])
         return self.update(data)
 
     def update(self, data: dict[str, Any]) -> Settings:
@@ -324,7 +331,7 @@ class SettingsStore:
             for name, value in values.items():
                 if name not in merged[section]:
                     raise InvalidInputError(f"Unknown setting {section}.{name}")
-                merged[section][name] = _coerce(f"{section}.{name}", value)
+                merged[section][name] = _coerce(f"{section}.{name}", value, merged[section][name])
         try:
             new = Settings.model_validate(merged)
         except ValidationError as exc:

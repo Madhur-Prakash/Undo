@@ -11,7 +11,7 @@ from textual.containers import Horizontal
 from textual.widgets import Button, DataTable, Label
 from undo_core.utils.errors import UndoError
 
-from undo_cli.tui.widgets.common import DataPane, PromptModal, typed_path
+from undo_cli.tui.widgets.common import DataPane, PromptModal, keep_place, typed_path
 
 # Settings with a fixed set of values get a dropdown: (shown text, value).
 CHOICES: dict[str, list[tuple[str, str]]] = {
@@ -88,25 +88,27 @@ class SettingsPane(DataPane):
         settings = data["settings"]
         info = settings.pop("_info", {})
         table = self.query_one("#settings", DataTable)
-        table.clear()
-        table.add_row("(data directory)", info.get("data_dir", ""), key="_data_dir")
         self._values: dict[str, Any] = {}
-        for section, values in settings.items():
-            for name, value in values.items():
-                key = f"{section}.{name}"
-                self._values[key] = value
-                shown = json.dumps(value) if isinstance(value, list | dict) else str(value)
-                table.add_row(key, shown, key=key)
+        with keep_place(table):  # stay on the setting just changed
+            table.clear()
+            table.add_row("(data directory)", info.get("data_dir", ""), key="_data_dir")
+            for section, values in settings.items():
+                for name, value in values.items():
+                    key = f"{section}.{name}"
+                    self._values[key] = value
+                    shown = json.dumps(value) if isinstance(value, list | dict) else str(value)
+                    table.add_row(key, shown, key=key)
         ex = self.query_one("#exclusions", DataTable)
-        ex.clear()
         self._exclusions = data["exclusions"]
-        for i, e in enumerate(data["exclusions"]):
-            ex.add_row(
-                e["pattern"],
-                e["source"],
-                f"root {e['root_id']}" if e.get("root_id") else "all roots",
-                key=str(i),
-            )
+        with keep_place(ex):
+            ex.clear()
+            for i, e in enumerate(data["exclusions"]):
+                ex.add_row(
+                    e["pattern"],
+                    e["source"],
+                    f"root {e['root_id']}" if e.get("root_id") else "all roots",
+                    key=str(i),
+                )
 
     def on_data_table_row_selected(self, event: DataTable.RowSelected) -> None:
         if (
@@ -116,6 +118,15 @@ class SettingsPane(DataPane):
         ):
             return
         key = event.row_key.value
+        if key.startswith("snapshots."):
+            # The schedule options belong together: one form asks for what the choice needs.
+            from undo_cli.tui.screens.schedule import open_schedule
+
+            schedule_now = {
+                k.split(".", 1)[1]: v for k, v in self._values.items() if k.startswith("snapshots.")
+            }
+            open_schedule(self.app, schedule_now, self.reload)
+            return
         value = self._values.get(key)
         current = (
             json.dumps(value)

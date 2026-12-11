@@ -15,23 +15,14 @@ from undo_cli import sorting
 from undo_cli.output.render import size, when
 from undo_cli.tui.screens.history import TextModal
 from undo_cli.tui.screens.restore import RestoreModal
-from undo_cli.tui.widgets.common import ConfirmModal, DataPane, PromptModal, SortBar, typed_path
-
-SCHEDULE_CHOICES = [
-    ("Off (no automatic snapshots)", "off"),
-    ("Every hour", "hourly"),
-    ("Every day (at a time below, or 24 h after the last one)", "daily"),
-    ("Every week (on a day and time below)", "weekly"),
-    ("Custom interval (below)", "custom"),
-]
-WEEKDAY_CHOICES = [
-    (name, key)
-    for key, name in zip(
-        ("mon", "tue", "wed", "thu", "fri", "sat", "sun"),
-        ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
-        strict=True,
-    )
-]
+from undo_cli.tui.widgets.common import (
+    ConfirmModal,
+    DataPane,
+    PromptModal,
+    SortBar,
+    keep_place,
+    typed_path,
+)
 
 
 def schedule_line(s: dict[str, Any] | None) -> str:
@@ -107,19 +98,20 @@ class SnapshotsPane(DataPane):
         self._snaps = {str(s["id"]): s for s in snaps}
         bar = self.query_one("#sortbar", SortBar)
         table = self.query_one(DataTable)
-        table.clear()
-        for s in sorting.sort_rows(snaps, sorting.SNAPSHOT_SORTS, bar.key, bar.reverse):
-            table.add_row(
-                str(s["id"]),
-                s["name"],
-                when(s["created_at"]),
-                s["root_path"],
-                str(s["file_count"]),
-                size(s["total_size"]),
-                "yes" if s.get("automatic") else "",
-                s.get("description") or "",
-                key=str(s["id"]),
-            )
+        with keep_place(table):  # stay on the same snapshot after a change
+            table.clear()
+            for s in sorting.sort_rows(snaps, sorting.SNAPSHOT_SORTS, bar.key, bar.reverse):
+                table.add_row(
+                    str(s["id"]),
+                    s["name"],
+                    when(s["created_at"]),
+                    s["root_path"],
+                    str(s["file_count"]),
+                    size(s["total_size"]),
+                    "yes" if s.get("automatic") else "",
+                    s.get("description") or "",
+                    key=str(s["id"]),
+                )
 
     def _selected(self) -> dict[str, Any] | None:
         table = self.query_one(DataTable)
@@ -241,52 +233,9 @@ class SnapshotsPane(DataPane):
         )
 
     def action_schedule(self) -> None:
-        current = getattr(self, "_schedule", None) or {}
+        from undo_cli.tui.screens.schedule import open_schedule
 
-        def done(values: dict[str, str] | None) -> None:
-            if values is not None:
-                self.run_schedule(values)
-
-        self.app.push_screen(
-            PromptModal(
-                "Automatic snapshots",
-                [
-                    ("schedule", "When", current.get("schedule", "off")),
-                    (
-                        "every",
-                        "Custom: how often, a number and m, h or d (90m, 6h, 2d; 5m to 365d)",
-                        current.get("every", "6h"),
-                    ),
-                    (
-                        "at",
-                        "Daily / weekly: local time, 24-hour (09:00); empty = daily is 24 h after "
-                        "the last one, weekly is midnight",
-                        current.get("at", ""),
-                    ),
-                    ("weekday", "Weekly: day", current.get("weekday", "mon")),
-                    (
-                        "keep",
-                        "Automatic snapshots kept per folder (1-1000); yours are never deleted",
-                        str(current.get("keep", 7)),
-                    ),
-                ],
-                "Save",
-                choices={"schedule": SCHEDULE_CHOICES, "weekday": WEEKDAY_CHOICES},
-            ),
-            done,
-        )
-
-    @work(thread=True, group="snap-op")
-    def run_schedule(self, values: dict[str, str]) -> None:
-        changes = {k: v.strip() for k, v in values.items()}
-        try:
-            self.backend.call("update_settings", values={"snapshots": changes})
-            schedule = self.backend.call("snapshot_schedule")
-        except UndoError as exc:
-            self.app.call_from_thread(self.app.notify, exc.message, severity="error")
-            return
-        self.app.call_from_thread(self.app.notify, f"Automatic snapshots: {schedule['summary']}")
-        self.app.call_from_thread(self.reload)
+        open_schedule(self.app, getattr(self, "_schedule", None) or {}, self.reload)
 
     def action_export(self) -> None:
         snap = self._selected()

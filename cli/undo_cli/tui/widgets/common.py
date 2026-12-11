@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -10,7 +12,7 @@ from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
-from textual.widgets import Button, Checkbox, Input, Label, Select, Static
+from textual.widgets import Button, Checkbox, DataTable, Input, Label, Select, Static
 from undo_core.utils.errors import UndoError
 
 
@@ -30,6 +32,29 @@ def typed_path(text: str | None) -> str | None:
         if text.endswith(("/", "\\")) and not resolved.endswith(os.sep)
         else resolved
     )
+
+
+@contextlib.contextmanager
+def keep_place(table: DataTable[Any]) -> Iterator[None]:
+    """Refill ``table`` inside this block without losing the user's place.
+
+    The cursor goes back to the same row (by its key, else its number) and the view to the same
+    scroll position, instead of jumping to the top after every change.
+    """
+    key = None
+    if table.row_count:
+        with contextlib.suppress(Exception):
+            key = table.coordinate_to_cell_key(table.cursor_coordinate).row_key.value
+    row, scroll_y = table.cursor_row, table.scroll_y
+    yield
+    if not table.row_count:
+        return
+    index = row
+    if key is not None:
+        with contextlib.suppress(Exception):
+            index = table.get_row_index(key)
+    table.move_cursor(row=min(index, table.row_count - 1), animate=False, scroll=False)
+    table.call_after_refresh(table.scroll_to, y=scroll_y, animate=False)
 
 
 class StatCard(Static):

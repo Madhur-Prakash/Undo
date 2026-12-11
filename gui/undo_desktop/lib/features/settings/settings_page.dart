@@ -35,8 +35,9 @@ class SettingsPage extends ConsumerWidget {
           child: AsyncView<Map<String, dynamic>>(
             value: settings,
             onRetry: () => ref.invalidate(settingsProvider),
-            builder: (s) =>
-                _SettingsForm(key: ValueKey(s.hashCode), initial: s),
+            // One form for the page's lifetime: after a save it takes the saved values in
+            // place (didUpdateWidget), so the page keeps its scroll position.
+            builder: (s) => _SettingsForm(initial: s),
           ),
         ),
       ],
@@ -45,7 +46,7 @@ class SettingsPage extends ConsumerWidget {
 }
 
 class _SettingsForm extends ConsumerStatefulWidget {
-  const _SettingsForm({super.key, required this.initial});
+  const _SettingsForm({required this.initial});
   final Map<String, dynamic> initial;
 
   @override
@@ -60,11 +61,26 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
   @override
   void initState() {
     super.initState();
-    _values = {
-      for (final e in widget.initial.entries)
-        if (e.value is Map && !e.key.startsWith('_'))
-          e.key: Map<String, dynamic>.from(e.value as Map),
-    };
+    _values = _copy(widget.initial);
+  }
+
+  static Map<String, Map<String, dynamic>> _copy(Map<String, dynamic> settings) => {
+        for (final e in settings.entries)
+          if (e.value is Map && !e.key.startsWith('_')) e.key: Map<String, dynamic>.from(e.value as Map),
+      };
+
+  /// New settings from the daemon (after a save or a reload): show them without rebuilding the
+  /// page, so it stays scrolled where it was.
+  @override
+  void didUpdateWidget(_SettingsForm old) {
+    super.didUpdateWidget(old);
+    if (identical(old.initial, widget.initial)) return;
+    _values = _copy(widget.initial);
+    for (final e in _text.entries) {
+      final parts = e.key.split('.');
+      e.value.text = _textOf(parts[0], parts[1], (widget.initial[parts[0]] as Map?)?[parts[1]]);
+    }
+    _everyCount.text = _everyParts().$1;
   }
 
   @override
@@ -88,22 +104,36 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
 
   void _setEvery(String count, String unit) => _set('snapshots', 'every', '${count.trim()}$unit');
 
-  Future<void> _pickTime() async {
-    final at = (_get('snapshots', 'at') as String?) ?? '';
-    final parts = at.split(':');
-    final initial = parts.length == 2
-        ? TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]))
-        : const TimeOfDay(hour: 9, minute: 0);
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: initial,
-      helpText: 'Time of the automatic snapshot',
-      builder: (ctx, child) =>
-          MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
-    if (picked == null) return;
+  /// The time of day as two dropdowns: hour (or none) and minute, 24-hour, local time.
+  Widget _timeFields(String schedule, String at) {
     String two(int n) => n.toString().padLeft(2, '0');
-    _set('snapshots', 'at', '${two(picked.hour)}:${two(picked.minute)}');
+    final parts = at.split(':');
+    final hour = parts.length == 2 ? parts[0] : '';
+    final minute = parts.length == 2 ? parts[1] : '00';
+    // Every 5 minutes, plus a saved minute that is not a multiple of 5 (e.g. 09:07).
+    final minutes = {for (var m = 0; m < 60; m += 5) two(m), minute}.toList()..sort();
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      AppDropdown<String>(
+        value: hour,
+        items: [
+          DropdownMenuItem(value: '', child: Text(schedule == 'daily' ? 'No fixed time' : 'Midnight')),
+          for (var h = 0; h < 24; h++) DropdownMenuItem(value: two(h), child: Text(two(h))),
+        ],
+        onChanged: (h) {
+          if (h != null) _set('snapshots', 'at', h.isEmpty ? '' : '$h:$minute');
+        },
+      ),
+      if (hour.isNotEmpty) ...[
+        const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: Text(':')),
+        AppDropdown<String>(
+          value: minute,
+          items: [for (final m in minutes) DropdownMenuItem(value: m, child: Text(m))],
+          onChanged: (m) {
+            if (m != null) _set('snapshots', 'at', '$hour:$m');
+          },
+        ),
+      ],
+    ]);
   }
 
   static const _weekdays = {
@@ -216,18 +246,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   ),
                 ),
               if (schedule == 'daily' || schedule == 'weekly')
-                field(
-                  'Time',
-                  Row(mainAxisSize: MainAxisSize.min, children: [
-                    OutlinedButton.icon(
-                      onPressed: _pickTime,
-                      icon: const Icon(Icons.schedule),
-                      label: Text(at.isNotEmpty ? at : (schedule == 'daily' ? 'No fixed time' : '00:00')),
-                    ),
-                    if (at.isNotEmpty)
-                      TextButton(onPressed: () => _set('snapshots', 'at', ''), child: const Text('Clear')),
-                  ]),
-                ),
+                field('Time', _timeFields(schedule, at)),
               if (schedule != 'off')
                 SizedBox(
                   width: 240,
@@ -241,10 +260,33 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 8),
-          const _SavedSchedule(),
+          Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            FilledButton.icon(
+              onPressed: _saving ? null : _save,
+              icon: const Icon(Icons.save),
+              label: const Text('Save'),
+            ),
+            if (_scheduleChanged())
+              Text(
+                'Not saved yet: click Save to apply this schedule.',
+                style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+              )
+            else
+              const _SavedSchedule(),
+          ]),
         ],
       ),
     );
+  }
+
+  /// True when the automatic-snapshot fields differ from what is saved.
+  bool _scheduleChanged() {
+    final saved = (widget.initial['snapshots'] as Map?) ?? const {};
+    for (final key in const ['schedule', 'every', 'at', 'weekday']) {
+      if ((_get('snapshots', key) ?? '') != (saved[key] ?? '')) return true;
+    }
+    final keep = _text['snapshots.keep'];
+    return keep != null && keep.text.trim() != '${saved['keep']}';
   }
 
   dynamic _get(String section, String key) => _values[section]?[key];
@@ -352,6 +394,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
         TextField(
           controller: _controller(section, key),
           enabled: enabled,
+          onChanged: (_) => setState(() {}), // e.g. "Not saved yet" on the schedule card
           decoration: InputDecoration(helperText: help, helperMaxLines: 6),
         ),
       ],
@@ -374,6 +417,9 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
     final maxFile = (widget.initial['capture'] as Map)['max_file_size'] as int?;
     final theme = (_get('ui', 'theme') as String?) ?? 'system';
     return ListView(
+      // Saving rebuilds this form from the saved settings; the storage key keeps the scroll
+      // position, so the page stays where you were instead of jumping to the top.
+      key: const PageStorageKey<String>('settings-page'),
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 96),
       children: [
         SectionCard(
@@ -1006,6 +1052,9 @@ class _ExclusionsCard extends ConsumerWidget {
             children: [
               for (final (title, help, open, items) in groups)
                 ExpansionTile(
+                  // Its own storage key: the page's list stores its scroll position under the
+                  // page key, and an unkeyed tile would read that instead of open/closed.
+                  key: PageStorageKey<String>('exclusions-$title'),
                   initiallyExpanded: open && items.isNotEmpty,
                   shape: const Border(),
                   collapsedShape: const Border(),
