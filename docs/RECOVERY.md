@@ -223,7 +223,7 @@ To improve your chances:
 1. **Keep independent, offline or append-only backups** (external disk you disconnect, NAS with
    snapshots, cloud backup with versioning and object lock). This is the real protection.
 2. Run the daemon under a **separate account** that owns the data directory (Linux:
-   `sudo services/linux/install_service.sh --system --user undo-svc` with read access to the tracked
+   `sudo sh services/linux/install_service.sh --system --user undo-svc` with read access to the tracked
    folders; Windows: install the service with `--user`). Then your normal account cannot delete history.
 3. Periodically copy the data directory to protected storage (with the daemon stopped, or after
    `undo snapshot create`): it is self-contained (`undo.db` plus `blobs/`).

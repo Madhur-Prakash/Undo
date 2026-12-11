@@ -105,7 +105,7 @@ To keep it somewhere else, for example on a bigger drive:
    ```
 
    * System service instead:
-     `sudo ~/undo/services/linux/install_service.sh --system --user "$USER" --data-dir /data/undo`
+     `sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER" --data-dir /data/undo`
 
 ### Check it worked
 

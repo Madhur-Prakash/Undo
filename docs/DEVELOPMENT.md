@@ -240,6 +240,13 @@ tar -tzf releases/linux/undo-linux-X.Y.Z.tar.gz | grep whl
   versioning it first. See [Recovery › Restore guarantees](RECOVERY.md#restore-guarantees).
 * New behaviour gets a test. User-visible changes get a [CHANGELOG](../CHANGELOG.md) entry and,
   if needed, a docs update.
+* Shell scripts (`*.sh`) are executable and use LF line endings:
+  * [`.gitattributes`](../.gitattributes) keeps them LF, also on Windows.
+  * Git attributes cannot set the executable bit. Add a new script with
+    `git add --chmod=+x path/to/script.sh`, then check with `git ls-files -s -- '*.sh'`: each
+    line must start with `100755`.
+  * In the docs, run scripts with `sh` or `bash` (`sudo sh services/linux/install_service.sh`), so
+    they work even from a copy that lost the executable bit.
 
 ---
 

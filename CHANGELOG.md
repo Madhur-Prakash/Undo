@@ -5,6 +5,42 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2026-12-11
+
+Installing the Linux system service works again.
+
+### Fixed
+
+- Linux: `sudo ~/undo/services/linux/install_service.sh --system ...` failed with
+  `command not found`, because the shell scripts were not marked executable. They are now
+  (`services/linux/*.sh`, `scripts/*.sh`, `packaging/linux/*.sh`, `make.sh`), and the docs run
+  them with `sh`, which works either way.
+- Linux: `install_service.sh --system` run with `sudo` now finds Undo installed with `uv tool`
+  or `pipx`. `sudo` drops `~/.local/bin` from `PATH`, so the script now also looks in the
+  `--user` account's `~/.local/bin` before falling back to `python3`.
+- Shell scripts always have LF line endings, also when the repository is checked out on Windows
+  (new `.gitattributes`). With CRLF endings, `sh` fails on Linux.
+
+### Documentation
+
+- [Installation › Linux server, step 5](docs/INSTALLATION.md#5-start-the-daemon-and-keep-it-running):
+  the system service is now **Option A** and the user service **Option B**. Each says how to
+  remove the other first, so only one daemon runs.
+- *Stopping, restarting, logs*: a table with the commands for both options. *Updating* and
+  *Removing Undo* give both too.
+- [Development › Conventions](docs/DEVELOPMENT.md#conventions): how to add a new shell script
+  (executable, LF line endings) and check it.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.1.2.exe` as usual. Nothing changed for Windows besides the
+  version.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
+- To move from the user service to the system service:
+  `undo service uninstall`, then
+  `sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER"`.
+- No command or setting changed; history, settings and tracked folders are kept.
+
 ## [2.1.1] - 2026-12-11
 
 ### Changed
@@ -419,6 +455,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.1.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0

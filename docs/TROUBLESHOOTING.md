@@ -345,7 +345,7 @@ undo exclude add "*.pst"
 
 * **Cause:** the daemon's account cannot read the file.
 * **Fix:** run the daemon as the user who owns the files: the per-user service, or
-  `install_service.sh --system --user OWNER` on Linux.
+  `sudo sh services/linux/install_service.sh --system --user OWNER` on Linux.
 
 ### Files skipped as `too_large`
 

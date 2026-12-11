@@ -26,7 +26,7 @@ Undo keeps its version history, settings and API token in one **data directory**
 **Tested so far:**
 
 * Windows 11: everything except the machine-wide Windows service.
-* Ubuntu: the Linux server steps (user service, linger, exclusions).
+* Ubuntu: the Linux server steps (system or user service, exclusions).
 * Not yet run: the Linux desktop app and release archive.
 
 Before you track anything, read [Choosing what to track](#choosing-what-to-track).
@@ -115,7 +115,7 @@ Open a **new** terminal. Terminals that were already open still have the old `PA
 close and reopen VS Code. Then run:
 
 ```powershell
-undo --version            # e.g. undo 2.1.1
+undo --version            # e.g. undo 2.1.2
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
@@ -374,7 +374,29 @@ cat /proc/sys/fs/inotify/max_user_watches      # 524288
 
 Use **one** of these two options.
 
-**Option A: user service** (recommended; no root needed for the service itself):
+**Option A: system service** (starts at boot and runs as the account you name; needs `sudo`
+once, to install it):
+
+```sh
+sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER"
+sudo systemctl is-enabled undo              # enabled  (starts at boot)
+sudo systemctl status undo                  # active (running)
+```
+
+* Run the script with `sh` as shown. Running the file directly (`sudo ~/undo/.../install_service.sh`)
+  fails with `command not found` if the file is not marked executable.
+* This installs `/etc/systemd/system/undo.service` (`WantedBy=multi-user.target`, `Nice=10`,
+  idle IO class, `MemoryHigh=512M`). It starts at boot and keeps running after you log out;
+  linger is not needed.
+* The script finds the Python that has Undo installed, also under `sudo`: it looks in `PATH`,
+  then in `~/.local/bin` of the `--user` account. Override with `--python PATH` or
+  `--data-dir DIR`.
+* `undo service status` checks only the **user** service, so with this option it reports
+  `not-found`. That is expected; use `sudo systemctl status undo` instead.
+* If you set up Option B before, remove it first with `undo service uninstall`, so only one
+  daemon runs.
+
+**Option B: user service** (no root needed for the service itself):
 
 ```sh
 undo service install                  # writes ~/.config/systemd/user/undo.service, enables and starts it
@@ -394,21 +416,8 @@ systemctl --user status undo                # active (running)
 * Autostart works only if **both** `is-enabled` says `enabled` and linger is `yes`.
 * `systemctl --user cat undo` shows the unit, including the data directory it uses
   (`--data-dir`, `UNDO_HOME`).
-
-**Option B: system service** (starts at boot and runs as the account you name):
-
-```sh
-sudo ~/undo/services/linux/install_service.sh --system --user "$USER"
-sudo systemctl is-enabled undo              # enabled
-sudo systemctl status undo                  # active (running)
-```
-
-* This installs `/etc/systemd/system/undo.service` (`WantedBy=multi-user.target`, `Nice=10`,
-  idle IO class, `MemoryHigh=512M`).
-* The script finds the Python that has Undo installed. Override with `--python PATH` or
-  `--data-dir DIR`.
-* With this option, `undo service status` (which checks the user service) reports `not-found`.
-  That is expected.
+* If you set up Option A before, remove it first with
+  `sudo sh ~/undo/services/linux/uninstall_service.sh --system`, so only one daemon runs.
 
 ### 6. Check exclusions, then track folders
 
@@ -479,12 +488,12 @@ The same steps by hand:
 ```sh
 cd ~/undo
 git pull
-systemctl --user stop undo
+systemctl --user stop undo                  # Option A: sudo systemctl stop undo
 uv tool install --force --reinstall --python 3.12 ./cli --with ./backend
 undo --version
 undo setup
-systemctl --user daemon-reload
-systemctl --user start undo                 # system service: sudo systemctl restart undo
+systemctl --user daemon-reload              # Option A: sudo systemctl daemon-reload
+systemctl --user start undo                 # Option A: sudo systemctl start undo
 undo status
 ```
 
@@ -493,12 +502,18 @@ version number has not changed.
 
 ### Stopping, restarting, logs
 
-```sh
-systemctl --user stop undo        # stop (systemd will not restart it)
-systemctl --user start undo
-systemctl --user restart undo
-journalctl --user -u undo -f      # systemd's log; Undo's own log: undo logs
-```
+Use the commands for the option you chose in [step 5](#5-start-the-daemon-and-keep-it-running):
+
+| | Option A: system service | Option B: user service |
+|---|---|---|
+| Stop (systemd will not restart it) | `sudo systemctl stop undo` | `systemctl --user stop undo` |
+| Start | `sudo systemctl start undo` | `systemctl --user start undo` |
+| Restart | `sudo systemctl restart undo` | `systemctl --user restart undo` |
+| Force stop | `sudo systemctl kill -s KILL undo` | `systemctl --user kill -s KILL undo` |
+| systemd's log | `sudo journalctl -u undo -f` | `journalctl --user -u undo -f` |
+
+Undo's own log, for both: `undo logs`. The examples below use Option B; with Option A, swap in
+the command from the table.
 
 * Stop the daemon through **systemd**, not with `kill`.
 * A killed daemon finishes its current step before it exits, and keeps the data directory locked
@@ -507,7 +522,7 @@ journalctl --user -u undo -f      # systemd's log; Undo's own log: undo logs
   start cleans up.
 
 ```sh
-systemctl --user kill -s KILL undo
+systemctl --user kill -s KILL undo          # Option A: sudo systemctl kill -s KILL undo
 ```
 
 ### Fixing a wrong folder
@@ -532,7 +547,8 @@ systemctl --user start undo
 ### Removing Undo
 
 ```sh
-undo service uninstall                       # system service: sudo ~/undo/services/linux/uninstall_service.sh --system
+sudo sh ~/undo/services/linux/uninstall_service.sh --system   # Option A (system service)
+undo service uninstall                                       # Option B (user service)
 uv tool uninstall undo-cli
 rm -rf ~/.local/share/undo                   # only if you also want to delete the history
 ```
