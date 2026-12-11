@@ -104,36 +104,22 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
 
   void _setEvery(String count, String unit) => _set('snapshots', 'every', '${count.trim()}$unit');
 
-  /// The time of day as two dropdowns: hour (or none) and minute, 24-hour, local time.
-  Widget _timeFields(String schedule, String at) {
-    String two(int n) => n.toString().padLeft(2, '0');
+  Future<void> _pickTime() async {
+    final at = (_get('snapshots', 'at') as String?) ?? '';
     final parts = at.split(':');
-    final hour = parts.length == 2 ? parts[0] : '';
-    final minute = parts.length == 2 ? parts[1] : '00';
-    // Every 5 minutes, plus a saved minute that is not a multiple of 5 (e.g. 09:07).
-    final minutes = {for (var m = 0; m < 60; m += 5) two(m), minute}.toList()..sort();
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      AppDropdown<String>(
-        value: hour,
-        items: [
-          DropdownMenuItem(value: '', child: Text(schedule == 'daily' ? 'No fixed time' : 'Midnight')),
-          for (var h = 0; h < 24; h++) DropdownMenuItem(value: two(h), child: Text(two(h))),
-        ],
-        onChanged: (h) {
-          if (h != null) _set('snapshots', 'at', h.isEmpty ? '' : '$h:$minute');
-        },
-      ),
-      if (hour.isNotEmpty) ...[
-        const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: Text(':')),
-        AppDropdown<String>(
-          value: minute,
-          items: [for (final m in minutes) DropdownMenuItem(value: m, child: Text(m))],
-          onChanged: (m) {
-            if (m != null) _set('snapshots', 'at', '$hour:$m');
-          },
-        ),
-      ],
-    ]);
+    final initial = parts.length == 2
+        ? TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]))
+        : const TimeOfDay(hour: 9, minute: 0);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: initial,
+      helpText: 'Time of the automatic snapshot',
+      builder: (ctx, child) =>
+          MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
+    );
+    if (picked == null) return;
+    String two(int n) => n.toString().padLeft(2, '0');
+    _set('snapshots', 'at', '${two(picked.hour)}:${two(picked.minute)}');
   }
 
   static const _weekdays = {
@@ -246,7 +232,18 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   ),
                 ),
               if (schedule == 'daily' || schedule == 'weekly')
-                field('Time', _timeFields(schedule, at)),
+                field(
+                  'Time',
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    OutlinedButton.icon(
+                      onPressed: _pickTime,
+                      icon: const Icon(Icons.schedule),
+                      label: Text(at.isNotEmpty ? at : (schedule == 'daily' ? 'No fixed time' : '00:00')),
+                    ),
+                    if (at.isNotEmpty)
+                      TextButton(onPressed: () => _set('snapshots', 'at', ''), child: const Text('Clear')),
+                  ]),
+                ),
               if (schedule != 'off')
                 SizedBox(
                   width: 240,
