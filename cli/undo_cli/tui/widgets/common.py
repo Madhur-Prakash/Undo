@@ -159,32 +159,55 @@ class PromptModal(ModalScreen[dict[str, str] | None]):
     PromptModal { align: center middle; }
     PromptModal > Vertical { width: 80; height: auto; border: thick $primary; background: $surface; padding: 1 2; }
     PromptModal Input { margin-bottom: 1; }
+    PromptModal Select { margin-bottom: 1; }
     PromptModal Horizontal { height: auto; align-horizontal: right; }
     PromptModal Button { margin-left: 1; }
     """
     BINDINGS = [("escape", "cancel", "Cancel")]
 
     def __init__(
-        self, title: str, fields: list[tuple[str, str, str]], ok_label: str = "OK"
+        self,
+        title: str,
+        fields: list[tuple[str, str, str]],
+        ok_label: str = "OK",
+        choices: dict[str, list[tuple[str, str]]] | None = None,
     ) -> None:
-        """fields: (key, label, default)."""
+        """fields: (key, label, default). choices: key -> [(shown text, value)] makes that
+        field a dropdown instead of a text box (when the list is not empty)."""
         super().__init__()
         self.title_text = title
         self.fields = fields
         self.ok_label = ok_label
+        self.choices = {k: v for k, v in (choices or {}).items() if v}
 
     def compose(self) -> ComposeResult:
         with Vertical():
             yield Label(f"[bold]{self.title_text}[/bold]")
             for key, label, default in self.fields:
                 yield Label(label)
-                yield Input(value=default, id=f"f-{key}")
+                options = self.choices.get(key)
+                if options:
+                    values = [value for _text, value in options]
+                    yield Select(
+                        options,
+                        value=default if default in values else values[0],
+                        allow_blank=False,
+                        id=f"f-{key}",
+                    )
+                else:
+                    yield Input(value=default, id=f"f-{key}")
             with Horizontal():
                 yield Button("Cancel", id="cancel")
                 yield Button(self.ok_label, id="ok", variant="primary")
 
     def _values(self) -> dict[str, str]:
-        return {key: self.query_one(f"#f-{key}", Input).value for key, _l, _d in self.fields}
+        values: dict[str, str] = {}
+        for key, _label, _default in self.fields:
+            if key in self.choices:
+                values[key] = str(self.query_one(f"#f-{key}", Select).value)
+            else:
+                values[key] = self.query_one(f"#f-{key}", Input).value
+        return values
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         self.dismiss(self._values() if event.button.id == "ok" else None)

@@ -5,6 +5,20 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-11
+
+### Changed
+
+- TUI: *Snapshots* › *Create* now picks the root from a dropdown of tracked folders, like the
+  app, instead of asking you to type a root id or path. If the roots cannot be listed, the text
+  box is shown as before.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.1.1.exe` as usual.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
+- No command or setting changed; history, settings and tracked folders are kept.
+
 ## [2.1.0] - 2026-12-10
 
 Open any old version in its app, without restoring it.
@@ -405,6 +419,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.1.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v1.2.0...v1.2.1

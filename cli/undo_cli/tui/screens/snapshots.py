@@ -92,20 +92,36 @@ class SnapshotsPane(DataPane):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         getattr(self, f"action_{event.button.id}", lambda: None)()
 
+    @work(thread=True, group="snap-op")
     def action_create(self) -> None:
+        # Offer the tracked roots as a dropdown, like the desktop app; fall back to a text box
+        # if they cannot be listed.
+        try:
+            roots = self.backend.call("list_roots")
+        except Exception:
+            roots = []
+        self.app.call_from_thread(self._prompt_create, roots)
+
+    def _prompt_create(self, roots: list[dict[str, Any]]) -> None:
         def done(values: dict[str, str] | None) -> None:
             if values and values["name"].strip():
                 self.run_create(values)
 
+        options = [(r["path"], str(r["id"])) for r in roots]
         self.app.push_screen(
             PromptModal(
                 "Create snapshot",
                 [
                     ("name", "Name", ""),
                     ("description", "Description (optional)", ""),
-                    ("root", "Root id or path (optional when one root is tracked)", ""),
+                    (
+                        "root",
+                        "Root" if options else "Root id or path (optional when one root is tracked)",
+                        "",
+                    ),
                 ],
                 "Create",
+                choices={"root": options},
             ),
             done,
         )
