@@ -2,7 +2,7 @@
 
 * Python wheels + sdists for undo-core and undo-cli (uv build)
 * Flutter desktop release build for the current OS (if flutter is installed)
-* Linux only: dist/undo-linux.tar.gz, a release archive with the wheels, the desktop
+* Linux only: dist/undo-linux-<version>.tar.gz, a release archive with the wheels, the desktop
   bundle, the systemd files and installer/install.sh (see docs/INSTALLATION.md)
 
 Windows ships as Undo-Setup-<version>.exe instead: compile gui/installer/Undo.iss.
@@ -11,6 +11,7 @@ Windows ships as Undo-Setup-<version>.exe instead: compile gui/installer/Undo.is
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -76,8 +77,23 @@ def assemble() -> Path:
     for doc in ("README.md", "LICENSE"):
         shutil.copy2(ROOT / doc, stage / doc)
     shutil.copytree(ROOT / "docs", stage / "docs")
-    archive = shutil.make_archive(str(stage), "gztar", DIST, stage.name)
+    # The file name carries the version (the exact name kept in releases/linux/ and uploaded to
+    # the GitHub release); the folder inside stays undo-linux/.
+    for old in DIST.glob(f"undo-{platform}*.tar.gz"):
+        old.unlink()
+    archive = shutil.make_archive(
+        str(DIST / f"undo-{platform}-{version()}"), "gztar", DIST, stage.name
+    )
     return Path(archive)
+
+
+def version() -> str:
+    """The version being built, from undo_cli/__init__.py (set by scripts/release.py)."""
+    text = (ROOT / "cli" / "undo_cli" / "__init__.py").read_text(encoding="utf-8")
+    match = re.search(r'__version__ = "([^"]+)"', text)
+    if not match:
+        raise SystemExit("cannot read __version__ from cli/undo_cli/__init__.py")
+    return match.group(1)
 
 
 def main() -> None:

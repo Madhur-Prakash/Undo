@@ -333,15 +333,19 @@ undo --version
 uv downloads Python 3.12 if the server does not have it. `undo` is installed into
 `~/.local/bin`.
 
-**Or, from the release archive** (`undo-linux.tar.gz` on the
-[latest release](https://github.com/Madhur-Prakash/Undo/releases/latest)), without git:
+**Or, from the release archive** (`undo-linux-<version>.tar.gz` on the
+[releases page](https://github.com/Madhur-Prakash/Undo/releases)), without git:
 
 ```sh
-curl -LO https://github.com/Madhur-Prakash/Undo/releases/latest/download/undo-linux.tar.gz
-tar xzf undo-linux.tar.gz
+VERSION=2.1.2
+curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
+tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux
 ./installer/install.sh --no-desktop
 ```
+
+* `VERSION` is the newest release. For another one, change it.
+* The file name carries the version; the folder inside is always `undo-linux`.
 
 * `install.sh` installs the `undo` command (with uv, else pipx, else pip), runs `undo setup`
   (step 3), and installs the systemd user service when one is available (step 5).
@@ -564,13 +568,13 @@ Build the release archive on a Linux machine with uv and Flutter:
 
 ```sh
 cd ~/undo
-python3 scripts/build.py                     # writes dist/undo-linux.tar.gz
+python3 scripts/build.py                     # writes dist/undo-linux-<version>.tar.gz
 ```
 
 Install it:
 
 ```sh
-tar xzf dist/undo-linux.tar.gz && cd undo-linux
+tar xzf dist/undo-linux-*.tar.gz && cd undo-linux
 ./installer/install.sh                       # options: --no-service, --no-desktop
 ```
 
@@ -642,7 +646,7 @@ flutter build windows --release      # writes build\windows\x64\runner\Release\U
 ```
 
 * `make build` (or `python scripts/build.py`) writes the Python wheels to `dist/python/`.
-* On Linux it also writes the desktop bundle and `dist/undo-linux.tar.gz`.
+* On Linux it also writes the desktop bundle and `dist/undo-linux-<version>.tar.gz`.
 * On Windows, ship `Undo-Setup-<version>.exe` from `gui/installer/Undo.iss` instead.
 
 ---

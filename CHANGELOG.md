@@ -7,7 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [2.1.2] - 2026-12-11
 
-Installing the Linux system service works again.
+Installing the Linux system service works again, and release files keep their version in
+their name.
+
+### Changed
+
+- The Linux release archive is now named **`undo-linux-X.Y.Z.tar.gz`** (it was
+  `undo-linux.tar.gz`), the same name from the build, through `releases/linux/`, to the GitHub
+  release. The Windows installer was already named this way (`Undo-Setup-X.Y.Z.exe`).
+  - `python3 scripts/build.py` writes `dist/undo-linux-X.Y.Z.tar.gz`. The folder inside is still
+    `undo-linux/`.
+  - The download command in the README and INSTALLATION.md names the version:
+
+    ```sh
+    VERSION=2.1.2
+    curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
+    ```
+
+  - `scripts/release.py` updates that `VERSION=` line with the rest of the version bump.
+  - The old link `releases/latest/download/undo-linux.tar.gz` works only for 2.1.1 and older.
 
 ### Fixed
 
@@ -30,12 +48,15 @@ Installing the Linux system service works again.
   *Removing Undo* give both too.
 - [Development › Conventions](docs/DEVELOPMENT.md#conventions): how to add a new shell script
   (executable, LF line endings) and check it.
+- [Development › Releasing](docs/DEVELOPMENT.md#releasing): each file's name when built, kept in
+  `releases/` and uploaded; nothing is renamed.
 
 ### Updating
 
 - Windows: install `Undo-Setup-2.1.2.exe` as usual. Nothing changed for Windows besides the
   version.
-- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from
+  `undo-linux-2.1.2.tar.gz`.
 - To move from the user service to the system service:
   `undo service uninstall`, then
   `sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER"`.

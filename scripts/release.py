@@ -3,8 +3,9 @@
     python scripts/release.py 0.2.0 [--no-build]
 
 Updates backend/pyproject.toml, cli/pyproject.toml, undo_core/__init__.py,
-undo_cli/__init__.py and the Flutter pubspec. It does not commit or tag;
-review the diff and do that yourself.
+undo_cli/__init__.py and the Flutter pubspec, and the `VERSION=` line of the download commands
+in README.md and docs/INSTALLATION.md (release files carry the version in their name). It does
+not commit or tag; review the diff and do that yourself.
 """
 
 from __future__ import annotations
@@ -30,6 +31,10 @@ FILES = [
     (ROOT / "gui" / "undo_desktop" / "pubspec.yaml", r"(?m)^version: [^\n]+", "version: {v}+1"),
 ]
 
+# Download commands in the docs: every `VERSION=X.Y.Z` line at the start of a line.
+DOWNLOAD_DOCS = [ROOT / "README.md", ROOT / "docs" / "INSTALLATION.md"]
+DOWNLOAD_VERSION = r"(?m)^VERSION=[0-9][0-9A-Za-z.-]*"
+
 
 def main() -> None:
     if len(sys.argv) < 2 or not SEMVER.match(sys.argv[1]):
@@ -44,6 +49,12 @@ def main() -> None:
         if n:
             path.write_text(new, encoding="utf-8")
             print(f"updated {path.relative_to(ROOT)}")
+    for path in DOWNLOAD_DOCS:
+        text = path.read_text(encoding="utf-8")
+        new, n = re.subn(DOWNLOAD_VERSION, f"VERSION={version}", text)
+        if n and new != text:
+            path.write_text(new, encoding="utf-8")
+            print(f"updated {path.relative_to(ROOT)} ({n} download command(s))")
     if "--no-build" not in sys.argv:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True)
 

@@ -138,11 +138,14 @@ Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/r
 ### Linux server
 
 ```sh
-curl -LO https://github.com/Madhur-Prakash/Undo/releases/latest/download/undo-linux.tar.gz
-tar xzf undo-linux.tar.gz
+VERSION=2.1.2
+curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
+tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux
 ./installer/install.sh --no-desktop
 ```
+
+`VERSION` is the newest release; for another one, change it (all versions are on the [releases page](https://github.com/Madhur-Prakash/Undo/releases)).
 
 Then track a folder, and keep the service running after you log out:
 
@@ -361,7 +364,7 @@ bash scripts/update_linux.sh        # Linux: reinstall from this checkout and re
 
 ```sh
 python scripts/release.py 1.2.0           # set a new version
-python3 scripts/build.py                  # Linux: wheels + dist/undo-linux.tar.gz
+python3 scripts/build.py                  # Linux: wheels + dist/undo-linux-<version>.tar.gz
 bash scripts/update_linux.sh --pull       # Linux: git pull, reinstall, restart the service
 bash scripts/update_windows.sh            # Windows (Git Bash): build the installer and install it
 ```

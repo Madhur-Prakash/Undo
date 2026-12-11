@@ -184,7 +184,8 @@ Data written by an older version stays readable.
 1. Move the *Unreleased* entries in [CHANGELOG.md](../CHANGELOG.md) under a new version heading,
    with a compare link at the bottom.
 2. Set the version everywhere: `uv run python scripts/release.py X.Y.Z --no-build`. This updates
-   both Python packages, `__version__`, the Flutter `pubspec.yaml` and `uv.lock`. Then:
+   both Python packages, `__version__`, the Flutter `pubspec.yaml`, `uv.lock`, and the
+   `VERSION=` line of the Linux download commands in README.md and INSTALLATION.md. Then:
    * `uv run python scripts/dev.py docs` regenerates `docs/API_OPENAPI.json`;
    * update the supported version in [SECURITY.md](../SECURITY.md) and the `undo --version`
      example in [INSTALLATION.md](INSTALLATION.md).
@@ -198,24 +199,25 @@ Data written by an older version stays readable.
 ```sh
 cd ~/undo
 git pull
-python3 scripts/build.py              # writes dist/undo-linux.tar.gz
-sha256sum dist/undo-linux.tar.gz      # line for SHA256SUMS.txt
+python3 scripts/build.py                    # writes dist/undo-linux-X.Y.Z.tar.gz
+sha256sum dist/undo-linux-X.Y.Z.tar.gz      # line for SHA256SUMS.txt
 ```
 
-5. Copy the archive to the computer you publish from (run this **there**), or upload it from the
-   Linux machine with `gh release upload vX.Y.Z dist/undo-linux.tar.gz`:
+5. Copy the archive to the computer you publish from (run this **there**, in the checkout), or
+   upload it from the Linux machine with `gh release upload vX.Y.Z dist/undo-linux-X.Y.Z.tar.gz`:
 
 ```sh
-scp user@server:~/undo/dist/undo-linux.tar.gz .
+scp user@server:~/undo/dist/undo-linux-X.Y.Z.tar.gz releases/linux/
 ```
 
 6. Keep the finished files in `releases/` (git-ignored), one per version, and leave nothing in
-   `gui/installer/` or `dist/`:
+   `gui/installer/` or `dist/`. Every file keeps the same name from the build to the release
+   page; nothing is renamed:
 
-| File | Move it to |
-|---|---|
-| `gui/installer/Undo-Setup-X.Y.Z.exe` | `releases/windows/Undo-Setup-X.Y.Z.exe` |
-| `undo-linux.tar.gz` (from the server) | `releases/linux/undo-linux-X.Y.Z.tar.gz` |
+| Built as | Kept as | Uploaded as |
+|---|---|---|
+| `gui/installer/Undo-Setup-X.Y.Z.exe` | `releases/windows/Undo-Setup-X.Y.Z.exe` | `Undo-Setup-X.Y.Z.exe` |
+| `dist/undo-linux-X.Y.Z.tar.gz` (on Linux) | `releases/linux/undo-linux-X.Y.Z.tar.gz` | `undo-linux-X.Y.Z.tar.gz` |
 
 7. Check the archive before publishing: its wheels must be `undo_cli-X.Y.Z` and `undo_core-X.Y.Z`.
 
@@ -224,10 +226,12 @@ tar -tzf releases/linux/undo-linux-X.Y.Z.tar.gz | grep whl
 ```
 
 8. Optional: write `SHA256SUMS.txt` with one line per file
-   (`sha256sum Undo-Setup-X.Y.Z.exe undo-linux.tar.gz > SHA256SUMS.txt`) so people can check downloads.
-9. Commit, tag `vX.Y.Z`, push, and create a GitHub release. Attach `Undo-Setup-X.Y.Z.exe` and the
-   archive under the name the install docs and download links expect, `undo-linux.tar.gz`
-   (rename `undo-linux-X.Y.Z.tar.gz` back when uploading), plus `SHA256SUMS.txt` if made.
+   (`sha256sum Undo-Setup-X.Y.Z.exe undo-linux-X.Y.Z.tar.gz > SHA256SUMS.txt`) so people can
+   check downloads.
+9. Commit, tag `vX.Y.Z`, push, and create a GitHub release. Attach `Undo-Setup-X.Y.Z.exe` and
+   `undo-linux-X.Y.Z.tar.gz` exactly as they are named in `releases/`, plus `SHA256SUMS.txt` if
+   made. The Linux download commands in the README and INSTALLATION.md link to
+   `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the name must match.
 
 ## Conventions
 
