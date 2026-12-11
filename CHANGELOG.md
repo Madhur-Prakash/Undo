@@ -39,6 +39,12 @@ Bug fixes for automatic-snapshot settings.
   while the card has changes that are not saved (it used to show the old *"Saved: off"* next to
   a new choice).
 
+### Changed
+
+- App: automatic snapshot times are chosen with a 24-hour time picker; *Clear* removes the fixed
+  time (daily snapshots then run 24 hours after the previous one, and weekly snapshots run at
+  midnight).
+
 ### Documentation
 
 - [CLI › Terminal UI](docs/CLI.md#terminal-ui): the two-step schedule form, and `Enter` on
