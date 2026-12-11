@@ -155,6 +155,10 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
                 initialValue: rootId,
                 decoration: const InputDecoration(labelText: 'Root'),
                 isExpanded: true,
+                // Not dense, and no fixed item height: a dense dropdown is 24 px tall and would cut
+                // a long path; this way it wraps onto more lines.
+                isDense: false,
+                itemHeight: null,
                 items: [for (final r in roots) DropdownMenuItem(value: r.id, child: Text(r.path))],
                 onChanged: (v) => setLocal(() => rootId = v ?? rootId),
               ),
@@ -285,6 +289,8 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
               DropdownButtonFormField<int>(
                 initialValue: older,
                 isExpanded: true,
+                isDense: false,
+                itemHeight: null,
                 decoration: const InputDecoration(labelText: 'Older snapshot'),
                 items: items,
                 onChanged: (v) => setLocal(() => older = v ?? older),
@@ -293,6 +299,8 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
               DropdownButtonFormField<int>(
                 initialValue: newer,
                 isExpanded: true,
+                isDense: false,
+                itemHeight: null,
                 decoration: const InputDecoration(labelText: 'Newer snapshot'),
                 items: items,
                 onChanged: (v) => setLocal(() => newer = v ?? newer),

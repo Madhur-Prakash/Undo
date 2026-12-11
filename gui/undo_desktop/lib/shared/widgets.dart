@@ -99,15 +99,30 @@ class PageHeader extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
-      child: Row(children: [
+      // The actions wrap onto more lines when the window is narrow, so the title keeps its room
+      // (it used to be squeezed until it wrapped letter by letter).
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
+          flex: 3,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: theme.textTheme.headlineSmall),
             if (subtitle != null)
               Text(subtitle!, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ]),
         ),
-        ...actions.expand((w) => [w, const SizedBox(width: 8)]),
+        if (actions.isNotEmpty) ...[
+          const SizedBox(width: 16),
+          Flexible(
+            flex: 4,
+            child: Wrap(
+              alignment: WrapAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: actions,
+            ),
+          ),
+        ],
       ]),
     );
   }
@@ -233,8 +248,11 @@ class AppDropdown<T> extends StatelessWidget {
           value: value,
           hint: hint,
           items: items,
-          isDense: true,
+          // Dense keeps a short toolbar box, but it is a fixed 24 px tall: with long items
+          // ([maxWidth]) it is off, and items are as tall as their text, so a long path wraps.
+          isDense: !capped,
           isExpanded: capped,
+          itemHeight: capped ? null : kMinInteractiveDimension,
           focusColor: Colors.transparent,
           borderRadius: BorderRadius.circular(8),
           onChanged: (v) {

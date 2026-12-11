@@ -75,6 +75,11 @@ cut off with "…" any more. Everything is in the app, `undo tui` and the `undo`
   the dialog. It now wraps, in the field and in the list.
 - App: *Files*: the root filter no longer grows as wide as the longest folder path. It is at most
   320 pixels wide, and a long path wraps.
+- App: in a narrow window, a page's title was squeezed by its buttons until it wrapped almost
+  letter by letter (and *Snapshots* overflowed its window). The buttons now wrap onto a second
+  line instead.
+- App: the chosen folder in a dropdown (*Create snapshot*, *Compare*, the *Files* filter) is
+  shown in full on several lines; before, a long path was cut off at one line.
 - App: full text, wrapped, instead of "…", in:
   - *Files*: file names and paths;
   - *History* and *Overview* › *Recent activity*: paths and names;
