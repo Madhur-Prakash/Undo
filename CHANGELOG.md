@@ -25,7 +25,10 @@ their name.
     ```
 
   - `scripts/release.py` updates that `VERSION=` line with the rest of the version bump.
-  - The old link `releases/latest/download/undo-linux.tar.gz` works only for 2.1.1 and older.
+  - The old link `releases/latest/download/undo-linux.tar.gz` no longer works: it always looks
+    in the newest release, and from 2.1.2 on no release has a file by that name. Use the
+    command above. Older versions still download by their own link, for example
+    `releases/download/v2.1.1/undo-linux.tar.gz`.
 
 ### Fixed
 
@@ -49,7 +52,11 @@ their name.
 - [Development › Conventions](docs/DEVELOPMENT.md#conventions): how to add a new shell script
   (executable, LF line endings) and check it.
 - [Development › Releasing](docs/DEVELOPMENT.md#releasing): each file's name when built, kept in
-  `releases/` and uploaded; nothing is renamed.
+  `releases/` and uploaded; nothing is renamed. *Release file names* explains the rule and why
+  older releases keep `undo-linux.tar.gz`.
+- [Installation › Always the newest release](docs/INSTALLATION.md#always-the-newest-release): a
+  download command that asks GitHub for the newest release, so no version needs to be set, and
+  a table of the file names by version.
 
 ### Updating
 

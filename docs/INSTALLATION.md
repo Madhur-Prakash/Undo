@@ -344,8 +344,41 @@ cd undo-linux
 ./installer/install.sh --no-desktop
 ```
 
-* `VERSION` is the newest release. For another one, change it.
+* `VERSION` is the newest release when this page was last updated. For another version, change
+  it. All versions are on the [releases page](https://github.com/Madhur-Prakash/Undo/releases).
 * The file name carries the version; the folder inside is always `undo-linux`.
+
+#### Always the newest release
+
+This asks GitHub for the newest release and downloads its Linux archive, so you do not set
+`VERSION`:
+
+```sh
+URL=$(curl -s https://api.github.com/repos/Madhur-Prakash/Undo/releases/latest \
+  | grep -o 'https://[^"]*/undo-linux-[^"]*\.tar\.gz' | head -n1)
+echo "$URL"                            # check it before going on; empty means not found
+curl -LO "$URL"
+tar xzf "$(basename "$URL")"
+cd undo-linux
+./installer/install.sh --no-desktop
+```
+
+* If `echo` prints nothing, GitHub's API refused the request (it allows 60 an hour per address
+  without signing in) or could not be reached. Use the `VERSION=` command above instead.
+* It needs only `curl` and `grep`.
+
+#### Release file names
+
+| Version | Windows | Linux | Download link |
+|---|---|---|---|
+| 2.1.2 and newer | `Undo-Setup-X.Y.Z.exe` | `undo-linux-X.Y.Z.tar.gz` | `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz` |
+| 1.0.0 to 2.1.1 | `Undo-Setup-X.Y.Z.exe` | `undo-linux.tar.gz` | `releases/download/vX.Y.Z/undo-linux.tar.gz` |
+
+* Older releases keep their original file names, so links to them keep working.
+* `releases/latest/download/undo-linux.tar.gz` no longer works from 2.1.2 on: it looks in the
+  newest release, which has no file by that name. Use one of the commands above.
+
+#### What `install.sh` does
 
 * `install.sh` installs the `undo` command (with uv, else pipx, else pip), runs `undo setup`
   (step 3), and installs the systemd user service when one is available (step 5).

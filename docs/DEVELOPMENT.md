@@ -233,6 +233,20 @@ tar -tzf releases/linux/undo-linux-X.Y.Z.tar.gz | grep whl
    made. The Linux download commands in the README and INSTALLATION.md link to
    `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the name must match.
 
+### Release file names
+
+* From 2.1.2 on, every release file carries its version: `Undo-Setup-X.Y.Z.exe` and
+  `undo-linux-X.Y.Z.tar.gz`. The name is the same when built, in `releases/`, and on GitHub.
+* Do not rename files of releases already published. 1.0.0 to 2.1.1 have `undo-linux.tar.gz`,
+  and their changelog entries and old links use that name.
+* There is no fixed "latest" file name, so `releases/latest/download/...` links do not work
+  for the Linux archive. The docs give two download commands instead
+  ([Installation › Linux server](INSTALLATION.md#2-install-undo)):
+  * one with a `VERSION=X.Y.Z` line, which `scripts/release.py` updates on each bump;
+  * one that asks GitHub's API for the newest release
+    ([Always the newest release](INSTALLATION.md#always-the-newest-release)). It finds the
+    archive by the pattern `undo-linux-*.tar.gz`, so keep that name pattern.
+
 ## Conventions
 
 * Python 3.12+, type-annotated and checked with mypy, formatted and linted with ruff.

@@ -145,7 +145,12 @@ cd undo-linux
 ./installer/install.sh --no-desktop
 ```
 
-`VERSION` is the newest release; for another one, change it (all versions are on the [releases page](https://github.com/Madhur-Prakash/Undo/releases)).
+* `VERSION` is the newest release when this README was last updated. For another version,
+  change it; all versions are on the [releases page](https://github.com/Madhur-Prakash/Undo/releases).
+* Release files carry their version in their name (`undo-linux-2.1.2.tar.gz`,
+  `Undo-Setup-2.1.2.exe`). The folder inside the archive is always `undo-linux`.
+* To always get the newest release without setting `VERSION`, see
+  [Installation › Always the newest release](docs/INSTALLATION.md#always-the-newest-release).
 
 Then track a folder, and keep the service running after you log out:
 
