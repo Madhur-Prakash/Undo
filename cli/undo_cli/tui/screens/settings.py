@@ -13,6 +13,32 @@ from undo_core.utils.errors import UndoError
 
 from undo_cli.tui.widgets.common import DataPane, PromptModal, typed_path
 
+# Settings with a fixed set of values get a dropdown: (shown text, value).
+CHOICES: dict[str, list[tuple[str, str]]] = {
+    "snapshots.schedule": [
+        ("off (no automatic snapshots)", "off"),
+        ("hourly", "hourly"),
+        ("daily", "daily"),
+        ("weekly", "weekly"),
+    ],
+    "daemon.log_level": [
+        ("DEBUG (most detail)", "DEBUG"),
+        ("INFO (default)", "INFO"),
+        ("WARNING", "WARNING"),
+        ("ERROR (least)", "ERROR"),
+    ],
+    "ui.theme": [("system", "system"), ("light", "light"), ("dark", "dark")],
+}
+
+HELP: dict[str, str] = {
+    "snapshots.schedule": "How often to snapshot every tracked folder automatically "
+    "(a folder with no changes is skipped)",
+    "snapshots.keep": "Automatic snapshots kept per folder (1-1000); older ones are deleted. "
+    "Your own snapshots are never deleted automatically",
+    "updates.check": "Check GitHub for a newer Undo release, at most every 6 hours "
+    "(nothing about your files is sent)",
+}
+
 
 class SettingsPane(DataPane):
     DEFAULT_CSS = """
@@ -55,7 +81,7 @@ class SettingsPane(DataPane):
                 key = f"{section}.{name}"
                 self._values[key] = value
                 shown = json.dumps(value) if isinstance(value, list | dict) else str(value)
-                table.add_row(key, shown if len(shown) < 120 else shown[:117] + "...", key=key)
+                table.add_row(key, shown, key=key)
         ex = self.query_one("#exclusions", DataTable)
         ex.clear()
         self._exclusions = data["exclusions"]
@@ -86,11 +112,17 @@ class SettingsPane(DataPane):
             if values is not None:
                 self.run_op("set_setting", f"{key} updated", key=key, value=values["value"])
 
+        options = CHOICES.get(key) or (
+            [("true (on)", "true"), ("false (off)", "false")] if isinstance(value, bool) else []
+        )
+        if isinstance(value, bool):
+            current = str(value).lower()
+        label = HELP.get(key) or (
+            "Choose a value" if options else "New value (sizes like 500MB accepted; 'none' clears)"
+        )
         self.app.push_screen(
             PromptModal(
-                f"Set {key}",
-                [("value", "New value (sizes like 500MB accepted; 'none' clears)", current)],
-                "Save",
+                f"Set {key}", [("value", label, current)], "Save", choices={"value": options}
             ),
             done,
         )

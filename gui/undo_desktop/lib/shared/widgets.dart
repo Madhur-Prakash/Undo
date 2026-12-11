@@ -136,7 +136,6 @@ class StatCard extends StatelessWidget {
             if (icon != null) ...[Icon(icon, size: 18, color: color ?? theme.colorScheme.primary), const SizedBox(width: 8)],
             Expanded(
               child: Text(label,
-                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             ),
           ]),
@@ -199,16 +198,28 @@ class OperationChip extends StatelessWidget {
 /// Built from a plain bordered box, not an InputDecorator: that needs a fixed width and breaks the
 /// layout of a toolbar Row. No focus colour, and focus is released after a choice, so it does not
 /// stay highlighted.
+///
+/// [maxWidth] caps the width, for items that can be long (folder paths). Text is never cut: a
+/// longer item wraps onto more lines, in the open list and in the closed box, which grows taller.
+/// Without it the box is as wide as its longest item.
 class AppDropdown<T> extends StatelessWidget {
-  const AppDropdown({super.key, required this.value, required this.items, required this.onChanged, this.hint});
+  const AppDropdown(
+      {super.key, required this.value, required this.items, required this.onChanged, this.hint, this.maxWidth});
   final T value;
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
   final Widget? hint;
+  final double? maxWidth;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final box = _box(scheme);
+    return maxWidth == null ? box : ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth!), child: box);
+  }
+
+  Widget _box(ColorScheme scheme) {
+    final capped = maxWidth != null;
     return Container(
       constraints: const BoxConstraints(minHeight: 40),
       alignment: Alignment.center,
@@ -223,6 +234,7 @@ class AppDropdown<T> extends StatelessWidget {
           hint: hint,
           items: items,
           isDense: true,
+          isExpanded: capped,
           focusColor: Colors.transparent,
           borderRadius: BorderRadius.circular(8),
           onChanged: (v) {
@@ -327,7 +339,6 @@ class SortableHeader extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
-                overflow: TextOverflow.ellipsis,
                 style: active ? const TextStyle(fontWeight: FontWeight.w700) : null,
               ),
             ),

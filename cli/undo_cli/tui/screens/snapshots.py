@@ -29,24 +29,27 @@ class SnapshotsPane(DataPane):
         ("r", "restore", "Restore"),
         ("x", "delete", "Delete"),
         ("n", "rename", "Rename"),
+        ("e", "export", "Export .zip"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Label(
-            "[bold]Snapshots[/bold]  [dim]c create · d compare · r restore · n rename · x delete[/dim]"
+            "[bold]Snapshots[/bold]  [dim]c create · d compare · r restore · n rename · "
+            "e export as .zip · x delete[/dim]"
         )
         with Horizontal():
             yield Button("Create", id="create", variant="primary")
             yield Button("Compare", id="diff")
             yield Button("Restore", id="restore", variant="warning")
             yield Button("Rename", id="rename")
+            yield Button("Export", id="export")
             yield Button("Delete", id="delete", variant="error")
             yield SortBar(sorting.SNAPSHOT_SORTS, "created", id="sortbar")
         yield DataTable(id="snaps", cursor_type="row", zebra_stripes=True)
 
     def on_mount(self) -> None:
         self.query_one(DataTable).add_columns(
-            "ID", "Name", "Created", "Root", "Files", "Size", "Description"
+            "ID", "Name", "Created", "Root", "Files", "Size", "Auto", "Description"
         )
         super().on_mount()
 
@@ -67,6 +70,7 @@ class SnapshotsPane(DataPane):
                 s["root_path"],
                 str(s["file_count"]),
                 size(s["total_size"]),
+                "yes" if s.get("automatic") else "",
                 s.get("description") or "",
                 key=str(s["id"]),
             )
@@ -116,7 +120,9 @@ class SnapshotsPane(DataPane):
                     ("description", "Description (optional)", ""),
                     (
                         "root",
-                        "Root" if options else "Root id or path (optional when one root is tracked)",
+                        "Root"
+                        if options
+                        else "Root id or path (optional when one root is tracked)",
                         "",
                     ),
                 ],
@@ -150,6 +156,30 @@ class SnapshotsPane(DataPane):
         if not snap:
             return
 
+        others = [s for s in getattr(self, "_rows", []) if s["id"] != snap["id"]]
+        if not others:
+            self.app.notify("There is no other snapshot to compare with", severity="warning")
+            return
+        # Start on the newest older snapshot of the same folder, if there is one.
+        older = sorted(
+            (
+                s
+                for s in others
+                if s["root_id"] == snap["root_id"] and s["created_at"] < snap["created_at"]
+            ),
+            key=lambda s: s["created_at"],
+            reverse=True,
+        )
+        default = str((older or others)[0]["id"])
+        options = [
+            (
+                f"{s['name']}{' (auto)' if s.get('automatic') else ''} · {when(s['created_at'])} · "
+                f"{s['root_path']} · {s['file_count']} files",
+                str(s["id"]),
+            )
+            for s in others
+        ]
+
         def done(values: dict[str, str] | None) -> None:
             if values and values["other"].strip():
                 self.run_diff(values["other"].strip(), str(snap["id"]))
@@ -157,10 +187,24 @@ class SnapshotsPane(DataPane):
         self.app.push_screen(
             PromptModal(
                 f"Compare '{snap['name']}' with ...",
-                [("other", "Older snapshot id or name", "")],
+                [("other", "Older snapshot", default)],
                 "Compare",
+                choices={"other": options},
             ),
             done,
+        )
+
+    def action_export(self) -> None:
+        snap = self._selected()
+        if not snap:
+            return
+        from undo_cli.tui.screens.export import start_export
+
+        start_export(
+            self.app,
+            "export_snapshot",
+            {"ref": str(snap["id"])},
+            f"Export snapshot '{snap['name']}' ({snap['file_count']} files) as a .zip",
         )
 
     @work(thread=True, group="snap-op")

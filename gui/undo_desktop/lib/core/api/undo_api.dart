@@ -102,6 +102,12 @@ class UndoApi {
   Future<OpenedVersion> openVersion(int id) async =>
       OpenedVersion.fromJson(_m(await _req<Object>('POST', '/versions/$id/open')));
 
+  /// Write one version into a .zip: [destination] is a folder (the .zip is named for you) or a
+  /// path ending in .zip (`undo export`).
+  Future<ExportResult> exportVersion(int id, String destination, {bool overwrite = false}) async =>
+      ExportResult.fromJson(_m(await _req<Object>('POST', '/versions/$id/export',
+          body: {'destination': destination, 'overwrite': overwrite})));
+
   /// Delete all temporary copies made by [openVersion] (`undo open --clean`).
   Future<OpenedCleanup> clearOpened() async =>
       OpenedCleanup.fromJson(_m(await _req<Object>('DELETE', '/opened')));
@@ -214,6 +220,15 @@ class UndoApi {
       RestoreResult.fromJson(_m(await _req<Object>('POST', '/snapshots/$id/restore',
           body: {'destination': destination, 'overwrite': overwrite, 'dry_run': dryRun})));
   Future<void> deleteSnapshot(int id) => _req<Object>('DELETE', '/snapshots/$id');
+
+  /// Write every file of a snapshot into a .zip (`undo snapshot export`).
+  Future<ExportResult> exportSnapshot(int id, String destination, {bool overwrite = false}) async =>
+      ExportResult.fromJson(_m(await _req<Object>('POST', '/snapshots/$id/export',
+          body: {'destination': destination, 'overwrite': overwrite})));
+
+  /// The newest release on GitHub; [force] asks now instead of reusing a recent check.
+  Future<UpdateInfo> checkUpdate({bool force = false}) async =>
+      UpdateInfo.fromJson(_m(await _req<Object>('GET', '/updates', query: {'force': force})));
 
   /// Rename a snapshot and/or change its description (an empty description clears it).
   Future<SnapshotInfo> renameSnapshot(int id, {String? name, String? description}) async =>

@@ -32,7 +32,8 @@ random port is used). The actual address is in `<data>/daemon.json`.
 |---|---|---|
 | `GET /ping` | (no auth) | `{app, version, api_version}` |
 | `GET /health` | | `HealthInfo` (pid, uptime, watchers, queue, captures, jobs, recovery, errors) |
-| `GET /status` | | `StatusInfo` |
+| `GET /status` | | `StatusInfo`; its `update` field is the daemon's last update check (`null` when `updates.check` is off). Reading it never goes online |
+| `GET /updates?force=bool` | | `UpdateInfo` (`current`, `latest`, `update_available`, `url`, `checked_at`, `error`): the newest release on GitHub. Reuses a check from the last 6 hours unless `force=true` |
 | `GET /doctor` | | `DoctorCheck[]` |
 | `POST /daemon/shutdown` | | `{status}` |
 | `GET /roots` | | `RootInfo[]` |
@@ -51,6 +52,7 @@ random port is used). The actual address is in `<data>/daemon.json`.
 | `GET /versions/{id}/preview` | `max_bytes` | `VersionContent` |
 | `GET /versions/{id}/content` | | raw bytes (streamed) |
 | `POST /versions/{id}/open` | | `OpenedVersion` (`path`, `size`, `expires_at`): a temporary read-only copy under `<data dir>/opened/`; the client opens it |
+| `POST /versions/{id}/export` | `{destination, overwrite}` | `ExportResult` (`path`, `file_count`, `total_size`, `zip_size`): the version written into a `.zip`. `destination` is an existing folder (named `FILE.vID.zip`) or an absolute path ending in `.zip`; an existing `.zip` gives 409 unless `overwrite` |
 | `DELETE /opened?expired_only=bool` | | `OpenedCleanup` (`removed`, `in_use`): delete temporary copies |
 | `GET /versions/{id}/diff-file?path=` | path optional (default: the file's location) | `FileDiff`: the file on disk vs the version |
 | `GET /versions/{id}/merge-source?path=` | | `MergeSource`: both sides as lines, hunks, `current_hash`, line ending, saved draft |
@@ -63,10 +65,11 @@ random port is used). The actual address is in `<data>/daemon.json`.
 | `POST /restore` | `{path, version_id?, at?, before_version_id?, destination?, overwrite, dry_run}` | `RestoreResult` |
 | `POST /restore/version` | `{version_id, destination?, overwrite, dry_run}` | `RestoreResult` |
 | `POST /restore/recover` | `{path, destination?, overwrite, dry_run}` | `RestoreResult` |
-| `GET /snapshots?root=` · `POST /snapshots` | `{name, root?, description?, scan}` | `SnapshotInfo[]` / `SnapshotInfo` |
+| `GET /snapshots?root=` · `POST /snapshots` | `{name, root?, description?, scan}` | `SnapshotInfo[]` / `SnapshotInfo`; `automatic` is true for snapshots taken on `snapshots.schedule` |
 | `GET /snapshots/{ref}` | id or name | `SnapshotDetail` |
 | `GET /snapshots/{a}/diff/{b}` | | `SnapshotDiff` |
 | `POST /snapshots/{ref}/restore` | `{destination?, prefix, overwrite, dry_run}` | `RestoreResult` |
+| `POST /snapshots/{ref}/export` | `{destination, overwrite}` | `ExportResult`: every file of the snapshot in a `.zip` (named after the snapshot when `destination` is a folder), each checked against its hash |
 | `PATCH /snapshots/{ref}` | `{name?, description?}` | `SnapshotInfo` (rename; names unique per folder) |
 | `DELETE /snapshots/{ref}` | | `SnapshotInfo` |
 | `GET /storage/stats` | | `StorageStats` |

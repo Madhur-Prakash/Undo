@@ -140,6 +140,12 @@ class FileHistoryPage extends ConsumerWidget {
                     onPressed: () => openVersion(context, ref, v),
                   ),
                 if (v.hasContent)
+                  IconButton(
+                    tooltip: 'Export this version as a .zip',
+                    icon: const Icon(Icons.archive_outlined),
+                    onPressed: () => exportVersionZip(context, ref, v),
+                  ),
+                if (v.hasContent)
                   TextButton.icon(
                     icon: const Icon(Icons.restore),
                     label: const Text('Restore'),

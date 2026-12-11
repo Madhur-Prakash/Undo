@@ -182,6 +182,27 @@ class SnapshotInfo(_Model):
     root_path: str
     file_count: int
     total_size: int
+    automatic: bool = False  # taken on the snapshots.schedule setting
+
+
+class ExportResult(_Model):
+    """A .zip written from a snapshot or a version."""
+
+    path: str  # the .zip file
+    file_count: int
+    total_size: int  # size of the files before compression
+    zip_size: int
+
+
+class UpdateInfo(_Model):
+    """The newest Undo release on GitHub, compared with this version."""
+
+    current: str
+    latest: str | None = None  # e.g. "2.2.1"; None when it could not be checked
+    update_available: bool = False
+    url: str | None = None  # the release page
+    checked_at: datetime | None = None
+    error: str | None = None  # why the last check failed
 
 
 class SnapshotEntryInfo(_Model):
@@ -360,6 +381,9 @@ class StatusInfo(_Model):
     skipped_count: int = 0
     stored_bytes: int = 0
     logical_bytes: int = 0
+    # The last update check (saved by the daemon; reading status never goes online).
+    # None when updates.check is off or no check has run yet.
+    update: UpdateInfo | None = None
 
 
 class DiffRow(_Model):

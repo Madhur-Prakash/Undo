@@ -114,14 +114,47 @@ def show(
     render.console.print(t)
 
 
+def _pick_snapshot(snaps: list[dict], prompt: str, exclude: str | None = None) -> str:
+    """Ask which snapshot to use: a numbered list, newest first. Returns its id."""
+    choices = [s for s in snaps if str(s["id"]) != exclude]
+    if not choices:
+        render.error("Not enough snapshots to compare", "Create one with `undo snapshot create`.")
+        raise typer.Exit(2)
+    render.console.print(f"[bold]{prompt}[/bold]")
+    for n, s in enumerate(choices, 1):
+        auto = " [dim](auto)[/dim]" if s.get("automatic") else ""
+        render.console.print(
+            f"  [cyan]{n}[/cyan]  {s['name']}{auto}  [dim]{render.when(s['created_at'])} · "
+            f"{s['root_path']} · {s['file_count']} files[/dim]"
+        )
+    while True:
+        answer = typer.prompt("Number", default="1")
+        if answer.isdigit() and 1 <= int(answer) <= len(choices):
+            return str(choices[int(answer) - 1]["id"])
+        render.warn(f"Type a number from 1 to {len(choices)}")
+
+
 @snapshot_app.command("diff")
 def diff(
     ctx: typer.Context,
-    snapshot_a: str = typer.Argument(...),
-    snapshot_b: str = typer.Argument(...),
+    snapshot_a: str | None = typer.Argument(
+        None, help="Older snapshot (id or name); asked for when left out"
+    ),
+    snapshot_b: str | None = typer.Argument(
+        None, help="Newer snapshot (id or name); asked for when left out"
+    ),
     json_out: bool = typer.Option(False, "--json"),
 ) -> None:
-    """Compare two snapshots."""
+    """Compare two snapshots. Leave them out to pick from a list."""
+    if snapshot_a is None or snapshot_b is None:
+        if json_out:
+            raise typer.BadParameter("give both snapshots with --json")
+        snaps = call(ctx, "list_snapshots")
+        if snapshot_b is None and snapshot_a is None:
+            snapshot_b = _pick_snapshot(snaps, "Newer snapshot:")
+            snapshot_a = _pick_snapshot(snaps, "Compare it with the older snapshot:", snapshot_b)
+        elif snapshot_b is None:
+            snapshot_b = _pick_snapshot(snaps, f"Compare {snapshot_a} with:", snapshot_a)
     d = call(ctx, "diff_snapshots", a=snapshot_a, b=snapshot_b)
     if json_out:
         render.print_json(d)
@@ -179,6 +212,37 @@ def restore(
         raise typer.Exit(1)
     if result["conflicts"]:
         raise typer.Exit(EXIT_CONFLICT)
+
+
+@snapshot_app.command("export")
+def export(
+    ctx: typer.Context,
+    snapshot: str = typer.Argument(..., help="Snapshot id or name"),
+    to: str = typer.Option(
+        ...,
+        "--to",
+        help="An existing folder (the .zip is named after the snapshot) or a path ending in .zip",
+    ),
+    overwrite: bool = typer.Option(False, "--overwrite", help="Replace an existing .zip"),
+    json_out: bool = typer.Option(False, "--json"),
+) -> None:
+    """Write every file of a snapshot into a .zip. Each file is checked against its hash."""
+    r = call(
+        ctx,
+        "export_snapshot",
+        ref=snapshot,
+        destination=str(Path(to).expanduser().absolute()),
+        overwrite=overwrite,
+        spinner="Writing the .zip ...",
+    )
+    if json_out:
+        render.print_json(r)
+        return
+    render.success(
+        f"Exported {r['file_count']} file(s), {render.size(r['total_size'])} "
+        f"({render.size(r['zip_size'])} zipped)"
+    )
+    typer.echo(r["path"])
 
 
 @snapshot_app.command("rename")

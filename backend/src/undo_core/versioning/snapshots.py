@@ -26,6 +26,48 @@ from undo_core.domain import (
 from undo_core.utils.errors import ConflictError, InvalidInputError, NotFoundError
 from undo_core.utils.timeutil import to_aware, utcnow
 
+# snapshots.schedule -> seconds between automatic snapshots of a folder.
+AUTO_SCHEDULE_SECONDS: dict[str, int] = {"hourly": 3600, "daily": 86_400, "weekly": 7 * 86_400}
+# A run up to this much early still counts, so a daily snapshot does not drift later each day
+# by the daemon's check interval.
+_AUTO_SLACK_SECONDS = 600
+
+
+def automatic_snapshot_due(session: Session, root_id: int, interval: int) -> bool:
+    """True if the folder needs a new automatic snapshot.
+
+    That is when it has none yet, or its newest one is at least ``interval`` old *and*
+    something in the folder changed since (a new version was recorded).
+    """
+    last = session.scalar(
+        select(Snapshot.created_at)
+        .where(Snapshot.root_id == root_id, Snapshot.automatic.is_(True))
+        .order_by(Snapshot.created_at.desc())
+        .limit(1)
+    )
+    if last is None:
+        return True
+    if (utcnow() - last).total_seconds() < interval - _AUTO_SLACK_SECONDS:
+        return False
+    changed = session.scalar(
+        select(Version.id)
+        .join(File, File.id == Version.file_id)
+        .where(File.root_id == root_id, Version.timestamp > last)
+        .limit(1)
+    )
+    return changed is not None
+
+
+def prune_automatic(session: Session, root_id: int, keep: int) -> list[SnapshotInfo]:
+    """Delete a folder's automatic snapshots beyond the newest ``keep``. Manual ones stay."""
+    old = session.scalars(
+        select(Snapshot)
+        .where(Snapshot.root_id == root_id, Snapshot.automatic.is_(True))
+        .order_by(Snapshot.created_at.desc(), Snapshot.id.desc())
+        .offset(keep)
+    ).all()
+    return [delete_snapshot(session, s.id) for s in old]
+
 
 def snapshot_info(snapshot: Snapshot, root_path: str) -> SnapshotInfo:
     return SnapshotInfo(
@@ -37,6 +79,7 @@ def snapshot_info(snapshot: Snapshot, root_path: str) -> SnapshotInfo:
         root_path=root_path,
         file_count=snapshot.file_count,
         total_size=snapshot.total_size,
+        automatic=bool(snapshot.automatic),
     )
 
 
@@ -52,13 +95,20 @@ def create_snapshot(
     description: str | None,
     *,
     scan_started_at: datetime | None = None,
+    automatic: bool = False,
 ) -> SnapshotInfo:
     name = name.strip()
     if not name:
         raise InvalidInputError("Snapshot name must not be empty")
     if session.scalar(select(Snapshot).where(Snapshot.root_id == root_id, Snapshot.name == name)):
         raise ConflictError(f"A snapshot named {name!r} already exists for this root")
-    snapshot = Snapshot(name=name, description=description, root_id=root_id, created_at=utcnow())
+    snapshot = Snapshot(
+        name=name,
+        description=description,
+        root_id=root_id,
+        created_at=utcnow(),
+        automatic=automatic,
+    )
     session.add(snapshot)
     try:
         session.flush()

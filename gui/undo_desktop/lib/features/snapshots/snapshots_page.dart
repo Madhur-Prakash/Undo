@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
 import '../../core/util/format.dart';
+import '../../shared/export_zip.dart';
 import '../../shared/widgets.dart';
 import '../restore/restore_dialog.dart';
 
@@ -46,9 +47,9 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
           SortControl(options: _sortOptions, value: _sort, onChanged: (s) => setState(() => _sort = s)),
           const SizedBox(width: 8),
           OutlinedButton.icon(
-            onPressed: _selected.length == 2 ? () => _compare(snaps.value ?? const []) : null,
+            onPressed: (snaps.value?.length ?? 0) >= 2 ? () => _compare(snaps.value ?? const []) : null,
             icon: const Icon(Icons.compare),
-            label: Text('Compare (${_selected.length}/2)'),
+            label: Text(_selected.length == 2 ? 'Compare ticked (2)' : 'Compare'),
           ),
           FilledButton.icon(onPressed: _create, icon: const Icon(Icons.add_a_photo_outlined), label: const Text('Create snapshot')),
           IconButton(tooltip: 'Refresh', onPressed: () => ref.invalidate(snapshotsProvider), icon: const Icon(Icons.refresh)),
@@ -90,7 +91,22 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
                     }
                   }),
                 ),
-                title: Text(s.name),
+                title: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(s.name),
+                  if (s.automatic)
+                    Tooltip(
+                      message: 'Taken automatically (Settings › Automatic snapshots); '
+                          'old automatic snapshots are deleted',
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Theme.of(context).colorScheme.outline),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text('auto', style: Theme.of(context).textTheme.labelSmall),
+                      ),
+                    ),
+                ]),
                 subtitle: Text([
                   if (s.description != null && s.description!.isNotEmpty) s.description!,
                   formatDateTime(s.createdAt),
@@ -99,6 +115,8 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
                 ].join(' · ')),
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                   TextButton.icon(onPressed: () => _restore(s), icon: const Icon(Icons.restore), label: const Text('Restore')),
+                  IconButton(
+                      tooltip: 'Export as .zip', onPressed: () => _export(s), icon: const Icon(Icons.archive_outlined)),
                   IconButton(tooltip: 'Rename snapshot', onPressed: () => _rename(s), icon: const Icon(Icons.edit_outlined)),
                   IconButton(tooltip: 'Delete snapshot', onPressed: () => _delete(s), icon: const Icon(Icons.delete_outline)),
                 ]),
@@ -136,6 +154,7 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
               DropdownButtonFormField<int>(
                 initialValue: rootId,
                 decoration: const InputDecoration(labelText: 'Root'),
+                isExpanded: true,
                 items: [for (final r in roots) DropdownMenuItem(value: r.id, child: Text(r.path))],
                 onChanged: (v) => setLocal(() => rootId = v ?? rootId),
               ),
@@ -230,9 +249,71 @@ class _SnapshotsPageState extends ConsumerState<SnapshotsPage> {
     refreshAll(ref);
   }
 
+  Future<void> _export(SnapshotInfo s) => exportZip(
+        context,
+        what: 'snapshot "${s.name}"',
+        write: (folder, overwrite) => ref.read(apiProvider).exportSnapshot(s.id, folder, overwrite: overwrite),
+      );
+
+  /// Compare two snapshots: the two ticked ones, or two picked from dropdowns.
   Future<void> _compare(List<SnapshotInfo> all) async {
-    final chosen = all.where((s) => _selected.contains(s.id)).toList()..sort((a, b) => a.createdAt.compareTo(b.createdAt));
-    if (chosen.length != 2) return;
+    var chosen = all.where((s) => _selected.contains(s.id)).toList();
+    if (chosen.length != 2) {
+      final picked = await _pickPair(all);
+      if (picked == null || !mounted) return;
+      chosen = picked;
+    }
+    chosen.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    await _showDiff(chosen);
+  }
+
+  Future<List<SnapshotInfo>?> _pickPair(List<SnapshotInfo> all) async {
+    final byNewest = [...all]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    var newer = byNewest[0].id;
+    var older = byNewest.firstWhere((s) => s.rootId == byNewest[0].rootId && s.id != newer, orElse: () => byNewest[1]).id;
+    String label(SnapshotInfo s) =>
+        '${s.name}${s.automatic ? ' (auto)' : ''} · ${formatDateTime(s.createdAt)} · ${s.rootPath} · ${s.fileCount} files';
+    final items = [for (final s in byNewest) DropdownMenuItem(value: s.id, child: Text(label(s)))];
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: const Text('Compare snapshots'),
+          content: SizedBox(
+            width: 620,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              DropdownButtonFormField<int>(
+                initialValue: older,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: 'Older snapshot'),
+                items: items,
+                onChanged: (v) => setLocal(() => older = v ?? older),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<int>(
+                initialValue: newer,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: 'Newer snapshot'),
+                items: items,
+                onChanged: (v) => setLocal(() => newer = v ?? newer),
+              ),
+              const SizedBox(height: 12),
+              Text('Tip: tick two snapshots in the list to compare them directly.',
+                  style: Theme.of(ctx).textTheme.bodySmall),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+            FilledButton(onPressed: older == newer ? null : () => Navigator.pop(ctx, true), child: const Text('Compare')),
+          ],
+        ),
+      ),
+    );
+    if (ok != true) return null;
+    return [all.firstWhere((s) => s.id == older), all.firstWhere((s) => s.id == newer)];
+  }
+
+  Future<void> _showDiff(List<SnapshotInfo> chosen) async {
     final api = ref.read(apiProvider);
     await showDialog<void>(
       context: context,

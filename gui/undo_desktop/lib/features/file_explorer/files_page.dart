@@ -78,9 +78,10 @@ class _FilesPageState extends ConsumerState<FilesPage> {
             data: (list) => AppDropdown<int?>(
               value: query.rootId,
               hint: const Text('All roots'),
+              maxWidth: 320,
               items: [
                 const DropdownMenuItem(value: null, child: Text('All roots')),
-                for (final r in list) DropdownMenuItem(value: r.id, child: Text(r.path, overflow: TextOverflow.ellipsis)),
+                for (final r in list) DropdownMenuItem(value: r.id, child: Text(r.path)),
               ],
               onChanged: (v) => _setQuery(v == null ? query.copyWith(clearRoot: true) : query.copyWith(rootId: v)),
             ),
@@ -174,9 +175,9 @@ class _FileRow extends StatelessWidget {
           Expanded(
             flex: 5,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(file.name, overflow: TextOverflow.ellipsis,
+              Text(file.name,
                   style: file.isDeleted ? TextStyle(decoration: TextDecoration.lineThrough, color: muted) : null),
-              Text(file.absolutePath, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
+              Text(file.absolutePath, style: theme.textTheme.bodySmall),
             ]),
           ),
           Expanded(flex: 1, child: Text(formatBytes(file.size), textAlign: TextAlign.right)),

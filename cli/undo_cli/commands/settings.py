@@ -56,7 +56,7 @@ def exclude_list(
         return
     t = Table(title="Exclusions")
     for col in ("Pattern", "Source", "Scope"):
-        t.add_column(col)
+        t.add_column(col, overflow="fold")
     for e in data:
         t.add_row(
             e["pattern"], e["source"], f"root {e['root_id']}" if e.get("root_id") else "all roots"
@@ -86,14 +86,14 @@ def settings_show(
         render.print_json(data)
         return
     t = Table(title=f"Settings ({info.get('config_path', '')})")
-    t.add_column("Key", style="bold")
-    t.add_column("Value")
+    t.add_column("Key", style="bold", overflow="fold")
+    t.add_column("Value", overflow="fold")
     for section, values in data.items():
         if isinstance(values, dict):
             for k, v in values.items():
-                if isinstance(v, list) and len(v) > 6:
-                    v = ", ".join(map(str, v[:6])) + f", ... ({len(v)} items)"
-                t.add_row(f"{section}.{k}", str(v))
+                t.add_row(
+                    f"{section}.{k}", ", ".join(map(str, v)) if isinstance(v, list) else str(v)
+                )
         else:
             t.add_row(section, str(values))
     render.console.print(t)

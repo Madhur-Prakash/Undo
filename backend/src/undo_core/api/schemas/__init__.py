@@ -70,6 +70,15 @@ class DryRunRequest(BaseModel):
     dry_run: bool = True
 
 
+class ExportRequest(BaseModel):
+    destination: str = Field(
+        ...,
+        description="An existing folder (the .zip is named after the snapshot or file), "
+        "or a full path ending in .zip",
+    )
+    overwrite: bool = Field(False, description="Replace a .zip that already exists")
+
+
 class RenameSnapshotRequest(BaseModel):
     name: str | None = Field(None, description="New name (unique within the folder)")
     description: str | None = Field(None, description="New description; empty string clears it")

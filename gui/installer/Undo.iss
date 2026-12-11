@@ -113,6 +113,9 @@
 ; Flutter stamps the pubspec version ("2.0.0+1"); Setup shows the part before "+".
 #define RawVersion GetStringFileInfo(AppExePath, "ProductVersion")
 #define AppVersion Pos("+", RawVersion) > 0 ? Copy(RawVersion, 1, Pos("+", RawVersion) - 1) : RawVersion
+; Windows file versions are numbers only: a development build such as "2.1.3-dev.1" is shown and
+; named in full, and stamps "2.1.3" as the setup file's version.
+#define NumericVersion Pos("-", AppVersion) > 0 ? Copy(AppVersion, 1, Pos("-", AppVersion) - 1) : AppVersion
 
 [Setup]
 AppId={{2D813CA8-FF27-425D-B53B-1C333CFCA7BF}
@@ -143,7 +146,9 @@ WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
 ChangesEnvironment=yes
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#NumericVersion}
+VersionInfoProductVersion={#NumericVersion}
+VersionInfoProductTextVersion={#AppVersion}
 VersionInfoProductName={#AppName}
 VersionInfoDescription={#AppName} Setup
 

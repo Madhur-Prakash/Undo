@@ -64,6 +64,9 @@ OPS: dict[str, tuple[str, str, str]] = {
     "restore_snapshot": ("POST", "/snapshots/{ref}/restore", "body"),
     "delete_snapshot": ("DELETE", "/snapshots/{ref}", "query"),
     "rename_snapshot": ("PATCH", "/snapshots/{ref}", "body"),
+    "export_snapshot": ("POST", "/snapshots/{ref}/export", "body"),
+    "export_version": ("POST", "/versions/{version_id}/export", "body"),
+    "check_update": ("GET", "/updates", "query"),
     "storage_stats": ("GET", "/storage/stats", "query"),
     "verify_storage": ("POST", "/storage/verify", "body"),
     "garbage_collect": ("POST", "/storage/gc", "body"),
@@ -105,6 +108,7 @@ WRITE_OPS = {
     "update_settings",
     "open_version",  # pins the blob while the copy is written
     "clear_opened",
+    "check_update",  # saves the answer in the database
 }
 # Dry runs only read, so they do not need the lock in local mode.
 _DRY_RUN_CAPABLE = {

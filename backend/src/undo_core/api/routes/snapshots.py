@@ -5,10 +5,17 @@ from fastapi import APIRouter, Depends
 from undo_core.api.dependencies import get_service
 from undo_core.api.schemas import (
     CreateSnapshotRequest,
+    ExportRequest,
     RenameSnapshotRequest,
     SnapshotRestoreRequest,
 )
-from undo_core.domain import RestoreResult, SnapshotDetail, SnapshotDiff, SnapshotInfo
+from undo_core.domain import (
+    ExportResult,
+    RestoreResult,
+    SnapshotDetail,
+    SnapshotDiff,
+    SnapshotInfo,
+)
 from undo_core.service import UndoService
 
 router = APIRouter(tags=["snapshots"])
@@ -51,6 +58,14 @@ def restore_snapshot(
         overwrite=body.overwrite,
         dry_run=body.dry_run,
     )
+
+
+@router.post("/snapshots/{ref}/export", response_model=ExportResult)
+def export_snapshot(
+    ref: str, body: ExportRequest, service: UndoService = Depends(get_service)
+) -> ExportResult:
+    """Write every file of the snapshot into a .zip (checked against its hash)."""
+    return service.export_snapshot(ref, destination=body.destination, overwrite=body.overwrite)
 
 
 @router.patch("/snapshots/{ref}", response_model=SnapshotInfo)

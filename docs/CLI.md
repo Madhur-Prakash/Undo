@@ -112,7 +112,8 @@ undo storage gc                      # frees the space
 | `undo start [-f/--foreground]` | Start the background daemon (detached) or run it in this terminal. |
 | `undo stop` | Graceful shutdown via the API. |
 | `undo restart` | Stop and start. |
-| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals. Works without a daemon. |
+| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals, and whether a newer Undo is out (the last update check). Works without a daemon. |
+| `undo update-check [--json]` | Ask GitHub now whether a newer Undo release is out (details below). |
 | `undo logs [-n N] [-f] [--raw]` | Show / follow the JSON log, pretty-printed. |
 | `undo service install [--system]` | Start the daemon automatically, and now (details below). |
 | `undo service status` | Whether autostart is installed. Windows: the registered command. Linux: `systemctl --user is-enabled undo`. |
@@ -123,6 +124,14 @@ undo storage gc                      # frees the space
 * Linux: a systemd user unit; `--system` (as root) installs a system unit.
 * Windows: the value `Undo` in your per-user Run key; starts at sign-in, no admin needed.
 * It also starts the daemon right away.
+
+**Update check** (`undo update-check`, the `updates` line of `undo status`):
+
+* Only GitHub's public list of Undo releases is read; nothing about your files or settings is
+  sent.
+* The daemon checks by itself at most every 6 hours and saves the answer; `undo status` and the
+  app show it without going online. `undo update-check` always asks now.
+* Turn the automatic check off with `undo settings set updates.check false`.
 
 ## History
 
@@ -141,6 +150,7 @@ undo storage gc                      # frees the space
 | `undo cat VERSION` | Print a text version. |
 | `undo open VERSION [-p] [--json]` | Open a version in its default app (video player, image viewer, PDF reader, …) via a temporary copy. |
 | `undo open --clean` | Delete all temporary copies now. |
+| `undo export VERSION --to DIR\|FILE.zip [--overwrite]` | Write one version of a file into a `.zip`, checked against its hash. |
 | `undo forget PATH [--before TIME] [--dry-run] [-y]` | Remove a file's or folder's history (details below). |
 | `undo delete-versions ID... [-y]` | Delete individual versions. Refuses a file's latest version (use `forget`) and versions in a snapshot. |
 
@@ -171,6 +181,13 @@ undo storage gc                      # frees the space
   * copies are deleted after an hour, when the daemon starts or stops, or with `--clean`;
     a copy still open in an app that locks it (Windows) is deleted on a later pass;
   * a version that records a deletion has no content: open an earlier one.
+* `undo export`:
+  * `--to` is an existing folder (the `.zip` is named `FILE.vID.zip`, e.g. `report.docx.v42.zip`)
+    or a full path ending in `.zip`;
+  * each file is checked against its hash while it is written; the `.zip` appears under its name
+    only when it is complete;
+  * an existing `.zip` is replaced only with `--overwrite`;
+  * the file keeps its modification time inside the `.zip`.
 * `undo forget`:
   * `--before` (ISO, or relative such as `30d`, `2w`) removes only older versions and keeps each
     file's latest version;
@@ -198,7 +215,8 @@ undo storage gc                      # frees the space
 | `undo snapshot create --name NAME [--root R] [-d TEXT] [--no-scan]` | Scan the root, then record every file's current version. |
 | `undo snapshot list [--root R] [-s KEY] [-r]` | List snapshots, newest first. `--sort` by `created`, `name`, `root`, `files` or `size`. |
 | `undo snapshot show ID\|NAME` | Files in the snapshot. |
-| `undo snapshot diff A B` | Added / removed / modified between two snapshots. |
+| `undo snapshot diff [A] [B]` | Added / removed / modified between two snapshots. Leave them out (or give only A) to pick from a numbered list. |
+| `undo snapshot export ID\|NAME --to DIR\|FILE.zip [--overwrite]` | Write every file of a snapshot into a `.zip` (named after the snapshot when `--to` is a folder), each checked against its hash. |
 | `undo snapshot restore ID\|NAME [--to DIR] [--path SUBDIR] [--overwrite] [--dry-run]` | Restore. |
 | `undo snapshot rename ID\|NAME [NEW_NAME] [-d TEXT]` | Rename a snapshot and/or change its description (`-d ""` clears it). Names are unique per folder. |
 | `undo snapshot delete ID\|NAME [-y]` | Delete (versions remain). |
@@ -212,6 +230,18 @@ undo storage gc                      # frees the space
 undo snapshot show "try 1"
 undo snapshot show 1
 ```
+
+**Automatic snapshots:**
+
+* Turn them on with `undo settings set snapshots.schedule daily` (or `hourly`, `weekly`; `off`
+  stops them). The daemon must be running.
+* Every tracked folder gets a snapshot named like `auto 2026-12-11 09:00`, described "Taken
+  automatically (daily)". A folder with no changes since its last automatic snapshot is skipped.
+* `snapshots.keep` (default 7) automatic snapshots are kept per folder; older ones are deleted.
+  Snapshots you create yourself are never deleted automatically.
+* `undo snapshot list` marks them in the *Auto* column; `--json` has `"automatic": true`.
+* The daemon checks every 5 minutes which folders are due, so after the computer was off, a
+  missed snapshot is taken soon after the daemon starts.
 
 ## Storage
 
@@ -272,6 +302,9 @@ undo config --path        # where config.json is
 | `daemon.verify_interval_seconds` | 0 | scheduled verification (0 = off) |
 | `daemon.log_level` | INFO | |
 | `ui.theme` | system | GUI theme |
+| `snapshots.schedule` | off | automatic snapshots: `off`, `hourly`, `daily`, `weekly` ([details](#snapshots)) |
+| `snapshots.keep` | 7 | automatic snapshots kept per folder (1–1000) |
+| `updates.check` | true | check GitHub for a newer release, at most every 6 hours ([details](#daemon)) |
 
 **Default exclusions** (`exclusions.defaults`):
 
@@ -296,6 +329,8 @@ are added once on upgrade; a default you removed never comes back.
 **Everywhere**
 
 * `1`–`7` switch tabs: Dashboard, Roots, Files, History, Snapshots, Storage, Settings
+* Dashboard: *Check for updates* asks GitHub now; the line below the daemon details says whether
+  a newer Undo is out
 * `u` saved merges (Enter open, `x` discard)
 * `F5` / `Ctrl+R` refresh · `q` quit
 
@@ -313,6 +348,7 @@ are added once on upgrade; a default you removed never comes back.
 **File history**
 
 * `v` view content · `o` open in its app (like `undo open`) · `i` details · `r` restore
+* `e` export the version as a `.zip` (like `undo export`)
 * `d` compare with the previous version · `c` compare with the file on disk
 * `m` merge into the file
 * `x` delete this version (not the latest) · `f` delete the file's history
@@ -320,7 +356,12 @@ are added once on upgrade; a default you removed never comes back.
 
 **Snapshots**
 
-* `c` create · `d` compare · `r` restore · `n` rename · `x` delete
+* `c` create · `d` compare · `r` restore · `n` rename · `e` export as `.zip` · `x` delete
+* *Compare* (`d`): pick the other snapshot from a dropdown; it starts on the previous snapshot of
+  the same folder
+* *Export* (`e`): type a folder (it starts on your Downloads folder) or a path ending in `.zip`;
+  if the `.zip` exists, you are asked before it is replaced
+* The *Auto* column marks automatic snapshots (`snapshots.schedule`)
 
 Creating a snapshot (`c`) opens a form with three fields:
 
@@ -347,6 +388,11 @@ Press *Create*: Undo scans the folder, then records every file's current version
 * `e` edit the result (`Esc` back)
 * `Ctrl+S` save resolution (the file is not changed; restoring the version applies it)
 * `Ctrl+D` save progress · `q` close (asks about unsaved changes)
+
+**Settings**
+
+* `Enter` on a setting changes it. Settings with fixed values (`snapshots.schedule`,
+  `daemon.log_level`, `ui.theme`) and on/off settings use a dropdown.
 
 **Storage**
 

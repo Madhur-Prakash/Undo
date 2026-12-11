@@ -10,13 +10,13 @@ import os
 import shutil
 import sys
 from collections.abc import Iterator
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Protocol
 
 from sqlalchemy import delete, func, select, update
 
-from undo_core import API_VERSION, __version__
+from undo_core import API_VERSION, __version__, updates
 from undo_core.config.defaults import BUILTIN_EXCLUSIONS, OPENED_KEEP_SECONDS
 from undo_core.context import UndoContext
 from undo_core.database.models import (
@@ -46,6 +46,7 @@ from undo_core.domain import (
     DiffRow,
     DoctorCheck,
     ExclusionInfo,
+    ExportResult,
     FileDiff,
     FileHistory,
     FileInfo,
@@ -69,6 +70,7 @@ from undo_core.domain import (
     SnapshotInfo,
     StatusInfo,
     StorageStats,
+    UpdateInfo,
     VerifyReport,
     VersionContent,
     VersionDetail,
@@ -83,6 +85,7 @@ from undo_core.platform.paths import (
     to_relative,
     validate_relative,
 )
+from undo_core.recovery import export as exporting
 from undo_core.recovery import merge as merging
 from undo_core.recovery import opened as opened_copies
 from undo_core.recovery.deleted_files import list_deleted
@@ -97,6 +100,7 @@ from undo_core.utils.errors import (
     InvalidInputError,
     NotFoundError,
     PathOutsideRootError,
+    UndoError,
 )
 from undo_core.utils.logging import get_logger
 from undo_core.utils.timeutil import parse_timestamp, to_aware, to_db, utcnow
@@ -142,6 +146,17 @@ def _as_time(value: datetime | str | None) -> datetime | None:
     return parse_timestamp(value)  # user text: naive means local time
 
 
+def _modified_time(meta: dict[str, Any] | None, fallback: datetime | None) -> datetime | None:
+    """A version's file modification time (recorded at capture), else when it was captured."""
+    mtime_ns = (meta or {}).get("mtime_ns")
+    if isinstance(mtime_ns, int | float):
+        try:
+            return datetime.fromtimestamp(mtime_ns / 1e9, UTC)
+        except (OverflowError, OSError, ValueError):
+            pass
+    return to_aware(fallback)
+
+
 def _installed_app_dir() -> Path | None:
     """Undo's own program folder in an installed (frozen) build: <app> holding backend/undo.exe."""
     if not getattr(sys, "frozen", False):
@@ -176,6 +191,9 @@ class UndoService:
                 skipped_count=SkipRepository(s).count(),
                 stored_bytes=acc.stored_bytes,
                 logical_bytes=acc.logical_bytes,
+                update=updates.from_saved(MetaRepository(s).get(updates.META_KEY))
+                if self.ctx.settings.updates.check
+                else None,
             )
         return info
 
@@ -950,6 +968,7 @@ class UndoService:
         root: int | str | None = None,
         description: str | None = None,
         scan: bool = True,
+        automatic: bool = False,
     ) -> SnapshotInfo:
         row = self._root_for(root)
         started = utcnow()
@@ -957,7 +976,12 @@ class UndoService:
             self.ctx.reconciler.reconcile(RootRef(row.id, Path(row.absolute_path)))
         with self.db.write() as s:
             return snapshots.create_snapshot(
-                s, row.id, name, description, scan_started_at=started if scan else None
+                s,
+                row.id,
+                name,
+                description,
+                scan_started_at=started if scan else None,
+                automatic=automatic,
             )
 
     def list_snapshots(self, *, root: int | str | None = None) -> list[SnapshotInfo]:
@@ -1018,6 +1042,129 @@ class UndoService:
         with self.db.write() as s:
             snap = snapshots.find_snapshot(s, str(ref))
             return snapshots.delete_snapshot(s, snap.id)
+
+    def run_scheduled_snapshots(self) -> list[SnapshotInfo]:
+        """Take the automatic snapshots that are due (snapshots.schedule) and prune old ones.
+
+        Called by the daemon every few minutes. A folder is due when its last automatic
+        snapshot is older than the schedule, and is skipped while nothing in it changed since.
+        Only automatic snapshots are pruned, down to snapshots.keep per folder.
+        """
+        policy = self.ctx.settings.snapshots
+        interval = snapshots.AUTO_SCHEDULE_SECONDS.get(policy.schedule)
+        if not interval:
+            return []
+        with self.db.read() as s:
+            roots = [r.id for r in RootRepository(s).all(enabled_only=True)]
+        made: list[SnapshotInfo] = []
+        for root_id in roots:
+            with self.db.read() as s:
+                due = snapshots.automatic_snapshot_due(s, root_id, interval)
+            if due:
+                try:
+                    made.append(self._take_automatic_snapshot(root_id, policy.schedule))
+                except UndoError as exc:
+                    log.warning(
+                        "automatic snapshot failed",
+                        extra={"root_id": root_id, "error": exc.message},
+                    )
+            with self.db.write() as s:
+                snapshots.prune_automatic(s, root_id, policy.keep)
+        return made
+
+    def _take_automatic_snapshot(self, root_id: int, schedule: str) -> SnapshotInfo:
+        stamp = datetime.now().astimezone()
+        name = f"auto {stamp:%Y-%m-%d %H:%M}"
+        with self.db.read() as s:
+            taken = s.scalar(
+                select(Snapshot.id).where(Snapshot.root_id == root_id, Snapshot.name == name)
+            )
+        if taken is not None:
+            name = f"auto {stamp:%Y-%m-%d %H:%M:%S}"
+        return self.create_snapshot(
+            name=name,
+            root=root_id,
+            description=f"Taken automatically ({schedule})",
+            automatic=True,
+        )
+
+    # ================================================================== export
+    def export_snapshot(
+        self, ref: int | str, *, destination: str, overwrite: bool = False
+    ) -> ExportResult:
+        """Write every file of a snapshot into a .zip (a folder, or a path ending in .zip)."""
+        with self.db.read() as s:
+            snap = snapshots.find_snapshot(s, str(ref))
+            name = snap.name
+            rows = s.execute(
+                select(
+                    SnapshotEntry.relative_path,
+                    SnapshotEntry.blob_hash,
+                    SnapshotEntry.file_size,
+                    Version.timestamp,
+                    Version.meta,
+                )
+                .join(Version, Version.id == SnapshotEntry.version_id)
+                .where(SnapshotEntry.snapshot_id == snap.id)
+                .order_by(SnapshotEntry.relative_path)
+            ).all()
+        entries = [
+            exporting.ExportEntry(rel, digest, size, _modified_time(meta, ts))
+            for rel, digest, size, ts, meta in rows
+        ]
+        return self._export(entries, destination, name, overwrite)
+
+    def export_version(
+        self, version_id: int, *, destination: str, overwrite: bool = False
+    ) -> ExportResult:
+        """Write one version of a file into a .zip (a folder, or a path ending in .zip)."""
+        detail = self.get_version(version_id)
+        if detail.blob is None:
+            raise InvalidInputError(
+                f"Version {version_id} has no content (it records a deletion); export an earlier one"
+            )
+        with self.db.read() as s:
+            row = VersionRepository(s).get(version_id)
+            modified = _modified_time(row.meta if row else None, detail.version.timestamp)
+        entry = exporting.ExportEntry(
+            detail.file.name, detail.blob.hash, detail.blob.original_size, modified
+        )
+        return self._export([entry], destination, f"{detail.file.name}.v{version_id}", overwrite)
+
+    def _export(
+        self,
+        entries: list[exporting.ExportEntry],
+        destination: str,
+        default_name: str,
+        overwrite: bool,
+    ) -> ExportResult:
+        target = exporting.resolve_destination(
+            destination, default_name, data_dir=self.ctx.paths.data_dir, overwrite=overwrite
+        )
+        zip_size = exporting.write_zip(self.ctx.store, entries, target)
+        return ExportResult(
+            path=str(target),
+            file_count=len(entries),
+            total_size=sum(e.size for e in entries),
+            zip_size=zip_size,
+        )
+
+    # ================================================================== updates
+    def check_update(self, *, force: bool = False) -> UpdateInfo:
+        """The newest release on GitHub. Reuses a check from the last 6 hours unless forced."""
+        with self.db.read() as s:
+            saved = updates.from_saved(MetaRepository(s).get(updates.META_KEY))
+        if not force and saved is not None and saved.checked_at is not None:
+            age = (datetime.now(saved.checked_at.tzinfo) - saved.checked_at).total_seconds()
+            if 0 <= age < updates.CHECK_INTERVAL_SECONDS:
+                return saved
+        info = updates.fetch_latest()
+        if info.error and saved is not None and saved.latest:
+            # Keep the last good answer, and say why this check failed.
+            info = saved.model_copy(update={"checked_at": info.checked_at, "error": info.error})
+        with self.db.write() as s:
+            MetaRepository(s).set(updates.META_KEY, info.model_dump(mode="json"))
+        return info
 
     # ================================================================== storage
     def storage_stats(self) -> StorageStats:

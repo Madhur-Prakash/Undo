@@ -4,8 +4,9 @@
 
 Updates backend/pyproject.toml, cli/pyproject.toml, undo_core/__init__.py,
 undo_cli/__init__.py and the Flutter pubspec, and the `VERSION=` line of the download commands
-in README.md and docs/INSTALLATION.md (release files carry the version in their name). It does
-not commit or tag; review the diff and do that yourself.
+in README.md and docs/INSTALLATION.md (release files carry the version in their name). A
+development version such as 2.1.3-dev.1 leaves those download lines alone, since it is not
+published. It does not commit or tag; review the diff and do that yourself.
 """
 
 from __future__ import annotations
@@ -49,7 +50,9 @@ def main() -> None:
         if n:
             path.write_text(new, encoding="utf-8")
             print(f"updated {path.relative_to(ROOT)}")
-    for path in DOWNLOAD_DOCS:
+    # A development build (2.1.3-dev.1) is not published, so the download commands keep naming
+    # the newest real release.
+    for path in DOWNLOAD_DOCS if re.fullmatch(r"\d+\.\d+\.\d+", version) else []:
         text = path.read_text(encoding="utf-8")
         new, n = re.subn(DOWNLOAD_VERSION, f"VERSION={version}", text)
         if n and new != text:

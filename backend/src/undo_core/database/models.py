@@ -158,6 +158,10 @@ class Snapshot(Base):
     root_id: Mapped[int] = mapped_column(ForeignKey("roots.id", ondelete="CASCADE"), nullable=False)
     file_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     total_size: Mapped[int] = mapped_column(BigInteger, default=0, nullable=False)
+    # Taken by the daemon on the snapshots.schedule setting; only these are pruned automatically.
+    automatic: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="0", nullable=False
+    )
 
     __table_args__ = (UniqueConstraint("root_id", "name", name="uq_snapshot_root_name"),)
 

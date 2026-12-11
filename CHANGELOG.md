@@ -5,6 +5,106 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-11
+
+Automatic snapshots, export to .zip, an update check, and snapshot pickers. Long text is never
+cut off with "…" any more. Everything is in the app, `undo tui` and the `undo` command.
+
+### Added
+
+#### Automatic snapshots
+
+- New settings `snapshots.schedule` (`off`, `hourly`, `daily`, `weekly`; default `off`) and
+  `snapshots.keep` (default 7). While the daemon runs, it snapshots every tracked folder on that
+  schedule, named like `auto 2026-12-11 09:00`.
+  - A folder with no changes since its last automatic snapshot is skipped.
+  - Only automatic snapshots are deleted when a folder has more than `snapshots.keep`; snapshots
+    you create yourself always stay.
+  - The daemon checks every 5 minutes whether a folder is due, so a missed time (computer off)
+    is caught up soon after it starts.
+- Automatic snapshots are marked: *auto* badge (app), *Auto* column (TUI, `undo snapshot list`),
+  "(auto)" in pickers and recent lists. Snapshot data now carries `"automatic": true|false`.
+- Turn it on:
+
+| App | TUI | CLI |
+|---|---|---|
+| *Settings* › *Automatic snapshots* | *Settings* › `snapshots.schedule` (dropdown) | `undo settings set snapshots.schedule daily` |
+
+#### Export as .zip
+
+- Export every file of a snapshot, or one version of a file, as a `.zip`. Each file is checked
+  against its hash while it is written; the `.zip` appears under its name only when complete.
+  - Give a folder (the `.zip` is named after the snapshot, or `FILE.vID.zip` for a version) or a
+    full path ending in `.zip`. An existing `.zip` is replaced only when you confirm
+    (`--overwrite` in the CLI).
+  - Files keep their modification times inside the `.zip`.
+
+| | App | TUI | CLI |
+|---|---|---|---|
+| Snapshot | *Snapshots* › archive icon | *Snapshots* › `e` | `undo snapshot export SNAPSHOT --to DIR` |
+| Version | version details › *Export .zip*, or the archive icon in a file's history | file history › `e` | `undo export VERSION --to DIR` |
+
+#### Update check
+
+- Undo asks GitHub for the newest release, at most every 6 hours, and tells you when a newer one
+  is out. Only the public release list is read; nothing about your files is sent.
+  - App: a banner on *Overview* with *Download*; *Settings* › *Updates* › *Check now*.
+  - TUI: a line on the dashboard and a *Check for updates* button.
+  - CLI: an `updates` line in `undo status`; `undo update-check` checks right away.
+- Turn it off with `updates.check` (*Settings* › *Updates* in the app).
+
+#### Snapshot pickers
+
+- App: *Compare* opens two dropdowns (older and newer snapshot) when you have not ticked two.
+- TUI: *Compare* picks the other snapshot from a dropdown, starting on the previous one of the
+  same folder, instead of asking you to type an id or name.
+- CLI: `undo snapshot diff` with no snapshots (or only one) lists them and asks you to pick.
+- TUI: *Settings* uses a dropdown for settings with fixed values (`snapshots.schedule`,
+  `daemon.log_level`, `ui.theme`) and for on/off settings.
+
+#### Local API
+
+- `POST /snapshots/{ref}/export`, `POST /versions/{id}/export`, `GET /updates?force=`.
+- `/status` has an `update` field (the last check; never goes online itself).
+
+### Fixed
+
+- Text is never cut off with "…" any more, in the app, `undo tui` or the `undo` command; long
+  text wraps onto the next line instead.
+- App: *Snapshots* › *Create*: a long folder path in the **Root** dropdown ran past the edge of
+  the dialog. It now wraps, in the field and in the list.
+- App: *Files*: the root filter no longer grows as wide as the longest folder path. It is at most
+  320 pixels wide, and a long path wraps.
+- App: full text, wrapped, instead of "…", in:
+  - *Files*: file names and paths;
+  - *History* and *Overview* › *Recent activity*: paths and names;
+  - *Overview*: the watched folders;
+  - card titles, column headers, the diff summary line, and the descriptions in *Settings*.
+- TUI: *Settings* shows long values in full (they were cut at 120 characters).
+- CLI:
+  - every table column wraps long values instead of ending them with "…": recent activity,
+    snapshots, settings, exclusions, `undo doctor`, `undo status` and `undo versions`;
+  - `undo settings show` lists every item of a list setting (it stopped after 6);
+  - side-by-side comparisons (`undo diff` and the TUI's compare views) keep all digits of line
+    numbers past 99,999.
+
+### Changed
+
+- `scripts/release.py X.Y.Z-dev.N` sets a development version. It leaves the `VERSION=` line of
+  the docs' download commands alone, since that version is not published.
+- The Windows installer accepts a development version: Setup and its file name show it in full
+  (`Undo-Setup-2.3.0-dev.1.exe`), and Windows' file version gets the numbers only (`2.3.0`).
+- Database: migration `m0002` adds the `automatic` column to snapshots. It runs by itself the
+  first time 2.2.0 opens the data directory; existing snapshots count as manual.
+
+### Updating
+
+- Windows: install `Undo-Setup-2.2.0.exe` as usual.
+- Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from
+  `undo-linux-2.2.0.tar.gz`.
+- History, settings and tracked folders are kept. Automatic snapshots stay off until you turn
+  them on; the update check is on (turn it off with `updates.check`).
+
 ## [2.1.2] - 2026-12-11
 
 Installing the Linux system service works again, and release files keep their version in
@@ -483,6 +583,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...v2.1.0

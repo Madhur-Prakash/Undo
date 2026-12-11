@@ -1,6 +1,6 @@
 [project]
 name = "undo-cli"
-version = "2.1.2"
+version = "2.2.0"
 description = "Undo command line interface and Textual terminal dashboard."
 license = { text = "MIT" }
 authors = [{ name = "Madhur Prakash Mangal" }]

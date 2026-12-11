@@ -77,6 +77,11 @@ Think of Git, but for ordinary files, running quietly in the background.
   being replaced is versioned first.
 - **Renames and moves** keep their history. Search by current *or former* path.
 - **Snapshots**: named, metadata-only checkpoints of a whole folder; compare and restore them.
+  Take them automatically every hour, day or week (`snapshots.schedule`), keeping the last N.
+- **Export as .zip**: a whole snapshot or one version of a file, every file checked against its
+  hash (`undo snapshot export`, `undo export`).
+- **Update check**: the app, the TUI and `undo status` say when a newer Undo is out (asks GitHub
+  at most every 6 hours; nothing about your files is sent; `updates.check` turns it off).
 - **Retention**: keep everything, the last N versions, N days, daily/weekly thinning, or a
   storage quota. Snapshots and the last content of deleted files are always protected.
 - **Remove history on purpose**: a file's or folder's whole history, only versions older than a
@@ -138,7 +143,7 @@ Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/r
 ### Linux server
 
 ```sh
-VERSION=2.1.2
+VERSION=2.2.0
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux
@@ -213,6 +218,11 @@ undo recover ~/Documents/old-notes.txt         # bring one back
 undo restore ~/Documents/project --at 3d --dry-run   # preview a directory restore
 undo snapshot create --name before-cleanup
 undo snapshot diff before-cleanup after-cleanup
+undo snapshot diff                              # pick both snapshots from a list
+undo snapshot export before-cleanup --to ~/Desktop   # every file of it in a .zip
+undo export 42 --to ~/Desktop                   # one version in a .zip
+undo settings set snapshots.schedule daily      # automatic snapshots, last 7 kept
+undo update-check                               # is a newer Undo out?
 undo search invoice                             # matches former paths too
 undo log --since 1d
 undo storage stats
@@ -244,12 +254,12 @@ make gui            # or ./make.sh gui    (flutter run -d windows|linux)
   * a development build uses the `undo` command (set `UNDO_CLI` if `undo` is not on `PATH`).
 * Every button calls the real backend.
 
-- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause/resume, remove), recent changes and snapshots
+- **Overview**: daemon status, totals, savings, tracked roots (add, scan, pause/resume, remove), recent changes and snapshots, and a banner when a newer Undo is out
 - **Files**: search live and deleted files, open a file's full history, restore or compare any version
-- **History**: chronological list of all changes; click for version details (hash, compression, restore, compare, preview)
-- **Snapshots**: create, compare two, restore (with preview), delete
+- **History**: chronological list of all changes; click for version details (hash, compression, restore, compare, preview, export as .zip)
+- **Snapshots**: create, compare two (tick them, or pick them in *Compare*), restore (with preview), export as .zip, rename, delete; automatic snapshots carry an *auto* badge
 - **Storage**: usage, dedup/compression savings, verify integrity, garbage collection and retention previews
-- **Settings**: compression, retention, monitoring, exclusions, performance, autostart, theme
+- **Settings**: compression, retention, monitoring, exclusions, performance, autostart, automatic snapshots, update check, theme
 
 ### Windows installer
 

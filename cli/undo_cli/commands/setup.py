@@ -88,8 +88,8 @@ def register(app: typer.Typer) -> None:
         else:
             t = Table(title="Undo doctor", show_lines=False)
             t.add_column("")
-            t.add_column("Check")
-            t.add_column("Detail")
+            t.add_column("Check", overflow="fold")
+            t.add_column("Detail", overflow="fold")
             for c in checks:
                 mark = (
                     Text("ok", style="green")

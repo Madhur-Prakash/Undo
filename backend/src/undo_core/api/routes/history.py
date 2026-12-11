@@ -8,12 +8,14 @@ from fastapi.responses import StreamingResponse
 from undo_core.api.dependencies import get_service
 from undo_core.api.schemas import (
     DeleteVersionsRequest,
+    ExportRequest,
     ForgetRequest,
     MergeDraftRequest,
     MergeResolutionRequest,
     MergeWriteRequest,
 )
 from undo_core.domain import (
+    ExportResult,
     FileDiff,
     FileHistory,
     ForgetResult,
@@ -157,6 +159,16 @@ def preview(
 def open_version(version_id: int, service: UndoService = Depends(get_service)) -> OpenedVersion:
     """Write a temporary read-only copy under <data dir>/opened/ (removed after an hour)."""
     return service.open_version(version_id)
+
+
+@router.post("/versions/{version_id}/export", response_model=ExportResult)
+def export_version(
+    version_id: int, body: ExportRequest, service: UndoService = Depends(get_service)
+) -> ExportResult:
+    """Write this version of the file into a .zip (checked against its hash)."""
+    return service.export_version(
+        version_id, destination=body.destination, overwrite=body.overwrite
+    )
 
 
 @router.delete("/opened", response_model=OpenedCleanup)

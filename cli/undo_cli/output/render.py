@@ -94,8 +94,8 @@ def warn(message: str) -> None:
 
 def kv_panel(title: str, rows: list[tuple[str, Any]], style: str = "blue") -> Panel:
     table = Table.grid(padding=(0, 2))
-    table.add_column(style="bold")
-    table.add_column()
+    table.add_column(style="bold", overflow="fold")
+    table.add_column(overflow="fold")
     for k, v in rows:
         table.add_row(k, v if isinstance(v, Text) else str(v))
     return Panel(table, title=title, border_style=style, expand=False)
@@ -155,10 +155,10 @@ def scan_report(rep: dict[str, Any]) -> Panel:
 def versions_table(versions: list[dict[str, Any]], title: str = "Versions") -> Table:
     t = Table(box=box.SIMPLE_HEAD, title=title)
     t.add_column("Version", justify="right")
-    t.add_column("Time")
-    t.add_column("Operation")
+    t.add_column("Time", overflow="fold")
+    t.add_column("Operation", overflow="fold")
     t.add_column("Size", justify="right")
-    t.add_column("Hash")
+    t.add_column("Hash", overflow="fold")
     t.add_column("Path", overflow="fold")
     for v in versions:
         extra = ""
@@ -178,7 +178,9 @@ def versions_table(versions: list[dict[str, Any]], title: str = "Versions") -> T
 def activity_table(versions: list[dict[str, Any]]) -> Table:
     t = Table(box=box.SIMPLE_HEAD, title="Recent activity")
     for col in ("Time", "Operation", "Version", "Size", "Path"):
-        t.add_column(col, justify="right" if col in ("Version", "Size") else "left")
+        t.add_column(
+            col, justify="right" if col in ("Version", "Size") else "left", overflow="fold"
+        )
     for v in versions:
         t.add_row(
             when(v["timestamp"]),
@@ -252,8 +254,10 @@ def restore_result(res: dict[str, Any]) -> None:
 
 def snapshots_table(snaps: list[dict[str, Any]]) -> Table:
     t = Table(box=box.SIMPLE_HEAD, title="Snapshots")
-    for col in ("ID", "Name", "Created", "Root", "Files", "Size", "Description"):
-        t.add_column(col, justify="right" if col in ("ID", "Files", "Size") else "left")
+    for col in ("ID", "Name", "Created", "Root", "Files", "Size", "Auto", "Description"):
+        t.add_column(
+            col, justify="right" if col in ("ID", "Files", "Size") else "left", overflow="fold"
+        )
     for s in snaps:
         t.add_row(
             str(s["id"]),
@@ -262,6 +266,7 @@ def snapshots_table(snaps: list[dict[str, Any]]) -> Table:
             s["root_path"],
             str(s["file_count"]),
             size(s["total_size"]),
+            "yes" if s.get("automatic") else "",
             s.get("description") or "",
         )
     return t
@@ -355,14 +360,14 @@ def side_by_side_diff(d: dict[str, Any]) -> Table:
     """The comparison as two columns, old on the left and new on the right (like an editor)."""
     left, right = diff_titles(d)
     t = Table(box=box.SIMPLE_HEAD, expand=True, show_edge=False, pad_edge=False, padding=(0, 1))
-    t.add_column("", justify="right", style="dim", no_wrap=True, width=5)
+    t.add_column("", justify="right", style="dim", no_wrap=True, min_width=5)
     t.add_column(
         left,
         ratio=1,
         overflow="fold",
         header_style="bold red",
     )
-    t.add_column("", justify="right", style="dim", no_wrap=True, width=5)
+    t.add_column("", justify="right", style="dim", no_wrap=True, min_width=5)
     t.add_column(
         right,
         ratio=1,

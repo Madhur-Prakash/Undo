@@ -140,7 +140,7 @@ def register(app: typer.Typer) -> None:
             return
         t = Table(title=data["file"]["absolute_path"])
         for col in ("Version", "Time", "Op", "Size", "Hash"):
-            t.add_column(col)
+            t.add_column(col, overflow="fold")
         for v in data["versions"]:
             t.add_row(
                 str(v["id"]),
@@ -575,3 +575,36 @@ def register(app: typer.Typer) -> None:
             f"[dim]Temporary read-only copy, deleted after {render.when(r['expires_at'], seconds=False)}"
             " (or `undo open --clean`). Your file is not touched.[/dim]"
         )
+
+    @app.command("export")
+    def export_cmd(
+        ctx: typer.Context,
+        version_id: int = typer.Argument(..., help="Version id (from `undo history PATH`)"),
+        to: str = typer.Option(
+            ...,
+            "--to",
+            help="An existing folder (the .zip is named after the file) or a path ending in .zip",
+        ),
+        overwrite: bool = typer.Option(False, "--overwrite", help="Replace an existing .zip"),
+        json_out: bool = typer.Option(False, "--json"),
+    ) -> None:
+        """Write one version of a file into a .zip, checked against its hash.
+
+        To export every file of a snapshot, use `undo snapshot export`.
+        """
+        r = call(
+            ctx,
+            "export_version",
+            version_id=version_id,
+            destination=str(Path(to).expanduser().absolute()),
+            overwrite=overwrite,
+            spinner="Writing the .zip ...",
+        )
+        if json_out:
+            render.print_json(r)
+            return
+        render.success(
+            f"Exported version {version_id}, {render.size(r['total_size'])} "
+            f"({render.size(r['zip_size'])} zipped)"
+        )
+        typer.echo(r["path"])

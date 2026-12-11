@@ -99,6 +99,7 @@ class FileHistoryScreen(Screen[None]):
         ("d", "diff", "Diff with previous"),
         ("v", "view", "View content"),
         ("o", "open", "Open in app"),
+        ("e", "export", "Export as .zip"),
         ("i", "info", "Version details"),
         ("x", "delete_version", "Delete version"),
         ("f", "forget", "Delete history"),
@@ -145,7 +146,8 @@ class FileHistoryScreen(Screen[None]):
             f"{'[red]deleted ' + when(f['deleted_at']) + '[/red]' if f['is_deleted'] else '[green]live[/green]'} · "
             f"{f['version_count']} versions · size {size(f.get('size'))}"
             + (f"\n[dim]former paths: {', '.join(former)}[/dim]" if former else "")
-            + "\n[dim]r restore · d diff with previous · v view · o open in app · i details · "
+            + "\n[dim]r restore · d diff with previous · v view · o open in app · "
+            "e export as .zip · i details · "
             "x delete version · f delete history · c compare with disk · m merge into file · "
             "Esc back[/dim]"
         )
@@ -251,6 +253,24 @@ class FileHistoryScreen(Screen[None]):
             )
             return
         self.open_version(v["id"])
+
+    def action_export(self) -> None:
+        v = self._selected()
+        if not v:
+            return
+        if not v["blob_hash"]:
+            self.app.notify(
+                "This version records a deletion; export an earlier one", severity="warning"
+            )
+            return
+        from undo_cli.tui.screens.export import start_export
+
+        start_export(
+            self.app,
+            "export_version",
+            {"version_id": v["id"]},
+            f"Export version {v['id']} of {v['relative_path']} as a .zip",
+        )
 
     @work(thread=True, group="open")
     def open_version(self, version_id: int) -> None:

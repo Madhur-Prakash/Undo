@@ -15,12 +15,12 @@ contents itself; every action goes through the daemon's local API (`127.0.0.1`, 
 
 | Screen | What you can do |
 |---|---|
-| Overview | Daemon status, tracked folders, storage, recent activity, saved merges |
+| Overview | Daemon status, tracked folders, storage, recent activity, saved merges; a banner with *Download* when a newer Undo is out |
 | Files | Find a file and open its history |
 | History | Recent changes in all tracked folders |
-| Snapshots | Create, compare, restore and delete named snapshots of a folder |
+| Snapshots | Create, compare (tick two, or pick them in *Compare*), restore, export as .zip, rename and delete named snapshots of a folder; automatic ones carry an *auto* badge |
 | Storage | Usage, verify, retention, garbage collection, health checks (`undo doctor`), delete opened copies |
-| Settings | Every setting the CLI can change |
+| Settings | Every setting the CLI can change, including *Automatic snapshots* (schedule, how many to keep) and *Updates* (check on/off, *Check now*) |
 
 **On a tracked folder** (*Overview*): roll back to a point in time, delete history, pause or resume
 (`undo pause` / `undo resume`), scan now, see skipped files and why (`undo skipped`), remove it

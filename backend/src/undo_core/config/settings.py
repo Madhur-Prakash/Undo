@@ -133,6 +133,29 @@ class UiSettings(_Section):
     theme: Literal["system", "light", "dark"] = "system"
 
 
+class SnapshotSettings(_Section):
+    schedule: Literal["off", "hourly", "daily", "weekly"] = Field(
+        "off",
+        description="Take a snapshot of every tracked folder this often (while the daemon runs). "
+        "A folder with no changes since its last automatic snapshot is skipped.",
+    )
+    keep: int = Field(
+        7,
+        ge=1,
+        le=1000,
+        description="Automatic snapshots kept per folder; older ones are deleted. "
+        "Snapshots you take yourself are never deleted automatically.",
+    )
+
+
+class UpdateSettings(_Section):
+    check: bool = Field(
+        True,
+        description="Ask GitHub for the newest Undo release (at most every 6 hours) and show it "
+        "in the app and `undo status`. Sends nothing about your files.",
+    )
+
+
 class Settings(_Section):
     compression: CompressionSettings = Field(default_factory=CompressionSettings)
     chunking: ChunkingSettings = Field(default_factory=ChunkingSettings)
@@ -143,6 +166,8 @@ class Settings(_Section):
     api: ApiSettings = Field(default_factory=ApiSettings)
     daemon: DaemonSettings = Field(default_factory=DaemonSettings)
     ui: UiSettings = Field(default_factory=UiSettings)
+    snapshots: SnapshotSettings = Field(default_factory=SnapshotSettings)
+    updates: UpdateSettings = Field(default_factory=UpdateSettings)
 
 
 _SIZE_KEYS = {

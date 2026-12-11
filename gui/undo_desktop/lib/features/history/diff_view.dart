@@ -65,7 +65,6 @@ class _DiffViewState extends State<DiffView> {
                   if (d.truncated) 'diff truncated',
                 ].join(' · '),
                 style: Theme.of(context).textTheme.bodySmall,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
             SegmentedButton<DiffMode>(

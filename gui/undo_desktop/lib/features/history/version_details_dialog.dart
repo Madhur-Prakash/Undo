@@ -8,6 +8,7 @@ import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
 import '../../core/util/format.dart';
 import '../../core/util/launch.dart';
+import '../../shared/export_zip.dart';
 import '../../shared/widgets.dart';
 import '../restore/merge_editor.dart';
 import '../restore/restore_dialog.dart';
@@ -57,6 +58,15 @@ class VersionDetailsDialog extends ConsumerWidget {
                   onPressed: () => openVersion(context, ref, d.version),
                   icon: const Icon(Icons.open_in_new),
                   label: const Text('Open'),
+                ),
+              ),
+            if (d.version.hasContent)
+              Tooltip(
+                message: 'Write this version into a .zip in a folder you choose (undo export)',
+                child: OutlinedButton.icon(
+                  onPressed: () => exportVersionZip(context, ref, d.version),
+                  icon: const Icon(Icons.archive_outlined),
+                  label: const Text('Export .zip'),
                 ),
               ),
             if (d.version.hasContent && d.previousVersionId != null)
@@ -243,3 +253,10 @@ Future<void> openVersion(BuildContext context, WidgetRef ref, VersionInfo v) asy
     error: problem != null,
   );
 }
+
+/// Writes [v] into a .zip in a folder the user picks (`undo export`).
+Future<void> exportVersionZip(BuildContext context, WidgetRef ref, VersionInfo v) => exportZip(
+      context,
+      what: '${v.name} (version ${v.id})',
+      write: (folder, overwrite) => ref.read(apiProvider).exportVersion(v.id, folder, overwrite: overwrite),
+    );

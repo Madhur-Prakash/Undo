@@ -70,7 +70,8 @@ class StatusInfo {
       snapshotCount = _i(j['snapshot_count']),
       skippedCount = _i(j['skipped_count']),
       storedBytes = _i(j['stored_bytes']),
-      logicalBytes = _i(j['logical_bytes']);
+      logicalBytes = _i(j['logical_bytes']),
+      update = j['update'] == null ? null : UpdateInfo.fromJson(j['update'] as Map<String, dynamic>);
   final String dataDir;
   final bool daemonRunning;
   final HealthInfo? daemon;
@@ -82,6 +83,39 @@ class StatusInfo {
   final int skippedCount;
   final int storedBytes;
   final int logicalBytes;
+
+  /// The daemon's last update check; null when updates.check is off or none ran yet.
+  final UpdateInfo? update;
+}
+
+/// The newest Undo release on GitHub, compared with the running version.
+class UpdateInfo {
+  UpdateInfo.fromJson(Map<String, dynamic> j)
+    : current = j['current'] as String? ?? '',
+      latest = j['latest'] as String?,
+      updateAvailable = j['update_available'] as bool? ?? false,
+      url = j['url'] as String?,
+      checkedAt = _dt(j['checked_at']),
+      error = j['error'] as String?;
+  final String current;
+  final String? latest;
+  final bool updateAvailable;
+  final String? url;
+  final DateTime? checkedAt;
+  final String? error;
+}
+
+/// A .zip written from a snapshot or a version.
+class ExportResult {
+  ExportResult.fromJson(Map<String, dynamic> j)
+    : path = j['path'] as String,
+      fileCount = _i(j['file_count']),
+      totalSize = _i(j['total_size']),
+      zipSize = _i(j['zip_size']);
+  final String path;
+  final int fileCount;
+  final int totalSize;
+  final int zipSize;
 }
 
 class RootInfo {
@@ -412,7 +446,8 @@ class SnapshotInfo {
       rootId = _i(j['root_id']),
       rootPath = j['root_path'] as String,
       fileCount = _i(j['file_count']),
-      totalSize = _i(j['total_size']);
+      totalSize = _i(j['total_size']),
+      automatic = j['automatic'] as bool? ?? false;
   final int id;
   final String name;
   final String? description;
@@ -421,6 +456,9 @@ class SnapshotInfo {
   final String rootPath;
   final int fileCount;
   final int totalSize;
+
+  /// Taken by the daemon on the snapshots.schedule setting.
+  final bool automatic;
 }
 
 class SnapshotChange {

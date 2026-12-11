@@ -3,7 +3,7 @@
   "info": {
     "title": "Undo local API",
     "description": "Local, token-protected API of the Undo daemon.",
-    "version": "2.1.2"
+    "version": "2.2.0"
   },
   "paths": {
     "/api/v1/ping": {
@@ -112,6 +112,57 @@
             "HTTPBearer": []
           }
         ]
+      }
+    },
+    "/api/v1/updates": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Check Update",
+        "description": "The newest Undo release on GitHub, compared with the running version.",
+        "operationId": "check_update_api_v1_updates_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Ask GitHub now, not a check from the last 6 hours",
+              "default": false,
+              "title": "Force"
+            },
+            "description": "Ask GitHub now, not a check from the last 6 hours"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/daemon/shutdown": {
@@ -1759,6 +1810,64 @@
         }
       }
     },
+    "/api/v1/versions/{version_id}/export": {
+      "post": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Export Version",
+        "description": "Write this version of the file into a .zip (checked against its hash).",
+        "operationId": "export_version_api_v1_versions__version_id__export_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Version Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/opened": {
       "delete": {
         "tags": [
@@ -2340,6 +2449,64 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RestoreResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/snapshots/{ref}/export": {
+      "post": {
+        "tags": [
+          "snapshots"
+        ],
+        "summary": "Export Snapshot",
+        "description": "Write every file of the snapshot into a .zip (checked against its hash).",
+        "operationId": "export_snapshot_api_v1_snapshots__ref__export_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ref"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportResult"
                 }
               }
             }
@@ -3234,6 +3401,55 @@
           "pattern"
         ],
         "title": "ExclusionRequest"
+      },
+      "ExportRequest": {
+        "properties": {
+          "destination": {
+            "type": "string",
+            "title": "Destination",
+            "description": "An existing folder (the .zip is named after the snapshot or file), or a full path ending in .zip"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "title": "Overwrite",
+            "description": "Replace a .zip that already exists",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination"
+        ],
+        "title": "ExportRequest"
+      },
+      "ExportResult": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "file_count": {
+            "type": "integer",
+            "title": "File Count"
+          },
+          "total_size": {
+            "type": "integer",
+            "title": "Total Size"
+          },
+          "zip_size": {
+            "type": "integer",
+            "title": "Zip Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "file_count",
+          "total_size",
+          "zip_size"
+        ],
+        "title": "ExportResult",
+        "description": "A .zip written from a snapshot or a version."
       },
       "FileDiff": {
         "properties": {
@@ -5099,6 +5315,11 @@
           "total_size": {
             "type": "integer",
             "title": "Total Size"
+          },
+          "automatic": {
+            "type": "boolean",
+            "title": "Automatic",
+            "default": false
           }
         },
         "type": "object",
@@ -5208,6 +5429,16 @@
             "type": "integer",
             "title": "Logical Bytes",
             "default": 0
+          },
+          "update": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UpdateInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -5372,6 +5603,70 @@
           "skipped_files"
         ],
         "title": "StorageStats"
+      },
+      "UpdateInfo": {
+        "properties": {
+          "current": {
+            "type": "string",
+            "title": "Current"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest"
+          },
+          "update_available": {
+            "type": "boolean",
+            "title": "Update Available",
+            "default": false
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current"
+        ],
+        "title": "UpdateInfo",
+        "description": "The newest Undo release on GitHub, compared with this version."
       },
       "UpdateRootRequest": {
         "properties": {

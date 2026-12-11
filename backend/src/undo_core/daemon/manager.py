@@ -294,6 +294,21 @@ class DaemonManager:
         )
         sched.add("maintenance", lambda: 30.0, maintenance)
         sched.add("checkpoint", lambda: 600.0, ctx.db.checkpoint)
+        # Automatic snapshots: checks every 5 minutes which folders are due (off: job paused).
+        sched.add(
+            "snapshots",
+            lambda: 300.0 if ctx.settings.snapshots.schedule != "off" else 0.0,
+            service.run_scheduled_snapshots,
+            initial_delay=120,
+        )
+        # Update check: the service reuses a check from the last 6 hours, so this asks GitHub
+        # at most that often, whatever the daemon's restarts.
+        sched.add(
+            "update-check",
+            lambda: 3600.0 if ctx.settings.updates.check else 0.0,
+            lambda: service.check_update(force=False),
+            initial_delay=60,
+        )
 
     def _stop_components(self) -> None:
         components: list[tuple[str, Callable[[], None] | None]] = [

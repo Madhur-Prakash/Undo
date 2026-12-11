@@ -6,12 +6,48 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
 import '../../core/util/format.dart';
+import '../../core/util/launch.dart';
 import '../../shared/widgets.dart';
 import '../history/forget_dialog.dart';
 import '../history/version_details_dialog.dart';
 import '../restore/merge_editor.dart';
 import 'skipped_dialog.dart';
 import '../restore/rollback_dialog.dart';
+
+/// "Undo 2.2.1 is available": shown on Overview when the daemon's update check found a newer
+/// release (setting updates.check).
+class UpdateBanner extends StatelessWidget {
+  const UpdateBanner({super.key, required this.update});
+  final UpdateInfo update;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      color: scheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(children: [
+          Icon(Icons.system_update_alt, color: scheme.onPrimaryContainer),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Undo ${update.latest} is available. You have ${update.current}. '
+              'Your history and settings are kept when you update.',
+              style: TextStyle(color: scheme.onPrimaryContainer),
+            ),
+          ),
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            onPressed: () => openInDefaultApp(update.url ?? 'https://github.com/Madhur-Prakash/Undo/releases'),
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Download'),
+          ),
+        ]),
+      ),
+    );
+  }
+}
 
 class OverviewPage extends ConsumerWidget {
   const OverviewPage({super.key});
@@ -33,6 +69,10 @@ class OverviewPage extends ConsumerWidget {
           value: status,
           onRetry: () => ref.invalidate(statusProvider),
           builder: (s) => ListView(padding: const EdgeInsets.fromLTRB(24, 0, 24, 24), children: [
+            if (s.update != null && s.update!.updateAvailable) ...[
+              UpdateBanner(update: s.update!),
+              const SizedBox(height: 16),
+            ],
             _StatsGrid(status: s),
             const SizedBox(height: 16),
             if (s.daemon != null) _DaemonCard(health: s.daemon!),
@@ -140,7 +180,7 @@ class _DaemonCard extends ConsumerWidget {
           Row(children: [
             StatusDot(ok: w.healthy && w.error == null, size: 8),
             const SizedBox(width: 8),
-            Expanded(child: Text('${w.path} — ${w.mode}${w.error != null ? ' (${w.error})' : ''}', overflow: TextOverflow.ellipsis)),
+            Expanded(child: Text('${w.path} — ${w.mode}${w.error != null ? ' (${w.error})' : ''}')),
           ]),
         if (health.recentErrors.isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -283,8 +323,8 @@ class _RecentChanges extends ConsumerWidget {
           for (final v in list)
             ListTile(
               leading: SizedBox(width: 72, child: Align(alignment: Alignment.centerLeft, child: OperationChip(v.operation))),
-              title: Text(v.name, overflow: TextOverflow.ellipsis),
-              subtitle: Text(v.absolutePath, overflow: TextOverflow.ellipsis),
+              title: Text(v.name),
+              subtitle: Text(v.absolutePath),
               trailing: Text(formatRelative(v.timestamp)),
               onTap: () => showVersionDetails(context, v.id),
             ),
@@ -312,7 +352,7 @@ class _RecentSnapshots extends ConsumerWidget {
           for (final s in list.take(8))
             ListTile(
               leading: const Icon(Icons.bookmark_outline),
-              title: Text(s.name),
+              title: Text(s.automatic ? '${s.name} (auto)' : s.name),
               subtitle: Text('${s.fileCount} files · ${formatBytes(s.totalSize)}'),
               trailing: Text(formatRelative(s.createdAt)),
             ),

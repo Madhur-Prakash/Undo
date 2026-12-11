@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
 import '../../core/util/format.dart';
+import '../../core/util/launch.dart';
 import '../../shared/widgets.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -651,6 +652,77 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
         ),
         const SizedBox(height: 16),
         SectionCard(
+          title: 'Automatic snapshots',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'The daemon takes a snapshot of every tracked folder on this schedule, named like '
+                '"auto 2026-12-11 09:00". A folder with no changes since its last automatic snapshot '
+                'is skipped. Only automatic snapshots are deleted when there are more than you keep; '
+                'snapshots you create yourself always stay.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 16,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Schedule', style: Theme.of(context).textTheme.labelLarge),
+                      const SizedBox(height: 6),
+                      AppDropdown<String>(
+                        value: (_get('snapshots', 'schedule') as String?) ?? 'off',
+                        items: const [
+                          DropdownMenuItem(value: 'off', child: Text('Off')),
+                          DropdownMenuItem(value: 'hourly', child: Text('Every hour')),
+                          DropdownMenuItem(value: 'daily', child: Text('Every day')),
+                          DropdownMenuItem(value: 'weekly', child: Text('Every week')),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) _set('snapshots', 'schedule', v);
+                        },
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 240,
+                    child: _number(
+                      'snapshots',
+                      'keep',
+                      'Automatic snapshots to keep per folder',
+                      help: '1 to 1000 · default 7',
+                      enabled: ((_get('snapshots', 'schedule') as String?) ?? 'off') != 'off',
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SectionCard(
+          title: 'Updates',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _switch(
+                'updates',
+                'check',
+                'Check for new versions',
+                help: 'Asks GitHub for the newest Undo release at most every 6 hours, and shows it on '
+                    'Overview and in `undo status`. Nothing about your files is sent.',
+              ),
+              const SizedBox(height: 8),
+              const _CheckUpdateButton(),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SectionCard(
           title: 'Appearance',
           child: SegmentedButton<String>(
             segments: const [
@@ -816,8 +888,6 @@ class _ExclusionsCard extends ConsumerWidget {
                   title: Text('$title (${items.length})'),
                   subtitle: Text(
                     help,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                   children: items.isEmpty
                       ? [
@@ -833,5 +903,57 @@ class _ExclusionsCard extends ConsumerWidget {
         },
       ),
     );
+  }
+}
+
+/// "Check now": asks GitHub right away (`undo update-check`) and says what it found.
+class _CheckUpdateButton extends ConsumerStatefulWidget {
+  const _CheckUpdateButton();
+
+  @override
+  ConsumerState<_CheckUpdateButton> createState() => _CheckUpdateButtonState();
+}
+
+class _CheckUpdateButtonState extends ConsumerState<_CheckUpdateButton> {
+  bool _busy = false;
+  UpdateInfo? _last;
+
+  Future<void> _check() async {
+    setState(() => _busy = true);
+    final info = await runAction(context, () => ref.read(apiProvider).checkUpdate(force: true));
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _last = info ?? _last;
+    });
+    if (info != null) ref.invalidate(statusProvider);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final info = _last;
+    final String? text = info == null
+        ? null
+        : info.updateAvailable
+            ? 'Undo ${info.latest} is available (you have ${info.current}).'
+            : info.latest != null
+                ? 'Undo is up to date (${info.current}).'
+                : 'Could not check: ${info.error ?? 'unknown error'}';
+    return Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      OutlinedButton.icon(
+        onPressed: _busy ? null : _check,
+        icon: _busy
+            ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.system_update_alt),
+        label: const Text('Check now'),
+      ),
+      if (text != null) Text(text),
+      if (info != null && info.updateAvailable)
+        TextButton.icon(
+          onPressed: () => openInDefaultApp(info.url ?? 'https://github.com/Madhur-Prakash/Undo/releases'),
+          icon: const Icon(Icons.open_in_new),
+          label: const Text('Download'),
+        ),
+    ]);
   }
 }

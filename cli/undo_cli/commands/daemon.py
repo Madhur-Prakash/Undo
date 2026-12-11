@@ -23,6 +23,20 @@ service_app = typer.Typer(
 )
 
 
+def _update_text(info: dict) -> Text:
+    """One line about the newest release, e.g. "Undo 2.2.1 is available (you have 2.2.0)"."""
+    latest, current = info.get("latest"), info.get("current", "?")
+    if info.get("update_available"):
+        text = Text(f"Undo {latest} is available (you have {current})", style="bold yellow")
+    elif latest:
+        text = Text(f"up to date ({current})", style="green")
+    else:
+        text = Text("not checked yet", style="dim")
+    if info.get("error"):
+        text.append(f"  last check failed: {info['error']}", style="dim")
+    return text
+
+
 def _status_payload(ctx: typer.Context) -> dict:
     from undo_cli.client import Backend, LocalBackend, RemoteBackend
 
@@ -145,6 +159,9 @@ def register(app: typer.Typer) -> None:
             ),
             ("skipped files", data["skipped_count"]),
         ]
+        update = data.get("update")
+        if update:
+            rows.append(("updates", _update_text(update)))
         render.console.print(
             render.kv_panel("Undo status", rows, "green" if data["daemon_running"] else "yellow")
         )
@@ -152,6 +169,29 @@ def register(app: typer.Typer) -> None:
             render.console.print("[bold]Recent errors[/bold]")
             for e in d["recent_errors"][-5:]:
                 render.console.print(f"  [red]{e}[/red]")
+
+    @app.command("update-check")
+    def update_check(
+        ctx: typer.Context,
+        json_out: bool = typer.Option(False, "--json"),
+    ) -> None:
+        """Ask GitHub now whether a newer Undo release is out.
+
+        Only the public release list is read; nothing about your files is sent. The daemon also
+        checks by itself at most every 6 hours (setting updates.check) for `undo status` and the app.
+        """
+        from undo_cli.commands.common import call
+
+        info = call(ctx, "check_update", force=True, spinner="Checking GitHub ...")
+        if json_out:
+            render.print_json(info)
+            return
+        if info.get("error") and not info.get("latest"):
+            render.error(f"Could not check for updates: {info['error']}")
+            raise typer.Exit(1)
+        render.console.print(_update_text(info))
+        if info.get("update_available") and info.get("url"):
+            typer.echo(info["url"])
 
     @app.command()
     def logs(

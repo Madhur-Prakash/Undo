@@ -115,7 +115,7 @@ Open a **new** terminal. Terminals that were already open still have the old `PA
 close and reopen VS Code. Then run:
 
 ```powershell
-undo --version            # e.g. undo 2.1.2
+undo --version            # e.g. undo 2.2.0
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
@@ -337,7 +337,7 @@ uv downloads Python 3.12 if the server does not have it. `undo` is installed int
 [releases page](https://github.com/Madhur-Prakash/Undo/releases)), without git:
 
 ```sh
-VERSION=2.1.2
+VERSION=2.2.0
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux

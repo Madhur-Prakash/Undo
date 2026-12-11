@@ -105,7 +105,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                 return ListTile(
                   leading: SizedBox(width: 72, child: Align(alignment: Alignment.centerLeft, child: OperationChip(v.operation))),
                   title: Text(v.name),
-                  subtitle: Text(v.absolutePath, overflow: TextOverflow.ellipsis),
+                  subtitle: Text(v.absolutePath),
                   trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                     Text(formatDateTime(v.timestamp)),
                     Text(
