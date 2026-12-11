@@ -1,8 +1,9 @@
 """Automatic-snapshot schedule form (Snapshots `s`, and the snapshots.* rows in Settings).
 
-Two steps, like the app: first *when* (off, hourly, daily, weekly, custom); then a second form
-with only what that choice needs (custom: the interval; daily: a time; weekly: a day and a
-time; and how many to keep). Off is saved straight away.
+Like the app: first *when* (off, hourly, daily, weekly, custom). Off and every hour are saved
+from there (the button says Save); daily, weekly and custom have a second step (the button says
+Next) with only what that choice needs: custom the interval, daily a time, weekly a day and a
+time, and how many to keep.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from collections.abc import Callable
 from typing import Any
 
 from textual.app import App
+from textual.widgets import Button, Select
 from undo_core.utils.errors import UndoError
 
 from undo_cli.tui.widgets.common import PromptModal
@@ -32,6 +34,9 @@ WEEKDAY_CHOICES = [
     ("Sunday", "sun"),
 ]
 _LABELS = dict((v, k) for k, v in SCHEDULE_CHOICES)
+# Choices with something more to set (an interval, a time, a day): the form has a second step.
+# Off and every hour are saved from the first step.
+NEEDS_DETAILS = ("daily", "weekly", "custom")
 _KEEP_LABEL = (
     "Keep per folder: the newest N automatic snapshots (1-1000); older automatic ones are "
     "deleted, yours never"
@@ -45,8 +50,8 @@ def open_schedule(app: App[Any], current: dict[str, Any], on_saved: Callable[[],
         if values is None:
             return
         schedule = values["schedule"]
-        if schedule == "off":
-            _save(app, {"schedule": "off"}, on_saved)
+        if schedule not in NEEDS_DETAILS:  # off, every hour: nothing more to ask
+            _save(app, {"schedule": schedule}, on_saved)
             return
         fields: list[tuple[str, str, str]] = []
         choices: dict[str, list[tuple[str, str]]] = {}
@@ -87,21 +92,27 @@ def open_schedule(app: App[Any], current: dict[str, Any], on_saved: Callable[[],
             details,
         )
 
+    start = str(current.get("schedule") or "off")
     app.push_screen(
-        PromptModal(
+        _WhenModal(
             "Automatic snapshots",
-            [
-                (
-                    "schedule",
-                    "When should Undo snapshot every tracked folder?",
-                    str(current.get("schedule") or "off"),
-                )
-            ],
-            "Next",
+            [("schedule", "When should Undo snapshot every tracked folder?", start)],
+            _button_label(start),
             choices={"schedule": SCHEDULE_CHOICES},
         ),
         chose,
     )
+
+
+def _button_label(schedule: str) -> str:
+    return "Next" if schedule in NEEDS_DETAILS else "Save"
+
+
+class _WhenModal(PromptModal):
+    """The first step: its button says Next when a second step follows, else Save."""
+
+    def on_select_changed(self, event: Select.Changed) -> None:
+        self.query_one("#ok", Button).label = _button_label(str(event.value))
 
 
 def _save(app: App[Any], changes: dict[str, Any], on_saved: Callable[[], object]) -> None:

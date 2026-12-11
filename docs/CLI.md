@@ -386,10 +386,11 @@ are added once on upgrade; a default you removed never comes back.
 * `c` create · `d` compare · `r` restore · `n` rename · `e` export as `.zip` · `x` delete
 * *Compare* (`d`): pick the other snapshot from a dropdown; it starts on the previous snapshot of
   the same folder
-* `s` automatic snapshots, in two steps: first *when* (off, every hour, every day, every week,
-  custom interval); then only what that choice needs: custom asks for the interval (`90m`, `6h`,
-  `2d`), daily for a time, weekly for a day and a time, and all of them for how many to keep.
-  *Off* is saved straight away. The line above the buttons shows the schedule and the next run.
+* `s` automatic snapshots: first *when* (off, every hour, every day, every week, custom
+  interval). *Off* and *Every hour* are saved right there (the button says *Save*). The others
+  say *Next* and ask only what they need: custom the interval (`90m`, `6h`, `2d`), daily a time,
+  weekly a day and a time, and how many to keep. The line above the buttons shows the schedule
+  and the next run. (To change *keep* for every hour: `snapshots.keep` in *Settings*.)
 * *Export* (`e`): type a folder (it starts on your Downloads folder) or a path ending in `.zip`;
   if the `.zip` exists, you are asked before it is replaced
 * The *Auto* column marks automatic snapshots (`snapshots.schedule`)

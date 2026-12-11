@@ -16,16 +16,17 @@ Bug fixes for automatic-snapshot settings.
   `undo snapshot schedule off`. The word *off* was read as "false" for every setting; it now
   means false only for on/off settings (`off`, `no`, `false` still turn those off).
 - **TUI: choosing a schedule now asks for its details**, like the app. *Snapshots* › `s`, or
-  `Enter` on any `snapshots.*` row in *Settings*, opens two steps: first *when*, then only what
-  that choice needs:
+  `Enter` on any `snapshots.*` row in *Settings*, first asks *when*. The button says *Save* when
+  there is nothing more to set, and *Next* when a second step follows with only what that
+  choice needs:
 
-| Choice | Second step asks for |
-|---|---|
-| Off | nothing: saved straight away |
-| Every hour | how many to keep |
-| Every day | a time (empty: 24 hours after the last one) and how many to keep |
-| Every week | a day, a time and how many to keep |
-| Custom interval | the interval (`90m`, `6h`, `2d`) and how many to keep |
+| Choice | Button | Second step asks for |
+|---|---|---|
+| Off | Save | (saved straight away) |
+| Every hour | Save | (saved straight away; *keep* stays as it is) |
+| Every day | Next | a time (empty: 24 hours after the last one) and how many to keep |
+| Every week | Next | a day, a time and how many to keep |
+| Custom interval | Next | the interval (`90m`, `6h`, `2d`) and how many to keep |
 
 - **Settings stay where you were after a change.**
   - App: saving no longer scrolls *Settings* back to the top.

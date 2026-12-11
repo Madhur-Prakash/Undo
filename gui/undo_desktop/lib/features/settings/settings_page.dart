@@ -883,8 +883,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                 'updates',
                 'check',
                 'Check for new versions',
-                help: 'Checks GitHub for the latest version of Undo and shows it on Overview and in '
-                    '`undo status`. Nothing about your files is sent.',
+                help: 'Checks GitHub for the latest version of Undo.',
               ),
               const SizedBox(height: 8),
               const _CheckUpdateButton(),
