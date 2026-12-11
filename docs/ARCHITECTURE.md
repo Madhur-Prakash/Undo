@@ -37,11 +37,12 @@ that keep data safe under concurrency.
 | `storage/` | `BlobStore`, compression, deduplication, verification, garbage collection |
 | `versioning/` | Capture, version bookkeeping, history, snapshots, retention, diff, forget |
 | `filesystem/` | Exclusions, scanner, reconciler, event processor, watchers |
-| `recovery/` | Safe restore, folder and snapshot restore, deleted files, merge, opened copies |
+| `recovery/` | Safe restore, folder and snapshot restore, deleted files, merge, opened copies, export to .zip |
 | `daemon/` | Process lock, health counters, scheduler, startup recovery and discovery (`lifecycle.py`), `DaemonManager` |
 | `api/` | FastAPI app factory, auth dependency, request schemas, routes |
 | `platform/` | Paths, permissions, autostart (systemd; Windows Run key) |
 | `service.py` | `UndoService`: the only API the outside world uses; returns models from `domain.py` |
+| `updates.py` | Update check: the newest release from GitHub's public API, compared with this version |
 | `context.py` | Composition root wiring one data directory's components |
 
 Inside the packages:
@@ -55,7 +56,8 @@ Inside the packages:
 * `recovery/`: restore safety primitives, file and tree restore, point-in-time and snapshot
   resolution, deleted files, `merge` (resolve a restore like a merge conflict), `opened`
   (temporary read-only copies for `undo open`, removed after an hour and when the daemon starts
-  or stops).
+  or stops), `export` (a snapshot or version written into a `.zip`: each file checked against
+  its hash, written to a temporary file and renamed into place when complete).
 
 ## Communication
 
@@ -132,6 +134,11 @@ It runs:
 | verify | `daemon.verify_interval_seconds` (0 = off) | full integrity verification |
 | maintenance | 30 s | restart dead observers, sync watches with roots, purge stale pins |
 | checkpoint | 10 min | WAL checkpoint (`TRUNCATE`), run outside any transaction |
+| snapshots | 5 min while `snapshots.schedule` is not `off` | take the automatic snapshots that are due (skipping folders with no changes), then prune to `snapshots.keep` |
+| update-check | 1 h while `updates.check` is on | ask GitHub for the newest release; a check from the last 6 hours is reused, so GitHub is asked at most every 6 hours |
+
+Due times are worked out from the stored data (the newest automatic snapshot, the time of the
+last update check), not from when the daemon started, so restarts do not delay or repeat them.
 
 
 ## Packaging

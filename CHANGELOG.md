@@ -62,6 +62,17 @@ cut off with "…" any more. Everything is in the app, `undo tui` and the `undo`
 - TUI: *Settings* uses a dropdown for settings with fixed values (`snapshots.schedule`,
   `daemon.log_level`, `ui.theme`) and for on/off settings.
 
+#### Documentation
+
+- [CLI reference](docs/CLI.md): `undo snapshot export`, `undo export`, `undo update-check`, the
+  `snapshot diff` picker, automatic snapshots, the new settings and TUI keys.
+- [Storage › Retention](docs/STORAGE.md#retention): how automatic snapshots are pruned.
+- [Troubleshooting › Snapshots, export and updates](docs/TROUBLESHOOTING.md#snapshots-export-and-updates):
+  no automatic snapshots, export errors, a failed update check.
+- [Architecture](docs/ARCHITECTURE.md): the `export` and `updates` modules, the `snapshots` and
+  `update-check` daemon jobs. [Local API](docs/API.md): the new endpoints. Recovery: export
+  snapshots to an offline disk.
+
 #### Local API
 
 - `POST /snapshots/{ref}/export`, `POST /versions/{id}/export`, `GET /updates?force=`.

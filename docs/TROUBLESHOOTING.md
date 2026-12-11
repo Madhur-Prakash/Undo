@@ -23,6 +23,7 @@ undo logs -n 200   # the daemon's log, pretty-printed
 * [Tracking](#tracking)
 * [Capturing changes](#capturing-changes)
 * [Restoring](#restoring)
+* [Snapshots, export and updates](#snapshots-export-and-updates)
 * [Storage and disk space](#storage-and-disk-space)
 * [Desktop app and API](#desktop-app-and-api)
 * [Building the installer](#building-the-installer)
@@ -440,6 +441,37 @@ undo open --clean
 * Copies are also deleted an hour after they were made (while the daemon runs), and all of them
   when the daemon starts or stops. They live in `<data dir>/opened/`.
 
+## Snapshots, export and updates
+
+### No automatic snapshots appear
+
+* **Cause:** `snapshots.schedule` is `off` (the default), the daemon is not running, or nothing
+  changed in the folder since its last automatic snapshot (it is then skipped on purpose).
+* **Fix:** check the setting and the daemon:
+
+```sh
+undo settings show snapshots      # schedule: hourly, daily or weekly
+undo status                       # daemon: running
+```
+
+* The daemon checks every 5 minutes, so the first one appears within about 5 minutes of turning
+  it on. Paused folders get none.
+
+### Export says *"already exists"* or *"is not a folder"*
+
+* **"already exists":** a `.zip` with that name is there. Choose another name, or replace it
+  (`--overwrite` in the CLI; the app and TUI ask you).
+* **"is not a folder":** `--to` must be an existing folder, or a full path ending in `.zip`.
+* **"outside Undo's data directory":** exports are never written into the data directory.
+
+### The update check says *"last check failed"* or *"not checked yet"*
+
+* **Cause:** GitHub could not be reached (offline, proxy, firewall), or GitHub refused the
+  request (it allows 60 an hour per address without signing in). Until the first check has run,
+  `undo status` shows nothing about updates.
+* **Fix:** try again with `undo update-check`. The last good answer is kept and shown meanwhile.
+  To turn the check off: `undo settings set updates.check false`.
+
 ## Storage and disk space
 
 ### *stored* is larger than *original* in `undo status`
@@ -465,6 +497,8 @@ undo settings set retention.keep_days 30
 undo storage gc --retention
 ```
 
+* **Automatic snapshots** keep the data they reference. With `snapshots.schedule` on, lower
+  `snapshots.keep` to keep fewer of them.
 * **Or** cap the total size:
 
 ```sh

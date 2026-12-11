@@ -259,11 +259,11 @@ They are deleted completely, folder and file:
 | `versions` | every version: operation, content hash, size, time, previous version |
 | `blobs` | `hash`, sizes, compression, `storage_kind`, `storage_path`, `status` (ok/missing/corrupt), `verified_at` |
 | `chunks`, `blob_chunks` | chunk objects and per-blob manifests |
-| `snapshots`, `snapshot_entries` | named snapshots and the version of every file they captured |
+| `snapshots`, `snapshot_entries` | named snapshots (`automatic` marks those taken on `snapshots.schedule`) and the version of every file they captured |
 | `exclusions` | user patterns (global or per root) |
 | `skip_records` | why a path was not captured (excluded, too_large, permission_denied, …) |
 | `blob_pins` | cross-process protection of blobs used by an in-flight restore |
-| `meta_kv` | last GC / verify / retention times |
+| `meta_kv` | last GC / verify / retention times; the last update check (`update_check`) |
 | `schema_migrations` | applied migrations |
 
 * Foreign keys are enforced.
@@ -281,6 +281,12 @@ Configured in `retention.*`; applied by the daemon every `retention.interval_sec
 * the latest version of every file,
 * the latest content of deleted files,
 * every version referenced by a snapshot.
+
+Retention never deletes snapshots. Automatic snapshots (`snapshots.schedule`) are pruned
+separately: each folder keeps its newest `snapshots.keep` automatic snapshots (default 7), and
+the daemon deletes older ones after taking a new one. Snapshots you create yourself are never
+deleted automatically. Data that only a deleted snapshot used becomes free for garbage
+collection.
 
 **Everything else:**
 
