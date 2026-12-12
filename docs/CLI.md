@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⌨️ CLI reference
+# CLI reference
 
 **Every `undo` command, option, setting and terminal-dashboard key.**
 
@@ -124,7 +124,7 @@ undo [--data-dir DIR] [--local] COMMAND ...
 | Resume | play icon | `e` | `undo resume PATH` |
 | Delete history (all, or older than a date) | broom icon | `f` | `undo forget PATH` |
 | Skipped files, and why | block icon (all folders: *Skipped files* card) | `k` | `undo skipped [--root PATH]` |
-| Remove from Undo | ⊖ icon | `X` | `undo deinit PATH` |
+| Remove from Undo | remove icon (circle with a minus) | `X` | `undo deinit PATH` |
 
 ```sh
 undo pause ~/projects/site

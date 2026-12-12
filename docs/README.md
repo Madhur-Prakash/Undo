@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-server%20%7C%20desktop-FCC624?logo=linux&logoColor=black)
 ![Interfaces](https://img.shields.io/badge/use%20it%20from-app%20%C2%B7%20TUI%20%C2%B7%20CLI-6A5ACD)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2E7D32)](../LICENSE)
+[![licence MIT](https://img.shields.io/badge/licence-MIT-2E7D32)](../LICENSE)
 
 **Docs home** · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
@@ -22,25 +22,25 @@
 
 | I want to… | Read |
 |---|---|
-| ⬇️ Install Undo | [Installation](INSTALLATION.md) |
-| 📁 Choose what to track | [Installation › Choosing what to track](INSTALLATION.md#choosing-what-to-track) |
-| ♻️ Get a file back | [Recovery](RECOVERY.md) |
-| 🔀 Resolve a conflict | [Recovery › Comparing and resolving](RECOVERY.md#comparing-and-resolving-conflicts) |
-| 🎞️ Open an old version in its app (video, photo, PDF) | [Storage › Opened copies](STORAGE.md#opened-copies) |
-| 📸 Take snapshots automatically | [CLI › Snapshots](CLI.md#snapshots) |
-| 🗜️ Export a snapshot or version as a `.zip` | [CLI › Snapshots](CLI.md#snapshots), [CLI › History](CLI.md#history) |
-| ⌨️ Look up a command or setting | [CLI reference](CLI.md) |
-| 🩺 Fix a problem | [Troubleshooting](TROUBLESHOOTING.md) |
-| 🚀 Check that Undo starts automatically | [Windows](INSTALLATION.md#starting-at-sign-in) · [Linux](INSTALLATION.md#5-start-the-daemon-and-keep-it-running) |
-| 🔄 Update Undo | [Windows](INSTALLATION.md#updating) · [Linux server](INSTALLATION.md#updating-1) |
-| 🚚 Move the data directory | [Storage › Moving the data directory](STORAGE.md#moving-the-data-directory) |
-| 🏷️ Know how renames and moves are kept | [Recovery › Renames and moves](RECOVERY.md#renames-and-moves) |
-| 🖼️ Track photos and videos | [Storage › Photos, videos and other large files](STORAGE.md#photos-videos-and-other-large-files) |
-| 🔌 Script against the daemon | [Local API](API.md) |
-| 🏗️ See how it works inside | [Architecture](ARCHITECTURE.md) · [Storage](STORAGE.md) |
-| 🛠️ Work on the code | [Development](DEVELOPMENT.md) |
-| 🐞 Report a bug or open a pull request | [Contributing](../CONTRIBUTING.md) |
-| 🔒 Report a security problem | [Security policy](../SECURITY.md) |
+| Install Undo | [Installation](INSTALLATION.md) |
+| Choose what to track | [Installation › Choosing what to track](INSTALLATION.md#choosing-what-to-track) |
+| Get a file back | [Recovery](RECOVERY.md) |
+| Resolve a conflict | [Recovery › Comparing and resolving](RECOVERY.md#comparing-and-resolving-conflicts) |
+| Open an old version in its app (video, photo, PDF) | [Storage › Opened copies](STORAGE.md#opened-copies) |
+| Take snapshots automatically | [CLI › Snapshots](CLI.md#snapshots) |
+| Export a snapshot or version as a `.zip` | [CLI › Snapshots](CLI.md#snapshots), [CLI › History](CLI.md#history) |
+| Look up a command or setting | [CLI reference](CLI.md) |
+| Fix a problem | [Troubleshooting](TROUBLESHOOTING.md) |
+| Check that Undo starts automatically | [Windows](INSTALLATION.md#starting-at-sign-in) · [Linux](INSTALLATION.md#5-start-the-daemon-and-keep-it-running) |
+| Update Undo | [Windows](INSTALLATION.md#updating) · [Linux server](INSTALLATION.md#updating-1) |
+| Move the data directory | [Storage › Moving the data directory](STORAGE.md#moving-the-data-directory) |
+| Know how renames and moves are kept | [Recovery › Renames and moves](RECOVERY.md#renames-and-moves) |
+| Track photos and videos | [Storage › Photos, videos and other large files](STORAGE.md#photos-videos-and-other-large-files) |
+| Script against the daemon | [Local API](API.md) |
+| See how it works inside | [Architecture](ARCHITECTURE.md) · [Storage](STORAGE.md) |
+| Work on the code | [Development](DEVELOPMENT.md) |
+| Report a bug or open a pull request | [Contributing](../CONTRIBUTING.md) |
+| Report a security problem | [Security policy](../SECURITY.md) |
 
 ## All documents
 
@@ -71,16 +71,16 @@ Read them in this order, or jump straight to what you need. Every page links to 
 
 ## Undo in one minute
 
-* 🛰️ **The daemon** (`undo-daemon`) runs in the background:
+* **The daemon** (`undo-daemon`) runs in the background:
   * watches your tracked folders;
   * saves a version of every file when it changes;
   * takes [automatic snapshots](CLI.md#snapshots) if you turn them on;
   * serves a [local API](API.md) on `127.0.0.1`.
-* 🧭 **Three ways to use it**, all talking to that daemon:
+* **Three ways to use it**, all talking to that daemon:
   * the **desktop app** ([screens](../gui/undo_desktop/README.md));
   * the **`undo` command** ([reference](CLI.md));
   * the **terminal dashboard**, `undo tui` ([keys](CLI.md#terminal-ui)).
-* 🗄️ **The data directory** holds everything Undo stores ([details](STORAGE.md)):
+* **The data directory** holds everything Undo stores ([details](STORAGE.md)):
   * Windows: `%LOCALAPPDATA%\Undo`;
   * Linux: `~/.local/share/undo`;
   * the database, the compressed file contents, the settings and the API token.

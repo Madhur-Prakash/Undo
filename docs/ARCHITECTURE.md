@@ -1,15 +1,17 @@
 <div align="center">
 
-# 🏗️ Architecture
+# Architecture
 
 **How Undo is put together: the components, how the clients talk to the daemon, and the rules that keep data safe under concurrency.**
 
 [![Latest release](https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80)](https://github.com/Madhur-Prakash/Undo/releases/latest)
-![Python](https://img.shields.io/badge/backend-Python%203.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/metadata-SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
-![Flutter](https://img.shields.io/badge/app-Flutter-02569B?logo=flutter&logoColor=white)
-![Textual](https://img.shields.io/badge/TUI-Textual-6A5ACD)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI 0.165](https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white)
+![SQLAlchemy 2.1](https://img.shields.io/badge/SQLAlchemy-2.1-D71F00?logo=sqlalchemy&logoColor=white)
+![Pydantic 2.14](https://img.shields.io/badge/Pydantic-2.14-E92063?logo=pydantic&logoColor=white)
+![SQLite WAL](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)
+![Textual 8.2](https://img.shields.io/badge/Textual-8.2-5A4FCF)
+![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
 ![For](https://img.shields.io/badge/for-developers-B8860B)
 
 [Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · **Architecture** · [Develop](DEVELOPMENT.md)
@@ -18,8 +20,8 @@
 
 ---
 
-* 🧠 **One source of truth:** the Python backend (`backend/src/undo_core`).
-* 🧭 **Three clients with no business logic:**
+* **One source of truth:** the Python backend (`backend/src/undo_core`).
+* **Three clients with no business logic:**
   * the CLI (`cli/undo_cli`);
   * the Textual TUI (`cli/undo_cli/tui`);
   * the Flutter desktop app (`gui/undo_desktop`).

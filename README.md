@@ -8,34 +8,49 @@
 Every version of every file in the folders you choose, kept automatically.</p>
 
 <p>
-  <a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80&style=flat-square"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/Madhur-Prakash/Undo?style=flat-square"></a>
-  <a href="https://github.com/Madhur-Prakash/Undo/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Madhur-Prakash/Undo?style=flat-square"></a>
-  <a href="https://github.com/Madhur-Prakash/Undo/issues"><img alt="Issues" src="https://img.shields.io/github/issues/Madhur-Prakash/Undo?style=flat-square"></a>
-  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-systemd-FCC624?style=flat-square&logo=linux&logoColor=black">
+  <a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80"></a>
+  <a href="LICENSE"><img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-2E7D32"></a>
+  <img alt="platform Windows 10 | 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <img alt="platform Linux · systemd" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20systemd-E95420?logo=linux&logoColor=white">
+  <img alt="storage local-first" src="https://img.shields.io/badge/storage-local--first-6A5ACD">
+  <img alt="API loopback + token" src="https://img.shields.io/badge/API-loopback%20%2B%20token-555555">
+  <img alt="interfaces app · TUI · CLI" src="https://img.shields.io/badge/interfaces-app%20%C2%B7%20TUI%20%C2%B7%20CLI-8250DF">
 </p>
 
 <p>
-  <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-desktop-02569B?style=flat-square&logo=flutter&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-local%20API-009688?style=flat-square&logo=fastapi&logoColor=white">
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white">
-  <img alt="Textual" src="https://img.shields.io/badge/Textual-TUI-5A4FCF?style=flat-square">
-  <img alt="uv" src="https://img.shields.io/badge/built%20with-uv-DE5FE9?style=flat-square&logo=uv&logoColor=white">
-  <img alt="Code style: ruff" src="https://img.shields.io/badge/code%20style-ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black">
-  <img alt="Type checked: mypy" src="https://img.shields.io/badge/types-mypy-2A6DB2?style=flat-square">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI 0.165" src="https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white">
+  <img alt="SQLAlchemy 2.1" src="https://img.shields.io/badge/SQLAlchemy-2.1-D71F00?logo=sqlalchemy&logoColor=white">
+  <img alt="Pydantic 2.14" src="https://img.shields.io/badge/Pydantic-2.14-E92063?logo=pydantic&logoColor=white">
+  <img alt="SQLite WAL" src="https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white">
+  <img alt="BLAKE3 hashing" src="https://img.shields.io/badge/BLAKE3-hashing-8B4513">
+  <img alt="Zstandard compression" src="https://img.shields.io/badge/Zstandard-compression-8B4513">
+  <img alt="Textual 8.2" src="https://img.shields.io/badge/Textual-8.2-5A4FCF">
+  <img alt="Rich 15" src="https://img.shields.io/badge/Rich-15-FAD000">
+  <img alt="Typer 0.29" src="https://img.shields.io/badge/Typer-0.29-000000?logo=typer&logoColor=white">
+  <img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white">
+  <img alt="Riverpod 3.5" src="https://img.shields.io/badge/Riverpod-3.5-00B8D4">
+  <img alt="Dio 5.11" src="https://img.shields.io/badge/Dio-5.11-0175C2?logo=dart&logoColor=white">
 </p>
 
 <p>
-  <a href="docs/INSTALLATION.md">⬇️ Install</a> &middot;
-  <a href="#quick-start">🚀 Quick start</a> &middot;
-  <a href="docs/RECOVERY.md">♻️ Recover</a> &middot;
-  <a href="docs/CLI.md">⌨️ CLI</a> &middot;
-  <a href="gui/undo_desktop/README.md">🖥️ Desktop app</a> &middot;
-  <a href="docs/README.md">📚 Docs</a> &middot;
-  <a href="CHANGELOG.md">📝 Changelog</a> &middot;
-  <a href="https://github.com/Madhur-Prakash/Undo/issues">🐞 Report an issue</a>
+  <img alt="uv 0.12" src="https://img.shields.io/badge/uv-0.12-DE5FE9?logo=uv&logoColor=white">
+  <img alt="ruff 0.17" src="https://img.shields.io/badge/ruff-0.17-D7FF64?logo=ruff&logoColor=black">
+  <img alt="mypy 2.4" src="https://img.shields.io/badge/mypy-2.4-2A6DB2">
+  <img alt="pytest 9.2" src="https://img.shields.io/badge/pytest-9.2-0A9EDC?logo=pytest&logoColor=white">
+  <img alt="Inno Setup 7" src="https://img.shields.io/badge/Inno%20Setup-7-264DE4">
+  <img alt="PyInstaller Windows build" src="https://img.shields.io/badge/PyInstaller-Windows%20build-4B8BBE">
+</p>
+
+<p>
+  <a href="docs/INSTALLATION.md">Install</a> &middot;
+  <a href="#quick-start">Quick start</a> &middot;
+  <a href="docs/RECOVERY.md">Recover</a> &middot;
+  <a href="docs/CLI.md">CLI</a> &middot;
+  <a href="gui/undo_desktop/README.md">Desktop app</a> &middot;
+  <a href="docs/README.md">Docs</a> &middot;
+  <a href="CHANGELOG.md">Changelog</a> &middot;
+  <a href="https://github.com/Madhur-Prakash/Undo/issues">Report an issue</a>
 </p>
 
 </div>
@@ -46,9 +61,9 @@ https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
 
 **Undo** watches the folders you choose and keeps every version of every file, automatically: no commits, no staging. Think of Git, but for ordinary files, running quietly in the background.
 
-* ♻️ Recover a file you overwrote.
-* 🗑️ Bring back a file you deleted.
-* ⏪ Put a whole folder back the way it was last Tuesday.
+* Recover a file you overwrote.
+* Bring back a file you deleted.
+* Put a whole folder back the way it was last Tuesday.
 
 > [!WARNING]
 > **Undo is not a backup.** It keeps history on the *same machine*. Disk failure, theft or ransomware that reaches the Undo data directory destroys the history too. Keep an independent backup as well. See [Limitations](#limitations).
@@ -61,31 +76,31 @@ https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
 
 ## Features
 
-| | Feature | What it does |
-|---|---|---|
-| 🛰️ | **Automatic versioning** | A background daemon captures every content change (inotify / ReadDirectoryChangesW, with a polling fallback). |
-| 🔁 | **Never miss a change** | Tracked folders are rescanned periodically and at startup, catching anything missed while the daemon was stopped. |
-| 🛡️ | **Safe capture** | Debouncing, stability checks, change-during-capture detection, bounded retries; multi-GB files are streamed, never loaded into RAM. |
-| 🧬 | **Content-addressed storage** | BLAKE3-256 hashes, Zstandard compression, whole-file and optional chunk deduplication ([how](docs/STORAGE.md)). |
-| ✅ | **Integrity first** | Every stored object is verified after writing and on every restore; atomic publishing, crash recovery, safe garbage collection. |
-| ♻️ | **Recovery** | Latest version, a specific version, a point in time, the version before a change; deleted files; whole folders. Dry runs everywhere ([guide](docs/RECOVERY.md)). |
-| 🔒 | **Safe restore** | Never overwrites silently: overwriting needs an explicit flag, and the content being replaced is versioned first. |
-| 🎞️ | **Open any old version** | In its own app (video, image, PDF) without restoring it: a temporary read-only copy, deleted after an hour. |
-| 🏷️ | **Renames and moves** | Keep their history. Search by current *or former* path. |
-| 📸 | **Snapshots** | Named checkpoints of a whole folder; compare and restore them. Take them automatically every hour, day (at a set time), week (on a set day) or a custom interval, keeping the last N. |
-| 🗜️ | **Export as .zip** | A whole snapshot or one version of a file, every file checked against its hash. |
-| 🔔 | **Update check** | The app, the TUI and `undo status` say when a newer Undo is out. Nothing about your files is sent; `updates.check` turns it off. |
-| 🧹 | **Retention** | Keep everything, the last N versions, N days, daily/weekly thinning, or a storage quota. Snapshots and the last content of deleted files are always protected. |
-| ✂️ | **Remove history on purpose** | A file's or folder's whole history, versions older than a date, or single versions; always previewed first. |
-| 🧭 | **Three interfaces, one backend** | `undo` CLI (Rich), `undo tui` (Textual) and a Flutter desktop app, all on the same authenticated local API. |
+| Feature | What it does |
+|---|---|
+| **Automatic versioning** | A background daemon captures every content change (inotify / ReadDirectoryChangesW, with a polling fallback). |
+| **Never miss a change** | Tracked folders are rescanned periodically and at startup, catching anything missed while the daemon was stopped. |
+| **Safe capture** | Debouncing, stability checks, change-during-capture detection, bounded retries; multi-GB files are streamed, never loaded into RAM. |
+| **Content-addressed storage** | BLAKE3-256 hashes, Zstandard compression, whole-file and optional chunk deduplication ([how](docs/STORAGE.md)). |
+| **Integrity first** | Every stored object is verified after writing and on every restore; atomic publishing, crash recovery, safe garbage collection. |
+| **Recovery** | Latest version, a specific version, a point in time, the version before a change; deleted files; whole folders. Dry runs everywhere ([guide](docs/RECOVERY.md)). |
+| **Safe restore** | Never overwrites silently: overwriting needs an explicit flag, and the content being replaced is versioned first. |
+| **Open any old version** | In its own app (video, image, PDF) without restoring it: a temporary read-only copy, deleted after an hour. |
+| **Renames and moves** | Keep their history. Search by current *or former* path. |
+| **Snapshots** | Named checkpoints of a whole folder; compare and restore them. Take them automatically every hour, day (at a set time), week (on a set day) or a custom interval, keeping the last N. |
+| **Export as .zip** | A whole snapshot or one version of a file, every file checked against its hash. |
+| **Update check** | The app, the TUI and `undo status` say when a newer Undo is out. Nothing about your files is sent; `updates.check` turns it off. |
+| **Retention** | Keep everything, the last N versions, N days, daily/weekly thinning, or a storage quota. Snapshots and the last content of deleted files are always protected. |
+| **Remove history on purpose** | A file's or folder's whole history, versions older than a date, or single versions; always previewed first. |
+| **Three interfaces, one backend** | `undo` CLI (Rich), `undo tui` (Textual) and a Flutter desktop app, all on the same authenticated local API. |
 
 **Supported platforms**
 
 | Platform | Monitoring | Autostart | Interface |
 |---|---|---|---|
-| 🪟 Windows 10/11 | ReadDirectoryChangesW (polling fallback) | at sign-in, no admin needed, or a Windows service (pywin32) | app · CLI · TUI |
-| 🐧 Ubuntu / mainstream Linux | inotify (polling fallback) | systemd user or system unit | app (GTK) · CLI · TUI |
-| 🖧 Headless Linux servers | inotify / polling | systemd | CLI · TUI over SSH |
+| Windows 10/11 | ReadDirectoryChangesW (polling fallback) | at sign-in, no admin needed, or a Windows service (pywin32) | app · CLI · TUI |
+| Ubuntu / mainstream Linux | inotify (polling fallback) | systemd user or system unit | app (GTK) · CLI · TUI |
+| Headless Linux servers | inotify / polling | systemd | CLI · TUI over SSH |
 
 The Windows installer bundles everything. On Linux and from source, Undo needs Python 3.12+, which uv installs for you.
 
@@ -93,13 +108,13 @@ The Windows installer bundles everything. On Linux and from source, Undo needs P
 
 Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/releases/latest)**. Step by step, with a check after every step: **[docs/INSTALLATION.md](docs/INSTALLATION.md)**.
 
-### 🪟 Windows 10/11
+### Windows 10/11
 
 * Download `Undo-Setup-<version>.exe` and run it.
 * No admin rights or Python needed.
 * It installs the desktop app, the `undo` command and the background service, and can start the service at sign-in.
 
-### 🐧 Linux server
+### Linux server
 
 ```sh
 VERSION=2.2.2
@@ -123,7 +138,7 @@ sudo loginctl enable-linger "$USER"
 > [!TIP]
 > On a server, use `undo tui` over SSH. To start at boot without linger, use the [system service](docs/INSTALLATION.md#option-a-system-service).
 
-### 🖥️ Linux desktop
+### Linux desktop
 
 * Build the release archive on Linux with Flutter installed:
 
@@ -134,7 +149,7 @@ sudo loginctl enable-linger "$USER"
 * Unpack it and run `./installer/install.sh`. It adds the app to your menu and installs the service.
 * Not yet tested.
 
-### 🛠️ From source
+### From source
 
 Development checkout (needs [uv](https://docs.astral.sh/uv/)):
 
@@ -279,18 +294,18 @@ Start at the **[documentation index](docs/README.md)**: it says where to look fo
 
 | Document | About |
 |---|---|
-| ⬇️ [Installation](docs/INSTALLATION.md) | Installing, updating, removing |
-| ♻️ [Recovery](docs/RECOVERY.md) | Getting files back; resolving conflicts |
-| ⌨️ [CLI reference](docs/CLI.md) | Every command, option, setting and TUI key |
-| 💾 [Storage](docs/STORAGE.md) | How file contents are stored and kept |
-| 🩺 [Troubleshooting](docs/TROUBLESHOOTING.md) | Problems and fixes |
-| 🔌 [Local API](docs/API.md) | The daemon's HTTP API |
-| 🏗️ [Architecture](docs/ARCHITECTURE.md) | How the parts fit together |
-| 🛠️ [Development](docs/DEVELOPMENT.md) | Working on the code, releasing |
-| 🖥️ [Desktop app](gui/undo_desktop/README.md) | The app's screens and code |
-| 🤝 [Contributing](CONTRIBUTING.md) | Bugs, ideas, pull requests |
-| 🔒 [Security](SECURITY.md) | Reporting a vulnerability |
-| 📝 [Changelog](CHANGELOG.md) | Changes in each version |
+| [Installation](docs/INSTALLATION.md) | Installing, updating, removing |
+| [Recovery](docs/RECOVERY.md) | Getting files back; resolving conflicts |
+| [CLI reference](docs/CLI.md) | Every command, option, setting and TUI key |
+| [Storage](docs/STORAGE.md) | How file contents are stored and kept |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Problems and fixes |
+| [Local API](docs/API.md) | The daemon's HTTP API |
+| [Architecture](docs/ARCHITECTURE.md) | How the parts fit together |
+| [Development](docs/DEVELOPMENT.md) | Working on the code, releasing |
+| [Desktop app](gui/undo_desktop/README.md) | The app's screens and code |
+| [Contributing](CONTRIBUTING.md) | Bugs, ideas, pull requests |
+| [Security](SECURITY.md) | Reporting a vulnerability |
+| [Changelog](CHANGELOG.md) | Changes in each version |
 
 ## Development
 

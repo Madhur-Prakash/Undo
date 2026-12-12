@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔌 Local API (v1)
+# Local API (v1)
 
 **The JSON API the daemon serves for the CLI, the dashboard and the app. Use it from your own scripts on the same machine.**
 

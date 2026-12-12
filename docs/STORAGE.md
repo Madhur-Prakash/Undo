@@ -1,12 +1,12 @@
 <div align="center">
 
-# 💾 Storage
+# Storage
 
 **What is inside the data directory, and how file contents are stored, deduplicated, kept and verified.**
 
 [![Latest release](https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80)](https://github.com/Madhur-Prakash/Undo/releases/latest)
-![Hash](https://img.shields.io/badge/hash-BLAKE3--256-8B4513)
-![Compression](https://img.shields.io/badge/compression-Zstandard-8B4513)
+![BLAKE3-256](https://img.shields.io/badge/hash-BLAKE3--256-8B4513)
+![Zstandard](https://img.shields.io/badge/compression-Zstandard-8B4513)
 ![Database](https://img.shields.io/badge/metadata-SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
 ![For](https://img.shields.io/badge/for-users%20%C2%B7%20the%20curious-2E7D32)
 
@@ -145,14 +145,14 @@ undo --data-dir D:\UndoData status
 
 ## Photos, videos and other large files
 
-| | |
+| | What it means |
 |---|---|
-| ✅ **Tracked like any file** | every change is a new version you can restore |
-| 📦 **Not compressed** | images, audio, video and archives are already compressed, so they are stored as they are ([Compression](#compression)) |
-| ⚠️ **Every edit is a full copy** | re-saving a 2 GB video three times stores about 6 GB; limit it with [retention](#retention), or exclude the folder |
-| ♻️ **Duplicates are free** | the same file in ten folders is stored once |
-| ⏳ **Half-written files** | an export or copy still running is captured once its size and modification time stop changing |
-| 📏 **Size limit** | files over 4 GiB are skipped (`too_large` in `undo skipped`) |
+| **Tracked like any file** | every change is a new version you can restore |
+| **Not compressed** | images, audio, video and archives are already compressed, so they are stored as they are ([Compression](#compression)) |
+| **Every edit is a full copy** | re-saving a 2 GB video three times stores about 6 GB; limit it with [retention](#retention), or exclude the folder |
+| **Duplicates are free** | the same file in ten folders is stored once |
+| **Half-written files** | an export or copy still running is captured once its size and modification time stop changing |
+| **Size limit** | files over 4 GiB are skipped (`too_large` in `undo skipped`) |
 
 Raise the size limit:
 
@@ -240,7 +240,7 @@ Besides retention, history can be removed by hand. Your files are never touched,
 | A file's older versions | `undo forget FILE --before 30d` | file history › **Delete history** › *Only versions older than* | file history › `f`, enter `30d` |
 | A folder's (or subfolder's) history | `undo forget FOLDER [--before 30d]` | *Overview* › folder › **Delete history** (bin icon) › *Choose subfolder* | *Roots* › `f`, edit the folder path |
 | Single versions | `undo delete-versions ID...` | file history › bin icon on the version | file history › `x` |
-| A whole tracked folder, and stop tracking it | `undo deinit FOLDER` | *Overview* › folder › ⊖ | *Roots* › `X` |
+| A whole tracked folder, and stop tracking it | `undo deinit FOLDER` | *Overview* › folder › remove icon | *Roots* › `X` |
 | Old versions by the retention policy, now | `undo storage gc --retention` | *Storage* › **Apply retention now** | *Storage* › **Apply retention** |
 
 * `--before` always keeps each file's latest version, so every file stays restorable.

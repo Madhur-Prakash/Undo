@@ -1,6 +1,6 @@
 <div align="center">
 
-# ♻️ Recovery
+# Recovery
 
 **Getting files back, and exactly what Undo promises when it writes them.**
 
@@ -118,7 +118,7 @@ Puts every file in a folder back the way it was at a point in time. No snapshot 
 * Files created later are left alone, and **nothing is deleted**.
 * Files that changed since then are only replaced with *overwrite*; their current content is saved as a version first, so the rollback itself can be undone.
 
-**In the app:** *Overview › Tracked folders* › the **Roll back** button (<kbd>⟲</kbd>) on a folder. Then:
+**In the app:** *Overview › Tracked folders* › the **Roll back** button on a folder. Then:
 
 1. keep the whole folder or choose a subfolder;
 2. pick a time (15 minutes ago … 1 week ago, or an exact date and time);

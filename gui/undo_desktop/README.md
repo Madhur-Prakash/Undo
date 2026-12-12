@@ -2,15 +2,18 @@
 
 <img src="assets/undo.png" alt="Undo logo" width="80" height="80">
 
-# 🖥️ Undo desktop app
+# Undo desktop app
 
 **Browse, compare and restore the version history of your tracked folders.**
 
 [![Latest release](https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80)](https://github.com/Madhur-Prakash/Undo/releases/latest)
-![Flutter](https://img.shields.io/badge/Flutter-Material%203-02569B?logo=flutter&logoColor=white)
-![Riverpod](https://img.shields.io/badge/state-Riverpod-00B8D4)
+![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
+![Material 3](https://img.shields.io/badge/design-Material%203-757575?logo=materialdesign&logoColor=white)
+![Riverpod 3.5](https://img.shields.io/badge/Riverpod-3.5-00B8D4)
+![GoRouter 18.1](https://img.shields.io/badge/GoRouter-18.1-0175C2?logo=dart&logoColor=white)
+![Dio 5.11](https://img.shields.io/badge/Dio-5.11-0175C2?logo=dart&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-GTK-FCC624?logo=linux&logoColor=black)
+![Linux GTK](https://img.shields.io/badge/Linux-GTK-E95420?logo=linux&logoColor=white)
 ![Plugins](https://img.shields.io/badge/Flutter%20plugins-none-555)
 
 [Undo](../../README.md) · [Docs home](../../docs/README.md) · [Install](../../docs/INSTALLATION.md) · [Recover](../../docs/RECOVERY.md) · [Develop](../../docs/DEVELOPMENT.md) · [Troubleshoot](../../docs/TROUBLESHOOTING.md#desktop-app-and-api)
@@ -33,12 +36,12 @@
 
 | Screen | What you can do |
 |---|---|
-| 🏠 **Overview** | Daemon status, tracked folders, storage, recent activity, saved merges; a banner with *Download* when a newer Undo is out |
-| 📄 **Files** | Find a file and open its history |
-| 🕘 **History** | Recent changes in all tracked folders |
-| 📸 **Snapshots** | Create, compare (tick two, or pick them in *Compare*), restore, export as .zip, rename and delete named snapshots of a folder; automatic ones carry an *auto* badge |
-| 💾 **Storage** | Usage, verify, retention, garbage collection, health checks (`undo doctor`), delete opened copies |
-| ⚙️ **Settings** | Every setting the CLI can change, including *Automatic snapshots* (every hour, day at a time, week on a day, or a custom interval; how many to keep; the next run) and *Updates* (check on/off, *Check now*) |
+| **Overview** | Daemon status, tracked folders, storage, recent activity, saved merges; a banner with *Download* when a newer Undo is out |
+| **Files** | Find a file and open its history |
+| **History** | Recent changes in all tracked folders |
+| **Snapshots** | Create, compare (tick two, or pick them in *Compare*), restore, export as .zip, rename and delete named snapshots of a folder; automatic ones carry an *auto* badge |
+| **Storage** | Usage, verify, retention, garbage collection, health checks (`undo doctor`), delete opened copies |
+| **Settings** | Every setting the CLI can change, including *Automatic snapshots* (every hour, day at a time, week on a day, or a custom interval; how many to keep; the next run) and *Updates* (check on/off, *Check now*) |
 
 **On a tracked folder** (*Overview*):
 

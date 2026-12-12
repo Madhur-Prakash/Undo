@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤝 Contributing to Undo
+# Contributing to Undo
 
 **Thanks for helping. Bug reports, fixes, documentation and new features are all welcome.**
 
@@ -110,14 +110,14 @@ These protect people's files and history. A pull request that breaks one will no
 
 | Rule | What it means |
 |---|---|
-| 🔒 **Never overwrite a user's file silently** | Replacing a file needs an explicit overwrite, and the current content is saved as a version first. |
-| ✅ **Never write unverified data** | Stored content is checked against its hash before it is published and again before it is restored. |
-| 💥 **Crash-safe writes** | Data goes to staging, is synced and verified, and is published atomically before the database transaction commits. |
-| 🧠 **One source of truth** | All logic lives in `backend/src/undo_core`, behind `UndoService`. The CLI, the TUI and the app only call its operations (directly or through the local API). |
-| ⏱️ **Short write transactions** | Hashing and compression happen before the `BEGIN IMMEDIATE` transaction that records the result. |
-| 🏠 **The API stays local** | It binds to loopback, and every route except `/ping` needs the token. |
-| 🧭 **Same feature everywhere** | A user-facing feature works in the app, the CLI and the TUI, or the pull request says why not. |
-| 🐍 **Typed Python** | Python 3.12+, type-annotated, checked with mypy, formatted and linted with ruff. |
+| **Never overwrite a user's file silently** | Replacing a file needs an explicit overwrite, and the current content is saved as a version first. |
+| **Never write unverified data** | Stored content is checked against its hash before it is published and again before it is restored. |
+| **Crash-safe writes** | Data goes to staging, is synced and verified, and is published atomically before the database transaction commits. |
+| **One source of truth** | All logic lives in `backend/src/undo_core`, behind `UndoService`. The CLI, the TUI and the app only call its operations (directly or through the local API). |
+| **Short write transactions** | Hashing and compression happen before the `BEGIN IMMEDIATE` transaction that records the result. |
+| **The API stays local** | It binds to loopback, and every route except `/ping` needs the token. |
+| **Same feature everywhere** | A user-facing feature works in the app, the CLI and the TUI, or the pull request says why not. |
+| **Typed Python** | Python 3.12+, type-annotated, checked with mypy, formatted and linted with ruff. |
 
 Background: [Architecture](docs/ARCHITECTURE.md) · [Storage](docs/STORAGE.md) · [Recovery › Restore guarantees](docs/RECOVERY.md#restore-guarantees).
 

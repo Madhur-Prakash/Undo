@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🩺 Troubleshooting
+# Troubleshooting
 
 **Each problem below has its cause and a fix you can copy and run.**
 

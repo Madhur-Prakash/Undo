@@ -1,15 +1,17 @@
 <div align="center">
 
-# 🛠️ Development
+# Development
 
 **Set up a checkout, run each part, check your changes, try them on a real install, and release.**
 
 [![Latest release](https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80)](https://github.com/Madhur-Prakash/Undo/releases/latest)
-![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=uv&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B?logo=flutter&logoColor=white)
-![Lint](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
-![Types](https://img.shields.io/badge/types-mypy-2A6DB2)
+![uv 0.12](https://img.shields.io/badge/uv-0.12-DE5FE9?logo=uv&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
+![ruff 0.17](https://img.shields.io/badge/ruff-0.17-D7FF64?logo=ruff&logoColor=black)
+![mypy 2.4](https://img.shields.io/badge/mypy-2.4-2A6DB2)
+![pytest 9.2](https://img.shields.io/badge/pytest-9.2-0A9EDC?logo=pytest&logoColor=white)
+![Inno Setup 7](https://img.shields.io/badge/Inno%20Setup-7-264DE4)
 ![For](https://img.shields.io/badge/for-contributors-B8860B)
 
 [Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · **Develop**

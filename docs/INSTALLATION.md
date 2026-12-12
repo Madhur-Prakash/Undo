@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⬇️ Installation
+# Installation
 
 **Install Undo on Windows, a Linux server or a Linux desktop, with a check after every step.**
 
@@ -19,10 +19,10 @@
 
 | Machine | How | You need |
 |---|---|---|
-| 🪟 Windows 10/11 | [`Undo-Setup-<version>.exe`](#windows) | Nothing: Python and the daemon are bundled |
-| 🐧 Linux server (no desktop) | [`undo` command + systemd](#linux-server) | `git`, `curl`, and `sudo` for two optional steps |
-| 🖥️ Linux desktop | [Release archive](#linux-desktop) with `installer/install.sh` | uv, and a desktop for the app |
-| 🛠️ Development, any OS | [From source](#from-source-development) | uv; Flutter for the app |
+| Windows 10/11 | [`Undo-Setup-<version>.exe`](#windows) | Nothing: Python and the daemon are bundled |
+| Linux server (no desktop) | [`undo` command + systemd](#linux-server) | `git`, `curl`, and `sudo` for two optional steps |
+| Linux desktop | [Release archive](#linux-desktop) with `installer/install.sh` | uv, and a desktop for the app |
+| Development, any OS | [From source](#from-source-development) | uv; Flutter for the app |
 
 **Where Undo keeps its data** (version history, settings, API token), one directory per user:
 
@@ -37,9 +37,9 @@
 
 **Tested so far:**
 
-* ✅ Windows 11: everything except the machine-wide Windows service.
-* ✅ Ubuntu: the Linux server steps (system or user service, exclusions).
-* ⏳ Not yet run: the Linux desktop app and release archive.
+* Windows 11: everything except the machine-wide Windows service.
+* Ubuntu: the Linux server steps (system or user service, exclusions).
+* Not yet run: the Linux desktop app and release archive.
 
 > [!IMPORTANT]
 > Before you track anything, read [Choosing what to track](#choosing-what-to-track).
