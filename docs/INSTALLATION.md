@@ -229,7 +229,8 @@ reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v Undo
   * every 15 seconds it checks that the daemon answers, and starts it if not;
   * it checks again right after the computer wakes from sleep and when you unlock it;
   * Windows can end background programs during sleep (Modern Standby); the tray brings the daemon back within seconds and shows a notification;
-  * a daemon you stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped until you start it again.
+  * a daemon you stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped until you start it again;
+  * a daemon that keeps failing (for example because of a broken setting) is retried less often each time: after 30 s, 1 min, 2 min, up to every 30 min. The tooltip says when the next try is; *Start daemon* in the menu tries at once.
 * Left-click: open the Undo app. Right-click: the menu.
 
 | Menu item | What it does |

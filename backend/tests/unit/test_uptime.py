@@ -148,3 +148,43 @@ def test_new_guardian_forgets_an_old_stop(tmp_path: Path) -> None:
     uptime.mark_user_stopped(paths.data_dir)
     guardian_mod.Guardian(paths)  # sign-in: keep it running again
     assert not uptime.user_stopped(paths.data_dir)
+
+
+def test_guardian_backs_off_after_failed_starts(
+    fake: tuple[guardian_mod.Guardian, _Fake], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from undo_core.utils.errors import UndoError
+
+    g, state = fake
+    calls = []
+
+    def broken(paths: Any, timeout: float = 20.0) -> Any:
+        calls.append(1)
+        raise UndoError("Daemon exited during startup")
+
+    monkeypatch.setattr(guardian_mod, "start_background", broken)
+    assert g.check() == "error" and len(calls) == 1
+    assert g.check() == "waiting" and len(calls) == 1, "no retry before the back-off ends"
+    assert 0 < g.retry_in <= guardian_mod.FIRST_BACKOFF_SECONDS
+    g._next_try = 0.0  # the back-off ended
+    g.check()
+    assert len(calls) == 2 and g.failures == 2
+    assert g.retry_in > guardian_mod.FIRST_BACKOFF_SECONDS, "each failure waits longer"
+    monkeypatch.setattr(
+        guardian_mod,
+        "start_background",
+        lambda paths, timeout=20.0: (
+            setattr(state, "running", True) or type("Info", (), {"pid": 1})()
+        ),
+    )
+    assert g.start() == "running" and g.failures == 0, "starting from the tray retries at once"
+
+
+def test_guardian_counts_a_daemon_that_dies_right_away(
+    fake: tuple[guardian_mod.Guardian, _Fake],
+) -> None:
+    g, state = fake
+    assert g.check() == "running"
+    state.running = False  # ended seconds after starting
+    assert g.check() == "waiting"
+    assert g.failures == 1 and state.starts == 1

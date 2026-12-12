@@ -8,7 +8,10 @@ icon in the system tray) run a small supervisor beside the daemon:
   Task Manager. The guardian brings the daemon back within seconds of waking up;
 * a daemon the user stopped on purpose (``undo stop``, *Stop daemon*) stays stopped until it is
   started again (see :mod:`undo_core.daemon.uptime`);
-* only one guardian runs per data directory (an OS lock on ``guard.lock``).
+* only one guardian runs per data directory (an OS lock on ``guard.lock``);
+* a daemon that keeps failing (it cannot start, or ends within STABLE_SECONDS of starting, for
+  example because of a broken setting) is retried less and less often: after 30 s, 1 min,
+  2 min, and so on up to MAX_BACKOFF_SECONDS. Starting it from the tray retries at once.
 
 On Linux the systemd unit already restarts a daemon that fails (``Restart=on-failure``); the
 guardian is for setups without systemd.
@@ -30,6 +33,10 @@ from undo_core.utils.errors import LockedError, UndoError
 
 CHECK_SECONDS = 15
 GUARD_LOCK = "guard.lock"
+# A daemon that ran this long counts as started properly; ending sooner counts as a failure.
+STABLE_SECONDS = 120
+FIRST_BACKOFF_SECONDS = 30
+MAX_BACKOFF_SECONDS = 30 * 60
 
 log = logging.getLogger("undo.guardian")
 
@@ -48,9 +55,12 @@ class Guardian:
 
     def __init__(self, paths: UndoPaths) -> None:
         self.paths = paths
-        self.state = "checking"  # running | stopped (by the user) | starting | error
+        self.state = "checking"  # running | stopped (by the user) | starting | error | waiting
         self.last_error: str | None = None
         self.restarts = 0
+        self.failures = 0  # failed or short-lived starts in a row
+        self._started_at: float | None = None  # monotonic time of our last successful start
+        self._next_try = 0.0  # monotonic time before which no automatic start is tried
         self._busy = threading.Lock()
         # A new guardian (sign-in, an install) means "keep it running": forget an old stop.
         uptime.clear_user_stopped(paths.data_dir)
@@ -60,27 +70,50 @@ class Guardian:
         if not self._busy.acquire(blocking=False):
             return self.state  # a start or stop is already in progress
         try:
+            now = time.monotonic()
             if discover(self.paths) is not None:
                 self.state, self.last_error = "running", None
+                if self._started_at is not None and now - self._started_at >= STABLE_SECONDS:
+                    self.failures, self._started_at = 0, None  # it stayed up: all is well
             elif uptime.user_stopped(self.paths.data_dir):
                 self.state = "stopped"
             elif is_locked(self.paths.lock_path):
                 self.state = "starting"  # starting up, or an `undo` command holds the lock
             else:
-                self._start(reason="not running")
+                if self._started_at is not None and now - self._started_at < STABLE_SECONDS:
+                    self._failed(f"the daemon ended {int(now - self._started_at)} s after starting")
+                if now < self._next_try:
+                    self.state = "waiting"
+                else:
+                    self._start(reason="not running")
             return self.state
         finally:
             self._busy.release()
+
+    def _failed(self, why: str) -> None:
+        """Count a failed start and push the next automatic try further out."""
+        self.failures += 1
+        self._started_at = None
+        delay = min(FIRST_BACKOFF_SECONDS * 2 ** (self.failures - 1), MAX_BACKOFF_SECONDS)
+        self._next_try = time.monotonic() + delay
+        self.last_error = why
+        log.error(f"{why}; failed {self.failures} time(s) in a row, next try in {delay} s")
+
+    @property
+    def retry_in(self) -> int:
+        """Seconds until the next automatic start, while waiting after failures."""
+        return max(int(self._next_try - time.monotonic()), 0)
 
     def _start(self, *, reason: str) -> None:
         self.state = "starting"
         try:
             info = start_background(self.paths, timeout=60)
         except UndoError as exc:
-            self.state, self.last_error = "error", exc.message
-            log.error(f"could not start the daemon: {exc.message}")
+            self.state = "error"
+            self._failed(f"could not start the daemon: {exc.message}")
             return
         self.restarts += 1
+        self._started_at = time.monotonic()
         self.state, self.last_error = "running", None
         log.info(f"started the daemon ({reason}), pid {info.pid}")
 
@@ -88,6 +121,7 @@ class Guardian:
         """Start on request (tray menu): also clears a previous stop."""
         with self._busy:
             uptime.clear_user_stopped(self.paths.data_dir)
+            self.failures, self._next_try = 0, 0.0  # asked for: try at once
             if discover(self.paths) is None:
                 self._start(reason="started from the tray")
             else:

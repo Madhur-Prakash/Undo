@@ -1114,13 +1114,21 @@ class UndoService:
 
     def _take_automatic_snapshot(self, root_id: int, summary: str) -> SnapshotInfo:
         stamp = datetime.now().astimezone()
-        name = f"auto {stamp:%Y-%m-%d %H:%M}"
+        base = f"auto {stamp:%Y-%m-%d %H:%M}"
+        # The name must be unique per folder: two in the same minute become "auto ... (2)",
+        # "auto ... (3)" and so on, instead of being skipped.
         with self.db.read() as s:
-            taken = s.scalar(
-                select(Snapshot.id).where(Snapshot.root_id == root_id, Snapshot.name == name)
+            taken = set(
+                s.scalars(
+                    select(Snapshot.name).where(
+                        Snapshot.root_id == root_id, Snapshot.name.startswith(base, autoescape=True)
+                    )
+                )
             )
-        if taken is not None:
-            name = f"auto {stamp:%Y-%m-%d %H:%M:%S}"
+        name, n = base, 1
+        while name in taken:
+            n += 1
+            name = f"{base} ({n})"
         return self.create_snapshot(
             name=name,
             root=root_id,

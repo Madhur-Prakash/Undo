@@ -132,3 +132,34 @@ def test_local_day_uses_local_time() -> None:
 )
 def test_runs_as_program(name: str, runs: bool) -> None:
     assert runs_as_program(name) is runs
+
+
+# ------------------------------------------------------------------ docs token
+def test_docs_need_the_token_and_drop_it_from_the_url() -> None:
+    from fastapi.testclient import TestClient
+    from undo_core.api.app import create_app
+
+    client = TestClient(create_app(None, token="secret"))  # type: ignore[arg-type]
+    assert client.get("/api/v1/ping").json() == {"app": "undo"}
+    assert client.get("/api/v1/docs").status_code == 401
+    assert client.get("/api/v1/openapi.json").status_code == 401
+    r = client.get("/api/v1/docs?token=secret", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/api/v1/docs"
+    assert "secret" not in r.headers["location"]
+    assert client.get("/api/v1/docs").status_code == 200  # the cookie now
+    assert client.get("/api/v1/openapi.json").status_code == 200
+    assert client.get("/api/v1/status").status_code == 401, "the cookie opens only the docs"
+
+
+# ------------------------------------------------------------------ snapshot names
+def test_automatic_snapshots_in_the_same_minute_get_a_counter(
+    service: UndoService, tracked: RootRef
+) -> None:
+    write(tracked.path / "a.txt", "1")
+    names = []
+    for n in range(3):
+        write(tracked.path / "a.txt", f"v{n}")
+        service.scan(tracked.id)
+        names.append(service._take_automatic_snapshot(tracked.id, "Hourly").name)
+    assert len(set(names)) == 3
+    assert names[1].startswith(names[0]) or names[1].endswith(")")

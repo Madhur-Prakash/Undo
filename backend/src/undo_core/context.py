@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import threading
 import time
 from pathlib import Path
@@ -15,7 +16,7 @@ from undo_core.database.repositories import ExclusionRepository
 from undo_core.filesystem.exclusions import ExclusionMatcher, ExclusionRule
 from undo_core.filesystem.reconciler import Reconciler
 from undo_core.platform.paths import UndoPaths
-from undo_core.platform.permissions import secure_dir
+from undo_core.platform.permissions import SECURED_MARKER, secure_dir
 from undo_core.recovery.merge import delete_drafts, resolution_for
 from undo_core.recovery.restore import RestoreEngine
 from undo_core.storage.blob_store import BlobStore
@@ -62,7 +63,9 @@ class UndoContext:
     def initialize(self) -> list[str]:
         """Create the data directory, settings, database schema and API token (idempotent)."""
         self.paths.ensure()
-        secure_dir(self.paths.data_dir)
+        if secure_dir(self.paths.data_dir):
+            with contextlib.suppress(OSError):
+                (self.paths.data_dir / SECURED_MARKER).write_text("1", encoding="utf-8")
         if not self.paths.config_path.exists():
             self.settings_store.save(Settings())
         applied = self.db.initialize()

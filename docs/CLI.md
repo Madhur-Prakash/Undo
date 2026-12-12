@@ -172,6 +172,8 @@ undo storage gc                      # frees the space
 | `--tray` | Windows: the tray icon and guardian. Starts the daemon, checks it every 15 seconds and after waking from sleep, and starts it again if it ended. What autostart runs. |
 | `--guard` | The same guardian without an icon, on any OS: for setups without systemd |
 
+* A daemon that keeps failing is retried less often each time (30 s, 1 min, 2 min, up to 30 min); see `logs/guardian.log`.
+
 * A daemon stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped until you start it.
 * Only one guardian runs per data directory.
 

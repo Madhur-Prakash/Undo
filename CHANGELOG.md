@@ -19,6 +19,9 @@ findings of a security and bug audit.
     15 seconds and right after waking or unlocking, and starts it again if it ended, with a
     notification.
   - A daemon you stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped.
+  - A daemon that keeps failing (for example because of a broken setting) is retried less often
+    each time, from 30 seconds up to every 30 minutes, instead of every 15 seconds forever.
+    *Start daemon* in the tray tries at once.
   - Left-click opens the app; the right-click menu shows the state and the last downtime, and
     has Open Undo, Open terminal dashboard, Start / Stop / Restart daemon, Open log folder and
     Exit tray. See [Installation › The tray icon](docs/INSTALLATION.md#the-tray-icon).
@@ -59,6 +62,9 @@ findings of a security and bug audit.
 - **Chunk storage:** the table of per-chunk locks was cleared while locks could be held, which
   could let two threads store the same chunk at once (duplicate work, no corruption). It is now
   a fixed set of locks.
+- **Two automatic snapshots in the same minute:** the fallback name could already be taken, and
+  the snapshot was then skipped with only a warning in the log. Names now get a counter
+  (`auto 2026-12-12 14:00 (2)`).
 - **Tests:** two automatic-snapshot tests were wrong (one aged only the snapshots, the other
   did date arithmetic in SQL, which SQLite stores as a number).
 
@@ -75,6 +81,9 @@ findings of a security and bug audit.
 - **Private data directory on Windows.** `undo setup` restricts the data directory to your
   account and SYSTEM, also when it is outside your profile (for example `D:\Undo`). Before,
   such a folder kept its parent's permissions, so other users could read the stored files.
+  The account is named by its SID, so it also works for Microsoft and Azure AD accounts. A
+  data directory set up by an older version is restricted once, in the background, at the
+  daemon's next start, also for users who never run `undo setup` again.
 - **API token never readable by others.** The token file is restricted before the token is
   written into it, and setup stops if it cannot be restricted (before, it was written first and
   restricted afterwards, and a failure was only logged).
@@ -85,7 +94,8 @@ findings of a security and bug audit.
   Undo project.
 - **Fewer details over the network.** Unexpected errors return their details only to clients on
   this computer. `/ping` no longer returns the version, and the OpenAPI schema and the
-  interactive docs need the token (open them as `/api/v1/docs?token=<token>`).
+  interactive docs need the token (open them as `/api/v1/docs?token=<token>`; the token is
+  swapped for a session cookie at once, so it does not stay in the browser history).
 - **Linux installer quoting.** `install_service.sh` passes `--data-dir` and `--python` as
   arguments and escapes them for the unit file, so a path with `'` or `#` no longer breaks it;
   invalid `--user` names are refused.

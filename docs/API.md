@@ -101,6 +101,8 @@ Every error has the same shape:
 
    Without the token the page answers `401`. Read the token as shown under [Authentication](#authentication).
 
+   The page swaps the token in the URL for a session cookie (only for the docs and the schema) and reloads as `/api/v1/docs`, so the token does not stay in the address bar or the browser history.
+
 2. Click **Authorize** and paste the token (without `Bearer`), so *Try it out* sends it too.
 3. Use *Try it out*.
 

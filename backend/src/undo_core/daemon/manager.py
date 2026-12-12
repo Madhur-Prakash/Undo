@@ -29,6 +29,7 @@ from undo_core.filesystem.adapters import get_adapter
 from undo_core.filesystem.event_processor import EventProcessor
 from undo_core.filesystem.watcher import WatcherManager
 from undo_core.platform.paths import UndoPaths
+from undo_core.platform.permissions import secure_dir_once
 from undo_core.recovery.opened import clear_opened
 from undo_core.roots import root_ref
 from undo_core.service import UndoService
@@ -372,6 +373,11 @@ class DaemonManager:
                 )
             uptime.clear_user_stopped(self.paths.data_dir)
             uptime.write_heartbeat(self.paths.data_dir)
+            # A data directory from before 2.3.0: restrict it once, in the background (on a big
+            # store applying the ACL to every file takes a while; startup must not wait).
+            threading.Thread(
+                target=secure_dir_once, args=(self.paths.data_dir,), name="undo-secure", daemon=True
+            ).start()
             self.state.recovery = startup_recovery(self.ctx)
             self._clear_opened(expired_only=False)  # temporary `undo open` copies
             self.service = UndoService(self.ctx, hooks=self)

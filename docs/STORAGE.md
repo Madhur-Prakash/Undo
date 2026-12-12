@@ -57,6 +57,7 @@ undo-data/
 ├── daemon.downtime.json the last time the daemon was down, shown by `undo status`
 ├── daemon.stopped       present while you have stopped the daemon on purpose (the tray leaves it stopped)
 ├── guard.lock           held by the tray icon / guardian (one per data directory)
+├── .secured             the folder's permissions were restricted (so it is done only once)
 ├── blobs/0a/0a92…zst    whole-file objects, sharded by the first two hex chars
 ├── chunks/1b/1b73…zst   chunk objects (only when chunking is enabled)
 ├── staging/             in-progress writes (cleaned at startup)
@@ -68,7 +69,7 @@ undo-data/
 └── logs/guardian.log    tray icon / guardian log: restarts, wake-ups (1 MB × 3)
 ```
 
-* The data directory is private to your account: `chmod 700` on Linux; on Windows an `icacls` rule for your account and SYSTEM only, applied by `undo setup`, also for a folder outside your profile such as `D:\Undo`. Stored files are compressed, **not encrypted**.
+* The data directory is private to your account: `chmod 700` on Linux; on Windows an `icacls` rule for your account (by its SID, which works for Microsoft and Azure AD accounts too) and SYSTEM only. It is applied by `undo setup`, also for a folder outside your profile such as `D:\Undo`. A data directory set up by an older version is restricted once, in the background, at the daemon's next start. Stored files are compressed, **not encrypted**.
 * The data directory is always excluded from monitoring, even inside a tracked folder.
 * Tracking the data directory, or a folder inside it, is refused. Installed builds also refuse Undo's program folder.
 

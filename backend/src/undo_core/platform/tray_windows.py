@@ -261,7 +261,12 @@ class Tray:
             "stopped": "Undo: stopped (right-click to start it)",
             "starting": "Undo: starting",
             "error": "Undo: could not start the daemon (right-click for details)",
+            "waiting": f"Undo: the daemon keeps stopping; next try in {self._retry_text()}",
         }.get(self.guardian.state, "Undo")
+
+    def _retry_text(self) -> str:
+        seconds = self.guardian.retry_in
+        return f"{seconds} s" if seconds < 60 else f"{seconds // 60} min"
 
     # ------------------------------------------------------------------ checks
     def _check_soon(self, delay_ms: int) -> None:
@@ -294,6 +299,8 @@ class Tray:
             "stopped": "Undo is stopped",
             "starting": "Undo is starting",
             "error": f"Undo could not start: {self.guardian.last_error or 'see the log'}",
+            "waiting": f"The daemon keeps stopping ({self.guardian.last_error}); "
+            f"next try in {self._retry_text()}",
         }.get(state, "Undo")
         user32.AppendMenuW(menu, MF_STRING | MF_GRAYED, 1, header)
         down = uptime.last_downtime(self.paths.data_dir)

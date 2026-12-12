@@ -197,6 +197,7 @@
   * Starts the daemon with `start_background` when it does not answer and no process holds `undo.lock`.
   * Holds `guard.lock`, so one guardian runs per data directory.
   * Leaves the daemon stopped while `daemon.stopped` exists.
+  * Backs off when starts fail, or the daemon ends within 2 minutes of starting: the next try waits 30 s, then twice as long each time, up to 30 min (state `waiting`). A start from the tray resets it.
 * **Why:** Windows can end windowless background processes during Modern Standby or shutdown; a process with a tray icon keeps running and restarts the daemon. Linux suspend pauses processes instead, and systemd's `Restart=on-failure` covers crashes.
 * **Uptime record** (`daemon/uptime.py`):
   * the daemon writes `daemon.heartbeat` every minute (`{seen, running, reason}`), and `running: false` when it stops cleanly;
