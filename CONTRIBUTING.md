@@ -18,7 +18,13 @@
 
 **On this page**
 
-[Reporting a bug](#reporting-a-bug) · [Suggesting a feature](#suggesting-a-feature) · [Making a change](#making-a-change) · [Checks before a pull request](#checks-before-a-pull-request) · [Rules the code follows](#rules-the-code-follows) · [Documentation and changelog](#documentation-and-changelog) · [License](#license)
+* [Reporting a bug](#reporting-a-bug)
+* [Suggesting a feature](#suggesting-a-feature)
+* [Making a change](#making-a-change)
+* [Checks before a pull request](#checks-before-a-pull-request)
+* [Rules the code follows](#rules-the-code-follows)
+* [Documentation and changelog](#documentation-and-changelog)
+* [License](#license)
 
 ---
 

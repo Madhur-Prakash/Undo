@@ -26,7 +26,13 @@
 
 **On this page**
 
-[Repository layout](#repository-layout) · [Setup](#setup) · [Running each part](#running-each-part) · [Checks before you commit](#checks-before-you-commit) · [Trying your changes on a real install](#trying-your-changes-on-a-real-install) · [Releasing](#releasing) · [Conventions](#conventions)
+* [Repository layout](#repository-layout)
+* [Setup](#setup)
+* [Running each part](#running-each-part)
+* [Checks before you commit](#checks-before-you-commit)
+* [Trying your changes on a real install](#trying-your-changes-on-a-real-install)
+* [Releasing](#releasing)
+* [Conventions](#conventions)
 
 ---
 

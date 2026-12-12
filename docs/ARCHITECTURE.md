@@ -46,7 +46,14 @@
 
 **On this page**
 
-[Components](#components) · [Communication](#communication) · [Concurrency model](#concurrency-model) · [Event flow](#event-flow) · [Reconciliation](#reconciliation) · [Scheduled jobs (daemon)](#scheduled-jobs-daemon) · [Packaging](#packaging)
+* [Components](#components)
+* [Communication](#communication)
+* [Concurrency model](#concurrency-model)
+* [Event flow](#event-flow)
+* [Reconciliation](#reconciliation)
+* [Scheduled jobs (daemon)](#scheduled-jobs-daemon)
+* [Packaging](#packaging)
+* [Keeping the daemon running](#keeping-the-daemon-running)
 
 ---
 

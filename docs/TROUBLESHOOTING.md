@@ -33,17 +33,15 @@ undo logs -n 200   # the daemon's log, pretty-printed
 
 **On this page**
 
-| Area | Problems |
-|---|---|
-| [Installing and starting](#installing-and-starting) | command not found, autostart, data directory in use, old behaviour after an update |
-| [Tracking](#tracking) | wrong folder, overlapping folders, paused folders, slow or huge first scan |
-| [Capturing changes](#capturing-changes) | changes missing, inotify limit, skipped files, high CPU |
-| [Restoring](#restoring) | conflicts, damaged data, no history, opened copies |
-| [Snapshots, export and updates](#snapshots-export-and-updates) | no automatic snapshots, export errors, update check |
-| [Storage and disk space](#storage-and-disk-space) | space not freed, growing usage, database errors |
-| [Desktop app and API](#desktop-app-and-api) | not connected, API page, busy port |
-| [Building the installer](#building-the-installer) | compile errors, antivirus, Flutter, missing icons |
-| [Logs and resetting](#logs-and-resetting) | reading logs, starting over |
+* [Installing and starting](#installing-and-starting): command not found, autostart, data directory in use, old behaviour after an update
+* [Tracking](#tracking): wrong folder, overlapping folders, paused folders, slow or huge first scan
+* [Capturing changes](#capturing-changes): changes missing, inotify limit, skipped files, high CPU
+* [Restoring](#restoring): conflicts, damaged data, no history, opened copies
+* [Snapshots, export and updates](#snapshots-export-and-updates): no automatic snapshots, export errors, update check
+* [Storage and disk space](#storage-and-disk-space): space not freed, growing usage, database errors
+* [Desktop app and API](#desktop-app-and-api): not connected, API page, busy port
+* [Building the installer](#building-the-installer): compile errors, antivirus, Flutter, missing icons
+* [Logs and resetting](#logs-and-resetting): reading logs, starting over
 
 > [!TIP]
 > Still stuck? [Open an issue](https://github.com/Madhur-Prakash/Undo/issues) with the output of `undo status` and `undo doctor`. For a security problem, follow the [security policy](../SECURITY.md) instead.

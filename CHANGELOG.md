@@ -119,6 +119,10 @@ findings of a security and bug audit.
   service with the required `--user`; [CLI](docs/CLI.md) has `undo open --yes`;
   [Storage](docs/STORAGE.md) and [Architecture](docs/ARCHITECTURE.md#scheduled-jobs-daemon)
   describe the data-directory permissions and the job lanes.
+- Every page's *On this page* index lists one section per line, with sub-sections indented
+  below (Installation, Storage) and each Troubleshooting area followed by its problems. The
+  Architecture index now includes *Keeping the daemon running*, and the Installation index
+  *The tray icon*.
 
 ## [2.2.2] - 2026-12-11
 

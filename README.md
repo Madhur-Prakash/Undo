@@ -70,7 +70,16 @@ https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
 
 **On this page**
 
-[Features](#features) · [Installation](#installation) · [Quick start](#quick-start) · [CLI examples](#cli-examples) · [Desktop app](#desktop-app) · [Recovery examples](#recovery-examples) · [How it works](#how-it-works) · [Limitations](#limitations) · [Documentation](#documentation) · [Development](#development)
+* [Features](#features)
+* [Installation](#installation)
+* [Quick start](#quick-start)
+* [CLI examples](#cli-examples)
+* [Desktop app](#desktop-app)
+* [Recovery examples](#recovery-examples)
+* [How it works](#how-it-works)
+* [Limitations](#limitations)
+* [Documentation](#documentation)
+* [Development](#development)
 
 ---
 

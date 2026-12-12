@@ -22,7 +22,18 @@
 
 **On this page**
 
-[Global options](#global-options) · [Exit codes](#exit-codes) · [Setup](#setup) · [Tracking](#tracking) · [Daemon](#daemon) · [History](#history) · [Restoration](#restoration) · [Snapshots](#snapshots) · [Storage](#storage) · [Exclusions](#exclusions) · [Settings](#settings) · [Terminal UI](#terminal-ui)
+* [Global options](#global-options)
+* [Exit codes](#exit-codes)
+* [Setup](#setup)
+* [Tracking](#tracking)
+* [Daemon](#daemon)
+* [History](#history)
+* [Restoration](#restoration)
+* [Snapshots](#snapshots)
+* [Storage](#storage)
+* [Exclusions](#exclusions)
+* [Settings](#settings)
+* [Terminal UI](#terminal-ui)
 
 ---
 

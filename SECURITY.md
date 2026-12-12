@@ -17,7 +17,10 @@
 
 **On this page**
 
-[Supported versions](#supported-versions) · [Reporting a vulnerability](#reporting-a-vulnerability) · [What counts as a vulnerability](#what-counts-as-a-vulnerability) · [How Undo is protected](#how-undo-is-protected)
+* [Supported versions](#supported-versions)
+* [Reporting a vulnerability](#reporting-a-vulnerability)
+* [What counts as a vulnerability](#what-counts-as-a-vulnerability)
+* [How Undo is protected](#how-undo-is-protected)
 
 ---
 

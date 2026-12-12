@@ -18,9 +18,22 @@
 
 **On this page**
 
-* **Using it:** [Data directory layout](#data-directory-layout) · [Moving the data directory](#moving-the-data-directory) · [Photos, videos and other large files](#photos-videos-and-other-large-files) · [Opened copies](#opened-copies)
-* **Keeping it tidy:** [Retention](#retention) · [Removing history on purpose](#removing-history-on-purpose) · [Garbage collection](#garbage-collection) · [Verification](#verification)
-* **How it works:** [Hashing](#hashing) · [Capture and publishing](#capture-and-publishing) · [Compression](#compression) · [Deduplication](#deduplication) · [Metadata (SQLite)](#metadata-sqlite)
+* **Using it**
+  * [Data directory layout](#data-directory-layout)
+  * [Moving the data directory](#moving-the-data-directory)
+  * [Photos, videos and other large files](#photos-videos-and-other-large-files)
+  * [Opened copies](#opened-copies)
+* **Keeping it tidy**
+  * [Retention](#retention)
+  * [Removing history on purpose](#removing-history-on-purpose)
+  * [Garbage collection](#garbage-collection)
+  * [Verification](#verification)
+* **How it works**
+  * [Hashing](#hashing)
+  * [Capture and publishing](#capture-and-publishing)
+  * [Compression](#compression)
+  * [Deduplication](#deduplication)
+  * [Metadata (SQLite)](#metadata-sqlite)
 
 ---
 

@@ -19,7 +19,12 @@
 
 **On this page**
 
-[Address](#address) · [Authentication](#authentication) · [Errors](#errors) · [Interactive docs](#interactive-docs) · [Endpoints](#endpoints) · [Example](#example)
+* [Address](#address)
+* [Authentication](#authentication)
+* [Errors](#errors)
+* [Interactive docs](#interactive-docs)
+* [Endpoints](#endpoints)
+* [Example](#example)
 
 ---
 

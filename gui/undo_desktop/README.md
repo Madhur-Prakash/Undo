@@ -28,7 +28,10 @@
 
 **On this page**
 
-[Screens](#screens) · [How it finds the daemon](#how-it-finds-the-daemon) · [Run and build](#run-and-build) · [Layout](#layout)
+* [Screens](#screens)
+* [How it finds the daemon](#how-it-finds-the-daemon)
+* [Run and build](#run-and-build)
+* [Layout](#layout)
 
 ---
 
