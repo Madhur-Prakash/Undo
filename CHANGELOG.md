@@ -94,8 +94,10 @@ findings of a security and bug audit.
   Undo project.
 - **Fewer details over the network.** Unexpected errors return their details only to clients on
   this computer. `/ping` no longer returns the version, and the OpenAPI schema and the
-  interactive docs need the token (open them as `/api/v1/docs?token=<token>`; the token is
-  swapped for a session cookie at once, so it does not stay in the browser history).
+  interactive docs need the token (open them as `/api/v1/docs?token=<token>`). The token is
+  swapped at once for a cookie holding a random docs-only session id, never the token, sent
+  only to `/api/v1/docs`: the token does not stay in the browser history, and other servers on
+  127.0.0.1 (browsers send cookies to every port) never receive it.
 - **Linux installer quoting.** `install_service.sh` passes `--data-dir` and `--python` as
   arguments and escapes them for the unit file, so a path with `'` or `#` no longer breaks it;
   invalid `--user` names are refused.

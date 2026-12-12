@@ -2,8 +2,9 @@
 
 The OpenAPI schema and the interactive docs need the token too: as a header, or, because a
 browser cannot send one when opening a page, as ``?token=`` on the docs URL. That URL answers
-with a session cookie (HttpOnly, SameSite=Strict, only for these two pages) and a redirect to
-``/docs`` without the token, so the token does not stay in the address bar or the history.
+with a cookie holding a random docs-only session id (never the token; HttpOnly, SameSite=Strict,
+path ``/api/v1/docs``) and a redirect to ``/docs`` without the token, so the token does not
+stay in the address bar or the history, and other servers on 127.0.0.1 never receive it.
 """
 
 from __future__ import annotations
@@ -37,6 +38,8 @@ from undo_core.utils.logging import get_logger
 log = get_logger(__name__)
 PREFIX = f"/api/{API_VERSION}"
 DOCS_COOKIE = "undo_docs"
+DOCS_PATH = f"{PREFIX}/docs"
+_MAX_DOCS_SESSIONS = 20  # docs sessions kept in memory; the oldest is forgotten first
 
 
 def create_app(
@@ -53,6 +56,7 @@ def create_app(
     app.state.service = service
     app.state.token = token
     app.state.on_shutdown = on_shutdown or (lambda: None)
+    docs_sessions: list[str] = []  # docs-only session ids; forgotten when the daemon stops
 
     @app.exception_handler(UndoError)
     async def _undo_error(_request: Request, exc: UndoError) -> JSONResponse:
@@ -90,38 +94,60 @@ def create_app(
         """Unauthenticated liveness probe used for discovery (no version, no data)."""
         return {"app": "undo"}
 
-    def _docs_token(request: Request) -> str:
-        """The token from the Authorization / X-Undo-Token header, ``?token=`` or the cookie."""
+    def _header_or_query_token(request: Request) -> str:
+        """The API token from the Authorization / X-Undo-Token header or ``?token=``."""
         header = request.headers.get("Authorization", "")
-        supplied = (
-            header[7:].strip()
-            if header.lower().startswith("bearer ")
-            else request.headers.get("X-Undo-Token", "")
-            or request.query_params.get("token", "")
-            or request.cookies.get(DOCS_COOKIE, "")
+        if header.lower().startswith("bearer "):
+            return header[7:].strip()
+        return request.headers.get("X-Undo-Token", "") or request.query_params.get("token", "")
+
+    def _check_token(supplied: str) -> bool:
+        expected: str = app.state.token
+        return bool(supplied) and secrets.compare_digest(supplied.encode(), expected.encode())
+
+    def _docs_session(request: Request) -> bool:
+        """True if the request carries a docs session cookie this daemon handed out."""
+        sid = request.cookies.get(DOCS_COOKIE, "")
+        return bool(sid) and any(
+            secrets.compare_digest(sid.encode(), known.encode()) for known in docs_sessions
         )
-        expected: str = request.app.state.token
-        if not supplied or not secrets.compare_digest(supplied.encode(), expected.encode()):
+
+    def _require_docs_access(request: Request) -> None:
+        if not (_check_token(_header_or_query_token(request)) or _docs_session(request)):
             raise AuthenticationError(
                 "Missing or invalid API token (open the docs as /api/v1/docs?token=<token>)"
             )
-        return supplied
 
     @app.get(f"{PREFIX}/openapi.json", include_in_schema=False)
     def openapi_schema(request: Request) -> dict[str, Any]:
-        _docs_token(request)
+        """For tools: the token in a header or ``?token=`` (no cookie here)."""
+        if not _check_token(_header_or_query_token(request)):
+            raise AuthenticationError("Missing or invalid API token")
         return app.openapi()
 
-    @app.get(f"{PREFIX}/docs", include_in_schema=False)
+    @app.get(f"{DOCS_PATH}/openapi.json", include_in_schema=False)
+    def docs_openapi_schema(request: Request) -> dict[str, Any]:
+        """The schema the docs page loads, with its session cookie."""
+        _require_docs_access(request)
+        return app.openapi()
+
+    @app.get(DOCS_PATH, include_in_schema=False)
     def docs_page(request: Request) -> Response:
-        token = _docs_token(request)
         if "token" in request.query_params:
-            # Swap the token in the URL for a cookie, then show the page without it.
-            redirect = RedirectResponse(f"{PREFIX}/docs", status_code=303)
-            redirect.set_cookie(DOCS_COOKIE, token, httponly=True, samesite="strict", path=PREFIX)
+            if not _check_token(request.query_params["token"]):
+                raise AuthenticationError("Invalid API token")
+            # Swap the token in the URL for a random docs-only session id, then show the page
+            # without the token. The cookie never holds the token: browsers send cookies to
+            # every port of 127.0.0.1, so another local server could otherwise receive it.
+            sid = secrets.token_urlsafe(32)
+            docs_sessions.append(sid)
+            del docs_sessions[:-_MAX_DOCS_SESSIONS]
+            redirect = RedirectResponse(DOCS_PATH, status_code=303)
+            redirect.set_cookie(DOCS_COOKIE, sid, httponly=True, samesite="strict", path=DOCS_PATH)
             return redirect
+        _require_docs_access(request)
         page: HTMLResponse = get_swagger_ui_html(
-            openapi_url=f"{PREFIX}/openapi.json", title="Undo local API"
+            openapi_url=f"{DOCS_PATH}/openapi.json", title="Undo local API"
         )
         page.headers["Cache-Control"] = "no-store"
         return page

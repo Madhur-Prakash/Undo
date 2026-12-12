@@ -137,18 +137,24 @@ def test_runs_as_program(name: str, runs: bool) -> None:
 # ------------------------------------------------------------------ docs token
 def test_docs_need_the_token_and_drop_it_from_the_url() -> None:
     from fastapi.testclient import TestClient
-    from undo_core.api.app import create_app
+    from undo_core.api.app import DOCS_COOKIE, create_app
 
     client = TestClient(create_app(None, token="secret"))  # type: ignore[arg-type]
     assert client.get("/api/v1/ping").json() == {"app": "undo"}
     assert client.get("/api/v1/docs").status_code == 401
     assert client.get("/api/v1/openapi.json").status_code == 401
+    assert client.get("/api/v1/docs?token=wrong", follow_redirects=False).status_code == 401
     r = client.get("/api/v1/docs?token=secret", follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"] == "/api/v1/docs"
-    assert "secret" not in r.headers["location"]
-    assert client.get("/api/v1/docs").status_code == 200  # the cookie now
-    assert client.get("/api/v1/openapi.json").status_code == 200
+    cookie = r.headers["set-cookie"]
+    assert "secret" not in cookie, "the cookie holds a session id, never the token"
+    assert "Path=/api/v1/docs" in cookie and "HttpOnly" in cookie
+    assert client.cookies.get(DOCS_COOKIE) not in (None, "secret")
+    assert client.get("/api/v1/docs").status_code == 200  # the session cookie now
+    assert client.get("/api/v1/docs/openapi.json").status_code == 200
     assert client.get("/api/v1/status").status_code == 401, "the cookie opens only the docs"
+    headers = {"Authorization": "Bearer secret"}
+    assert client.get("/api/v1/openapi.json", headers=headers).status_code == 200
 
 
 # ------------------------------------------------------------------ snapshot names

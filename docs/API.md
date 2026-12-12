@@ -47,7 +47,7 @@ http://127.0.0.1:<port>/api/v1
 ## Authentication
 
 * Every endpoint except `GET /ping` needs `Authorization: Bearer <token>` (or `X-Undo-Token: <token>`).
-* The OpenAPI schema (`/api/v1/openapi.json`) and the interactive docs need the token too: as a header, or as `?token=` (a browser cannot send a header when it opens a page).
+* The OpenAPI schema (`/api/v1/openapi.json`) and the interactive docs need the token too: as a header, or as `?token=` (a browser cannot send a header when it opens a page). The docs page loads its schema from `/api/v1/docs/openapi.json` with its session cookie.
 * `GET /ping` answers only `{"app": "undo"}`: no version without the token.
 * The token is created by `undo setup`, stored in `<data dir>/api_token` with owner-only permissions, compared in constant time, and never expires.
 
@@ -101,7 +101,7 @@ Every error has the same shape:
 
    Without the token the page answers `401`. Read the token as shown under [Authentication](#authentication).
 
-   The page swaps the token in the URL for a session cookie (only for the docs and the schema) and reloads as `/api/v1/docs`, so the token does not stay in the address bar or the browser history.
+   The page swaps the token in the URL for a cookie with a random docs-only session id (never the token itself, only sent to `/api/v1/docs`) and reloads as `/api/v1/docs`, so the token does not stay in the address bar or the browser history, and other servers on `127.0.0.1` never receive it. The session ends when the daemon stops.
 
 2. Click **Authorize** and paste the token (without `Bearer`), so *Try it out* sends it too.
 3. Use *Try it out*.
