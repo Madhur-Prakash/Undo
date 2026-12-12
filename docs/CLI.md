@@ -321,6 +321,7 @@ undo config --path        # where config.json is
 | `exclusions.defaults` | see below | default exclusion patterns |
 | `exclusions.defaults_version` | 3 | internal: version of the default list (see below) |
 | `api.host` / `api.port` | 127.0.0.1 / 47821 | loopback only unless `api.allow_remote` |
+| `api.allow_remote` | false | allow a non-loopback `api.host`; not recommended: anyone who can reach the port and has the token could read and restore your files |
 | `daemon.autostart` | true | GUI/TUI start the daemon when needed |
 | `daemon.gc_interval_seconds` / `gc_grace_seconds` | 86400 / 3600 | |
 | `daemon.verify_interval_seconds` | 0 | scheduled verification (0 = off) |

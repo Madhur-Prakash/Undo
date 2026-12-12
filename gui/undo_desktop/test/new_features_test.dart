@@ -197,15 +197,18 @@ void main() {
     // daily: a time, no interval or day
     expect(find.text('Time'), findsOneWidget);
     expect(find.textContaining('Saved: Every day at 09:00'), findsOneWidget);
-    // the time is two dropdowns (no clock dial): pick 09, then the minutes appear
+    // the time: a button that opens a 24-hour time picker (starts at 09:00); Clear removes it
     expect(find.text('No fixed time'), findsOneWidget);
     await tester.tap(find.text('No fixed time'));
     await _settle(tester);
-    await tester.tap(find.text('09').last);
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.text('OK'));
     await _settle(tester);
-    expect(find.text(':'), findsOneWidget);
     expect(find.textContaining('every day at 09:00'), findsOneWidget);
-    expect(find.byType(TimePickerDialog), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Clear'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Clear'));
+    await _settle(tester);
+    expect(find.text('No fixed time'), findsOneWidget);
     expect(find.text('Every'), findsNothing);
     expect(find.text('Day'), findsNothing);
     expect(find.textContaining('Keep 7: each folder keeps its newest 7'), findsOneWidget);
