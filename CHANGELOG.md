@@ -11,9 +11,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The docs were rebuilt: short points instead of long paragraphs, and every command in its own
   copyable code block.
-  - Every page has the same header (release, platform and audience tags), a navigation bar, a
-    contents list, and previous / next links, so the docs read in order from the
-    [documentation index](docs/README.md).
+  - Every page has the same header (badges for the release, platforms and audience), a
+    navigation bar, a contents list, and previous / next links, so the docs read in order from
+    the [documentation index](docs/README.md).
+  - No emojis: the README and the technical pages show badges with the versions Undo is built
+    on (Python 3.12, FastAPI, SQLAlchemy, Textual, Flutter and others).
   - Pages link to the related sections of each other; tips and warnings stand out as callouts.
   - [Local API](docs/API.md) endpoints are grouped by area; [Troubleshooting](docs/TROUBLESHOOTING.md)
     gives every problem a cause, a fix and the command to run.
