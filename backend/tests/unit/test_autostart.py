@@ -24,6 +24,7 @@ def test_install_status_uninstall_without_admin(
         assert result.ok, result.message
         command = service._run_key_get()
         assert command is not None and "--data-dir" in command and str(paths.data_dir) in command
+        assert command.endswith("--tray")  # the tray icon runs the daemon and restarts it
         assert "installed" in service.autostart_status()
         assert service._uninstall_task().ok
         assert service._run_key_get() is None

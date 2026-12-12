@@ -40,6 +40,10 @@ undo-data/
 ├── api_token            local API token (owner-only permissions)
 ├── undo.lock            OS-level daemon/writer lock   (undo.owner: informational pid)
 ├── daemon.json          discovery info written by the running daemon
+├── daemon.heartbeat     written every minute by the daemon (when it last ran, and whether it stopped cleanly)
+├── daemon.downtime.json the last time the daemon was down, shown by `undo status`
+├── daemon.stopped       present while you have stopped the daemon on purpose (the tray leaves it stopped)
+├── guard.lock           held by the tray icon / guardian (one per data directory)
 ├── blobs/0a/0a92…zst    whole-file objects, sharded by the first two hex chars
 ├── chunks/1b/1b73…zst   chunk objects (only when chunking is enabled)
 ├── staging/             in-progress writes (cleaned at startup)
@@ -47,7 +51,8 @@ undo-data/
 ├── quarantine/          corrupt objects replaced during repair
 ├── merge-drafts/        saved merges: progress and resolutions (deleted once the file is restored)
 ├── opened/              temporary read-only copies made by `undo open` (deleted after an hour)
-└── logs/undo.log        JSON-lines log, rotated (10 MiB × 5)
+├── logs/undo.log        JSON-lines log, rotated (10 MiB × 5)
+└── logs/guardian.log    tray icon / guardian log: restarts, wake-ups (1 MB × 3)
 ```
 
 * The data directory is always excluded from monitoring, even inside a tracked folder.

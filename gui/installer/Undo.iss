@@ -184,8 +184,9 @@ Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; Value
 [Run]
 ; Creates %LOCALAPPDATA%\Undo (settings, database, API token) if this is the first install.
 Filename: "{app}\backend\{#CliExe}"; Parameters: "setup"; StatusMsg: "Preparing Undo's data folder..."; Flags: runhidden waituntilterminated
-; Starts undo-daemon.exe at every sign-in through the per-user Run key (value "Undo"; no
-; administrator rights needed), and starts it now. The same as `undo service install`.
+; Starts `undo-daemon.exe --tray` at every sign-in through the per-user Run key (value "Undo";
+; no administrator rights needed): Undo's tray icon, which runs the daemon and starts it again
+; after sleep. Also starts both now. The same as `undo service install`.
 Filename: "{app}\backend\{#CliExe}"; Parameters: "service install"; StatusMsg: "Registering the Undo daemon to start at sign-in..."; Flags: runhidden waituntilterminated; Tasks: startup
 Filename: "{app}\{#AppExe}"; Description: "Start Undo now"; Flags: nowait postinstall skipifsilent
 
@@ -240,7 +241,12 @@ begin
   OldCli := ExpandConstant('{app}\backend\{#CliExe}');
   if FileExists(OldCli) then
   begin
+    // `stop` marks the daemon as stopped by the user, so the tray icon (also undo-daemon.exe,
+    // with --tray) does not start it again; taskkill then ends the tray. Twice, in case the
+    // tray of an older build started a daemon in between.
     Exec(OldCli, 'stop', '', SW_HIDE, ewWaitUntilTerminated, Code);
+    Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#DaemonExe} /F', '', SW_HIDE, ewWaitUntilTerminated, Code);
+    Sleep(500);
     Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#DaemonExe} /F', '', SW_HIDE, ewWaitUntilTerminated, Code);
   end;
 end;

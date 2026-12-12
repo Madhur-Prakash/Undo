@@ -75,7 +75,7 @@ class OverviewPage extends ConsumerWidget {
             ],
             _StatsGrid(status: s),
             const SizedBox(height: 16),
-            if (s.daemon != null) _DaemonCard(health: s.daemon!),
+            if (s.daemon != null) _DaemonCard(health: s.daemon!, downtime: s.lastDowntime),
             const SizedBox(height: 16),
             const _RootsCard(),
             const SizedBox(height: 16),
@@ -150,8 +150,11 @@ class _StatsGrid extends ConsumerWidget {
 }
 
 class _DaemonCard extends ConsumerWidget {
-  const _DaemonCard({required this.health});
+  const _DaemonCard({required this.health, this.downtime});
   final HealthInfo health;
+
+  /// When the daemon was last down, for example while the computer slept.
+  final Downtime? downtime;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -175,6 +178,14 @@ class _DaemonCard extends ConsumerWidget {
           Text('Events ${health.eventsReceived} (dropped ${health.eventsDropped})'),
           Text('Last full reconcile ${formatRelative(health.lastReconcileAt)}${health.reconciling ? ' · reconciling now' : ''}'),
         ]),
+        if (downtime != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            'Last down: ${formatDateTime(downtime!.startedAt)} to ${formatDateTime(downtime!.endedAt)} '
+            '(${downtime!.durationText}), ${downtime!.reason}',
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
         const SizedBox(height: 8),
         for (final w in health.watchers)
           Row(children: [

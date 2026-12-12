@@ -140,18 +140,29 @@ undo storage gc                      # frees the space
 | `undo start [-f/--foreground]` | Start the background daemon (detached), or run it in this terminal. |
 | `undo stop` | Graceful shutdown through the API. |
 | `undo restart` | Stop and start. |
-| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals, the automatic-snapshot schedule with its next run, and whether a newer Undo is out. Works without a daemon. |
+| `undo status [--json]` | Daemon state, queue, watchers, recent errors, totals, the automatic-snapshot schedule with its next run, whether a newer Undo is out, and when the daemon was last down (`last down`). Works without a daemon. |
 | `undo update-check [--json]` | Ask GitHub now whether a newer Undo release is out. |
 | `undo logs [-n N] [-f] [--raw]` | Show or follow the JSON log, pretty-printed. |
 | `undo service install [--system]` | Start the daemon automatically, and now. |
-| `undo service status` | Whether autostart is installed. Windows: the registered command. Linux: `systemctl --user is-enabled undo`. |
+| `undo service status` | Whether autostart is installed. Windows: the registered command, and whether the tray icon is running. Linux: `systemctl --user is-enabled undo`. |
 | `undo service uninstall [--system]` | Remove autostart. A running daemon keeps running until `undo stop`. |
 
 **`undo service install`:**
 
 * Linux: a systemd user unit; `--system` (as root) installs a system unit ([both options](INSTALLATION.md#5-start-the-daemon-and-keep-it-running)).
-* Windows: the value `Undo` in your per-user Run key; starts at sign-in, no admin needed ([details](INSTALLATION.md#starting-at-sign-in)).
-* It also starts the daemon right away.
+* Windows: the value `Undo` in your per-user Run key; starts the [tray icon](INSTALLATION.md#the-tray-icon) at sign-in, which runs the daemon and starts it again after sleep. No admin needed ([details](INSTALLATION.md#starting-at-sign-in)).
+* It also starts the daemon (and on Windows the tray icon) right away.
+
+**`undo-daemon` options** (the daemon program itself; `python -m undo_core.daemon` from source):
+
+| Option | What it does |
+|---|---|
+| `--data-dir DIR` | The data directory to use |
+| `--tray` | Windows: the tray icon and guardian. Starts the daemon, checks it every 15 seconds and after waking from sleep, and starts it again if it ended. What autostart runs. |
+| `--guard` | The same guardian without an icon, on any OS: for setups without systemd |
+
+* A daemon stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped until you start it.
+* Only one guardian runs per data directory.
 
 **Update check** (`undo update-check`, and the `updates` line of `undo status`):
 

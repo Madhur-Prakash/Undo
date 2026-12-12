@@ -98,8 +98,8 @@ https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
 
 | Platform | Monitoring | Autostart | Interface |
 |---|---|---|---|
-| Windows 10/11 | ReadDirectoryChangesW (polling fallback) | at sign-in, no admin needed, or a Windows service (pywin32) | app · CLI · TUI |
-| Ubuntu / mainstream Linux | inotify (polling fallback) | systemd user or system unit | app (GTK) · CLI · TUI |
+| Windows 10/11 | ReadDirectoryChangesW (polling fallback) | at sign-in with a tray icon that restarts it after sleep, no admin needed; or a Windows service (pywin32) | app · CLI · TUI |
+| Ubuntu / mainstream Linux | inotify (polling fallback) | systemd user or system unit (restarts it if it ends) | app (GTK) · CLI · TUI |
 | Headless Linux servers | inotify / polling | systemd | CLI · TUI over SSH |
 
 The Windows installer bundles everything. On Linux and from source, Undo needs Python 3.12+, which uv installs for you.

@@ -7,6 +7,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Undo's icon in the Windows system tray, which keeps the daemon running.** Windows can end
+  background programs while the computer sleeps (Modern Standby) or shuts down; the daemon was
+  then gone until the next sign-in or until you opened the app.
+  - Autostart now runs `undo-daemon --tray`: the tray icon starts the daemon, checks it every
+    15 seconds and right after waking or unlocking, and starts it again if it ended, with a
+    notification.
+  - A daemon you stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped.
+  - Left-click opens the app; the right-click menu shows the state and the last downtime, and
+    has Open Undo, Open terminal dashboard, Start / Stop / Restart daemon, Open log folder and
+    Exit tray. See [Installation › The tray icon](docs/INSTALLATION.md#the-tray-icon).
+  - Run `undo service install` once (or install this version) to switch an existing autostart
+    to the tray; `undo service status` says whether the tray is running.
+- **When the daemon was last down**: `undo status` (`last down`), the app's *Overview* (Daemon
+  card) and the TUI dashboard show when it stopped, when it came back, for how long, and why:
+  *ended unexpectedly (sleep, shutdown, or the process was ended)*, *stopped by you* or
+  *stopped*. Restarts shorter than 90 seconds are not reported.
+- **`undo-daemon --guard`**: the same guardian without an icon, on any OS, for Linux setups
+  without systemd. With systemd nothing changes: the units already restart the daemon
+  (`Restart=on-failure`).
+
 ### Documentation
 
 - The docs were rebuilt: short points instead of long paragraphs, and every command in its own

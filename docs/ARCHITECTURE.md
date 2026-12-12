@@ -158,6 +158,7 @@
 | verify | `daemon.verify_interval_seconds` (0 = off) | full integrity verification |
 | maintenance | 30 s | restart dead observers, sync watches with roots, purge stale pins, delete expired opened copies |
 | checkpoint | 10 min | WAL checkpoint (`TRUNCATE`), run outside any transaction |
+| heartbeat | 1 min | write `daemon.heartbeat`, so the next start knows when and how the daemon last ended |
 | snapshots | 5 min while `snapshots.schedule` is not `off` | take the automatic snapshots that are due (skipping folders with no changes), then prune to `snapshots.keep` |
 | update-check | 1 h while `updates.check` is on | ask GitHub for the newest release; a check from the last 6 hours is reused, so GitHub is asked at most every 6 hours |
 
@@ -172,13 +173,27 @@
 * Bundles the Flutter release build (`Undo.exe`) with a PyInstaller build of the backend (`Undo.spec`).
 * The backend build has `undo.exe` (console: CLI + TUI) and `undo-daemon.exe` (windowless), sharing one `_internal/`.
 * In a frozen build, `daemon_command()` points at `undo-daemon.exe`, for `undo start` and for autostart.
-* Autostart is the per-user Run key value `Undo`.
+* Autostart is the per-user Run key value `Undo`, which runs `undo-daemon.exe --tray`.
 * Build steps: [Installation › Building the installer](INSTALLATION.md#building-the-installer).
 
 **Linux:**
 
 * `uv tool install ./cli --with ./backend`, or the release archive from `scripts/build.py` (wheels + `installer/install.sh`).
 * Autostart is a systemd user unit, or a system unit through `services/linux/install_service.sh --system`.
+
+## Keeping the daemon running
+
+* **Guardian** (`daemon/guardian.py`): `undo-daemon --tray` (Windows, with a tray icon from `platform/tray_windows.py`, plain Win32 through ctypes) or `--guard` (headless, any OS).
+  * Checks every 15 seconds; on Windows also on `WM_POWERBROADCAST` resume and session unlock.
+  * Starts the daemon with `start_background` when it does not answer and no process holds `undo.lock`.
+  * Holds `guard.lock`, so one guardian runs per data directory.
+  * Leaves the daemon stopped while `daemon.stopped` exists.
+* **Why:** Windows can end windowless background processes during Modern Standby or shutdown; a process with a tray icon keeps running and restarts the daemon. Linux suspend pauses processes instead, and systemd's `Restart=on-failure` covers crashes.
+* **Uptime record** (`daemon/uptime.py`):
+  * the daemon writes `daemon.heartbeat` every minute (`{seen, running, reason}`), and `running: false` when it stops cleanly;
+  * at start, a gap of 90 s or more becomes `daemon.downtime.json`: *ended unexpectedly* if the last heartbeat still said running, otherwise *stopped by you* or *stopped*;
+  * `/daemon/shutdown` (`undo stop`, the app, the tray) writes `daemon.stopped`; the next daemon start, or a new guardian at sign-in, removes it;
+  * `StatusInfo.last_downtime` carries it to `undo status`, the TUI and the app.
 
 > [!NOTE]
 > Installed builds refuse to track Undo's own data directory and program folder.

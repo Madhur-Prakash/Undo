@@ -111,7 +111,7 @@ Paths are relative to `/api/v1`.
 |---|---|---|
 | `GET /ping` | (no auth) | `{app, version, api_version}` |
 | `GET /health` | | `HealthInfo` (pid, uptime, watchers, queue, captures, jobs, recovery, errors) |
-| `GET /status` | | `StatusInfo`; its `update` field is the daemon's last update check (`null` when `updates.check` is off). Reading it never goes online |
+| `GET /status` | | `StatusInfo`; its `update` field is the daemon's last update check (`null` when `updates.check` is off), and `last_downtime` the last time the daemon was down (`started_at`, `ended_at`, `seconds`, `reason`; `null` if never). Reading it never goes online |
 | `GET /updates?force=bool` | | `UpdateInfo` (`current`, `latest`, `update_available`, `url`, `checked_at`, `error`): the newest release on GitHub. Reuses a check from the last 6 hours unless `force=true` |
 | `GET /doctor` | | `DoctorCheck[]` |
 | `POST /daemon/shutdown` | | `{status}` |

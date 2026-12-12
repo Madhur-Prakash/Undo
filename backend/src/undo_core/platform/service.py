@@ -2,8 +2,9 @@
 
 Linux:   systemd unit (``--user`` by default, no root needed; ``system`` scope
          installs ``undo@.service`` running as a named user).
-Windows: a value named "Undo" in the per-user Run key (``RUN_KEY`` under HKEY_CURRENT_USER) that starts the
-         windowless daemon at sign-in. No administrator rights are needed (a scheduled
+Windows: a value named "Undo" in the per-user Run key (``RUN_KEY`` under HKEY_CURRENT_USER) that starts
+         ``undo-daemon --tray`` at sign-in: Undo's icon in the system tray, which starts the
+         daemon and starts it again when it ends (for example while the computer sleeps). No administrator rights are needed (a scheduled
          task with a logon trigger would need them). A real Windows service via pywin32
          (``services/windows``) is the machine-wide alternative and needs administrator rights.
 """
@@ -57,6 +58,27 @@ def daemon_command(paths: UndoPaths) -> list[str]:
         if pythonw.exists():
             exe = str(pythonw)
     return [exe, "-m", "undo_core.daemon", "--data-dir", str(paths.data_dir)]
+
+
+def tray_command(paths: UndoPaths) -> list[str]:
+    """The command the Run key starts: the tray icon and guardian, which runs the daemon."""
+    return [*daemon_command(paths), "--tray"]
+
+
+def start_tray(paths: UndoPaths) -> None:
+    """Launch the tray (guardian) detached. A second one exits at once (``guard.lock``)."""
+    flags = 0
+    for name in ("DETACHED_PROCESS", "CREATE_NEW_PROCESS_GROUP", "CREATE_NO_WINDOW"):
+        flags |= getattr(subprocess, name, 0)
+    subprocess.Popen(
+        tray_command(paths),
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        close_fds=True,
+        cwd=str(paths.data_dir),
+        creationflags=flags,
+    )
 
 
 # --------------------------------------------------------------------------- systemd
@@ -194,7 +216,7 @@ def _remove_legacy_task() -> None:
 
 
 def _install_task(paths: UndoPaths, *, start_now: bool = True) -> ServiceResult:
-    command = subprocess.list2cmdline(daemon_command(paths))
+    command = subprocess.list2cmdline(tray_command(paths))
     try:
         _run_key_set(command)
     except OSError as exc:
@@ -209,9 +231,14 @@ def _install_task(paths: UndoPaths, *, start_now: bool = True) -> ServiceResult:
             started = f"; daemon running (pid {info.pid})"
         except UndoError as exc:
             started = f"; could not start it now: {exc.message}"
+        try:
+            start_tray(paths)  # finds the daemon running, and keeps it running
+        except OSError as exc:
+            started += f"; could not start the tray icon: {exc}"
     return ServiceResult(
         True,
-        f"The daemon starts when you sign in (HKCU\\{RUN_KEY}\\{RUN_VALUE}){started}",
+        f"The daemon starts when you sign in, with Undo's icon in the system tray, and starts "
+        f"again after sleep (HKCU\\{RUN_KEY}\\{RUN_VALUE}){started}",
     )
 
 
@@ -244,13 +271,27 @@ def uninstall_autostart(*, system: bool = False) -> ServiceResult:
     raise UndoError("Autostart installation is supported on Linux and Windows")
 
 
-def autostart_status() -> str:
+def autostart_status(paths: UndoPaths | None = None) -> str:
     if IS_LINUX and shutil.which("systemctl"):
         r = _run(["systemctl", "--user", "is-enabled", UNIT_NAME])
         return f"systemd --user: {r.stdout.strip() or r.stderr.strip()}"
     if IS_WINDOWS:
         command = _run_key_get()
         if command:
-            return f"autostart at sign-in: installed\n  {command}"
-        return "autostart at sign-in: not installed (run `undo service install`)"
+            lines = [f"autostart at sign-in: installed\n  {command}"]
+            if "--tray" not in command:
+                lines.append(
+                    "  started by an earlier version: run `undo service install` again "
+                    "for the tray icon and the restart after sleep"
+                )
+        else:
+            lines = ["autostart at sign-in: not installed (run `undo service install`)"]
+        if paths is not None:
+            from undo_core.daemon.guardian import guardian_running  # avoid an import cycle
+
+            lines.append(
+                "tray icon and restart after sleep: "
+                + ("running" if guardian_running(paths) else "not running")
+            )
+        return "\n".join(lines)
     return "unsupported platform"

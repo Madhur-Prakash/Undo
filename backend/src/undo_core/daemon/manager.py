@@ -17,6 +17,7 @@ from undo_core import API_VERSION, __version__
 from undo_core.config.defaults import OPENED_KEEP_SECONDS
 from undo_core.config.token import ensure_token
 from undo_core.context import UndoContext
+from undo_core.daemon import uptime
 from undo_core.daemon.health import HealthState
 from undo_core.daemon.lifecycle import remove_daemon_info, startup_recovery, write_daemon_info
 from undo_core.daemon.locking import ProcessLock
@@ -111,6 +112,7 @@ class DaemonManager:
         self.api_url: str | None = None
         self._stop_requested = threading.Event()
         self._started = threading.Event()
+        self._user_stop = False  # stopped through the API (undo stop, Stop daemon)
 
     # ------------------------------------------------------------------ hooks
     def _enabled_roots(self) -> list[RootRef]:
@@ -171,6 +173,12 @@ class DaemonManager:
         )
 
     # ------------------------------------------------------------------ lifecycle
+    def request_stop_by_user(self) -> None:
+        """Stop asked for through the API: the tray and the guardian then leave it stopped."""
+        self._user_stop = True
+        uptime.mark_user_stopped(self.paths.data_dir)
+        self.request_stop()
+
     def request_stop(self) -> None:
         self._stop_requested.set()
         if self.server is not None:
@@ -293,6 +301,13 @@ class DaemonManager:
             lambda: service.verify_storage(full=True),
         )
         sched.add("maintenance", lambda: 30.0, maintenance)
+        # A sign of life for the next start: a run that ends without a clean stop is reported
+        # as down from its last heartbeat (see undo_core.daemon.uptime).
+        sched.add(
+            "heartbeat",
+            lambda: float(uptime.HEARTBEAT_SECONDS),
+            lambda: uptime.write_heartbeat(self.paths.data_dir),
+        )
         sched.add("checkpoint", lambda: 600.0, ctx.db.checkpoint)
         # Automatic snapshots: checks every 5 minutes which folders are due (off: job paused).
         sched.add(
@@ -341,6 +356,18 @@ class DaemonManager:
                 "daemon starting",
                 extra={"data_dir": str(self.paths.data_dir), "version": __version__},
             )
+            down = uptime.record_downtime_on_start(self.paths.data_dir)
+            if down is not None:
+                log.warning(
+                    "daemon was not running",
+                    extra={
+                        "since": down.started_at.isoformat(),
+                        "seconds": down.seconds,
+                        "reason": down.reason,
+                    },
+                )
+            uptime.clear_user_stopped(self.paths.data_dir)
+            uptime.write_heartbeat(self.paths.data_dir)
             self.state.recovery = startup_recovery(self.ctx)
             self._clear_opened(expired_only=False)  # temporary `undo open` copies
             self.service = UndoService(self.ctx, hooks=self)
@@ -348,7 +375,7 @@ class DaemonManager:
             self._start_components()
             from undo_core.api.app import create_app
 
-            app = create_app(self.service, token=token, on_shutdown=self.request_stop)
+            app = create_app(self.service, token=token, on_shutdown=self.request_stop_by_user)
             sock = self._bind(settings.api.host, settings.api.port)
             host, port = sock.getsockname()[:2]
             config = uvicorn.Config(app, log_level="warning", access_log=False, lifespan="off")
@@ -363,6 +390,10 @@ class DaemonManager:
             return 0
         finally:
             log.info("daemon stopping")
+            if self.ctx is not None:  # this run really started: remember it stopped cleanly
+                uptime.write_heartbeat(
+                    self.paths.data_dir, running=False, reason="user" if self._user_stop else None
+                )
             self._stop_components()
             remove_daemon_info(self.paths)
             if self.ctx is not None:
@@ -388,11 +419,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--console-log", action="store_true", help="Also log to stderr")
     parser.add_argument(
+        "--tray",
+        action="store_true",
+        help="Windows: show Undo in the system tray and keep the daemon running (restart it "
+        "after sleep or if it ends). Elsewhere the same as --guard",
+    )
+    parser.add_argument(
+        "--guard",
+        action="store_true",
+        help="Keep the daemon running without a tray icon: start it, and restart it if it ends",
+    )
+    parser.add_argument(
         "--setup",
         action="store_true",
         help="Set up the data directory first if it is not set up yet",
     )
     args = parser.parse_args(argv)
+    if args.tray or args.guard:
+        from undo_core.daemon.guardian import run_guardian
+
+        return run_guardian(args.data_dir, tray=args.tray)
     try:
         if args.setup:
             from undo_core.context import UndoContext

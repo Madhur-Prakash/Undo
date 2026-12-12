@@ -19,6 +19,7 @@ from sqlalchemy import delete, func, select, update
 from undo_core import API_VERSION, __version__, updates
 from undo_core.config.defaults import BUILTIN_EXCLUSIONS, OPENED_KEEP_SECONDS
 from undo_core.context import UndoContext
+from undo_core.daemon import uptime
 from undo_core.database.models import (
     Blob,
     BlobStatus,
@@ -195,6 +196,7 @@ class UndoService:
                 update=updates.from_saved(MetaRepository(s).get(updates.META_KEY))
                 if self.ctx.settings.updates.check
                 else None,
+                last_downtime=uptime.last_downtime(self.ctx.paths.data_dir),
             )
         return info
 

@@ -135,6 +135,26 @@ undo service install
 
 More: [Installation › Starting at sign-in](INSTALLATION.md#starting-at-sign-in).
 
+### The daemon stopped while the computer slept (Windows)
+
+**Cause:** Windows can end background programs during sleep (Modern Standby) or shutdown. The daemon is then gone until something starts it again.
+
+**Check:**
+
+```powershell
+undo status               # last down  <start> to <end> (<duration>), ended unexpectedly (sleep, ...)
+undo service status       # tray icon and restart after sleep: running
+```
+
+**Fix:** the [tray icon](INSTALLATION.md#the-tray-icon) starts the daemon again within seconds of waking. If `undo service status` says the tray is *not running*, or the registered command has no `--tray`:
+
+```powershell
+undo service install
+```
+
+* Changes made while the daemon was down are found by the rescan it runs when it starts.
+* Linux: systemd restarts the daemon (`Restart=on-failure`); see [Installation › After sleep](INSTALLATION.md#after-sleep-a-crash-or-a-killed-process).
+
 ### Undo uses the old data directory after moving it
 
 **Cause:** `UNDO_HOME` is not visible yet (an old terminal or app session), or autostart still has the old path.

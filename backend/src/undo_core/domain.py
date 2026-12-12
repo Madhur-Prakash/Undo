@@ -384,6 +384,17 @@ class HealthInfo(_Model):
     recovery: RecoveryInfo | None = None
 
 
+class Downtime(_Model):
+    """The last time the daemon was not running, from its last sign of life to its next start."""
+
+    started_at: datetime  # last heartbeat of the previous run (within about a minute)
+    ended_at: datetime  # when the daemon started again
+    seconds: float
+    # "ended unexpectedly" (killed: sleep, shutdown, Task Manager, a crash),
+    # "stopped by you" (undo stop, Stop daemon) or "stopped"
+    reason: str
+
+
 class StatusInfo(_Model):
     initialized: bool
     data_dir: str
@@ -400,6 +411,8 @@ class StatusInfo(_Model):
     # The last update check (saved by the daemon; reading status never goes online).
     # None when updates.check is off or no check has run yet.
     update: UpdateInfo | None = None
+    # The last time the daemon was not running (from the daemon's heartbeat file).
+    last_downtime: Downtime | None = None
 
 
 class DiffRow(_Model):

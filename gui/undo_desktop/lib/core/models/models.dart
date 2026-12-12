@@ -71,7 +71,10 @@ class StatusInfo {
       skippedCount = _i(j['skipped_count']),
       storedBytes = _i(j['stored_bytes']),
       logicalBytes = _i(j['logical_bytes']),
-      update = j['update'] == null ? null : UpdateInfo.fromJson(j['update'] as Map<String, dynamic>);
+      update = j['update'] == null ? null : UpdateInfo.fromJson(j['update'] as Map<String, dynamic>),
+      lastDowntime = j['last_downtime'] == null
+          ? null
+          : Downtime.fromJson(j['last_downtime'] as Map<String, dynamic>);
   final String dataDir;
   final bool daemonRunning;
   final HealthInfo? daemon;
@@ -86,6 +89,33 @@ class StatusInfo {
 
   /// The daemon's last update check; null when updates.check is off or none ran yet.
   final UpdateInfo? update;
+
+  /// When the daemon was last down (for example while the computer slept); null if never.
+  final Downtime? lastDowntime;
+}
+
+/// A time the daemon was not running, worked out when it started again.
+class Downtime {
+  Downtime.fromJson(Map<String, dynamic> j)
+    : startedAt = DateTime.parse(j['started_at'] as String).toLocal(),
+      endedAt = DateTime.parse(j['ended_at'] as String).toLocal(),
+      seconds = (j['seconds'] as num).toDouble(),
+      reason = j['reason'] as String? ?? '';
+  final DateTime startedAt;
+  final DateTime endedAt;
+  final double seconds;
+  final String reason;
+
+  /// "45 s", "12 min", "3 h 14 min" or "4 days", as the CLI and the tray show it.
+  String get durationText {
+    if (seconds < 60) return '${seconds.toInt()} s';
+    final minutes = seconds ~/ 60;
+    if (minutes < 60) return '$minutes min';
+    final hours = minutes ~/ 60;
+    final rest = minutes % 60;
+    if (hours < 48) return rest == 0 ? '$hours h' : '$hours h $rest min';
+    return '${hours ~/ 24} days';
+  }
 }
 
 /// The newest Undo release on GitHub, compared with the running version.

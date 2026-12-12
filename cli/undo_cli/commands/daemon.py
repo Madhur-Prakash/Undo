@@ -9,6 +9,8 @@ from pathlib import Path
 
 import typer
 from rich.text import Text
+from undo_core.daemon import uptime
+from undo_core.daemon.guardian import guardian_running
 from undo_core.daemon.lifecycle import discover, start_background, stop_daemon
 from undo_core.daemon.manager import DaemonManager
 from undo_core.platform.service import autostart_status, install_autostart, uninstall_autostart
@@ -59,7 +61,18 @@ def _status_payload(ctx: typer.Context) -> dict:
     finally:
         backend.close()
     status["daemon_running"] = found is not None
+    if "last_downtime" not in status:  # a daemon older than this version
+        down = uptime.last_downtime(paths.data_dir)
+        status["last_downtime"] = down.model_dump(mode="json") if down else None
+    status["guardian_running"] = guardian_running(paths)
     return status
+
+
+def _downtime_text(down: dict) -> str:
+    """e.g. "12 Dec 12:23 to 12 Dec 15:37 (3 h 14 min), ended unexpectedly (sleep, ...)"."""
+    start = render.when(down["started_at"], seconds=False)
+    end = render.when(down["ended_at"], seconds=False)
+    return f"{start} to {end} ({uptime.format_duration(down['seconds'])}), {down['reason']}"
 
 
 def register(app: typer.Typer) -> None:
@@ -127,6 +140,10 @@ def register(app: typer.Typer) -> None:
                 else Text("stopped", style="yellow"),
             ),
         ]
+        if data.get("guardian_running"):
+            rows.append(("kept running", "yes, by the tray icon (restarts it after sleep)"))
+        if data.get("last_downtime"):
+            rows.append(("last down", _downtime_text(data["last_downtime"])))
         if d:
             rows += [
                 ("pid / uptime", f"{d['pid']} / {int(d['uptime_seconds'])}s"),
@@ -279,8 +296,8 @@ def register(app: typer.Typer) -> None:
         (render.success if result.ok else render.error)(result.message)
 
     @service_app.command("status")
-    def service_status() -> None:
+    def service_status(ctx: typer.Context) -> None:
         """Show whether automatic startup is installed."""
-        render.console.print(autostart_status())
+        render.console.print(autostart_status(state(ctx).paths))
 
     app.add_typer(service_app, name="service")

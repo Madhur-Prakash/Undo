@@ -9,10 +9,22 @@ from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal
 from textual.widgets import Button, DataTable, Label, Static
+from undo_core.daemon.uptime import format_duration
 from undo_core.utils.errors import UndoError
 
 from undo_cli.output.render import size, when
 from undo_cli.tui.widgets.common import DataPane, StatCard
+
+
+def downtime_line(down: dict[str, Any] | None) -> str:
+    """When the daemon was last down, e.g. after the computer slept; empty if never."""
+    if not down:
+        return ""
+    return escape(
+        f"Last down: {when(down['started_at'], seconds=False)} to "
+        f"{when(down['ended_at'], seconds=False)} ({format_duration(down['seconds'])}), "
+        f"{down['reason']}"
+    )
 
 
 def update_line(info: dict[str, Any] | None, *, markup: bool = True) -> str:
@@ -111,6 +123,9 @@ class DashboardPane(DataPane):
                 detail += "\n[red]" + "\n".join(errors) + "[/red]"
         else:
             detail = "[yellow]Daemon not running: changes are only recorded when you scan. Press 'Start daemon'.[/yellow]"
+        down = downtime_line(st.get("last_downtime"))
+        if down:
+            detail += f"\n[dim]{down}[/dim]"
         self.query_one("#daemon-detail", Static).update(detail)
         self.query_one("#update", Static).update(update_line(st.get("update")))
         act = self.query_one("#activity", DataTable)

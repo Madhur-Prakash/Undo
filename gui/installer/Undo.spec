@@ -21,7 +21,7 @@ hidden = (
     + collect_submodules("rich._unicode_data")
     + collect_submodules("sqlalchemy.dialects.sqlite")
 )
-datas = collect_data_files("textual")  # built-in CSS
+datas = collect_data_files("textual") + collect_data_files("undo_core")  # built-in CSS; the tray icon
 
 
 def analysis(script):

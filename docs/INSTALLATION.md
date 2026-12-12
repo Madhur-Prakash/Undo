@@ -119,7 +119,7 @@ More on exclusions: [CLI › Exclusions](CLI.md#exclusions).
 | Add the undo command to PATH | on | `undo` and `undo tui` work in any **new** terminal |
 | Create a desktop shortcut | off | A desktop icon for the app |
 
-* *Start at sign-in* runs `undo service install`: the value `Undo` in your per-user Run key. Switch it off under *Settings › Apps › Startup*.
+* *Start at sign-in* runs `undo service install`: the value `Undo` in your per-user Run key, which starts Undo's [tray icon](#the-tray-icon). Switch it off under *Settings › Apps › Startup*.
 * *Add to PATH* adds `%LOCALAPPDATA%\Programs\Undo\backend` to your user `PATH`.
 * Setup also creates the data directory (`undo setup`), starts the daemon, and offers to open the app.
 
@@ -133,6 +133,7 @@ undo --version            # e.g. undo 2.2.2
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
+                          # tray icon and restart after sleep: running
 ```
 
 If `undo service status` says *not installed*:
@@ -181,9 +182,10 @@ Day-to-day use: [Using Undo](#using-undo-any-platform).
 
 ### Starting at sign-in
 
-* The daemon starts at sign-in through the value `Undo` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
-* That value runs `"…\Programs\Undo\backend\undo-daemon.exe" --data-dir "…\Undo"`.
+* Undo starts at sign-in through the value `Undo` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+* That value runs `"…\Programs\Undo\backend\undo-daemon.exe" --data-dir "…\Undo" --tray`: the [tray icon](#the-tray-icon), which starts the daemon and keeps it running.
 * No administrator rights are needed.
+* Registered by a build before the tray icon? `undo service status` says so; run `undo service install` once.
 
 ```powershell
 undo service status       # installed or not, and the registered command
@@ -206,6 +208,42 @@ reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v Undo
 > * It starts at **sign-in**, not at boot.
 > * Changes made while you are signed out are found by the rescan the daemon runs when it starts.
 > * To record changes when nobody is signed in, use the [machine-wide service](#machine-wide-windows-service-optional-advanced).
+
+### The tray icon
+
+* Undo's icon sits in the notification area, next to the clock. It may be under the *^* arrow; drag it out to keep it visible.
+* It is a small guardian (`undo-daemon.exe --tray`) beside the daemon:
+  * every 15 seconds it checks that the daemon answers, and starts it if not;
+  * it checks again right after the computer wakes from sleep and when you unlock it;
+  * Windows can end background programs during sleep (Modern Standby); the tray brings the daemon back within seconds and shows a notification;
+  * a daemon you stopped on purpose (`undo stop`, *Stop* in the app or the tray) stays stopped until you start it again.
+* Left-click: open the Undo app. Right-click: the menu.
+
+| Menu item | What it does |
+|---|---|
+| *Undo is running* (grey) | The daemon's state |
+| *Last down* (grey) | When the daemon was last not running, and why |
+| Open Undo | Opens the desktop app |
+| Open terminal dashboard | `undo tui` in a new terminal |
+| Start / Stop / Restart daemon | The same as `undo start`, `undo stop`, `undo restart` |
+| Open log folder | `undo.log` (daemon) and `guardian.log` (tray) |
+| Exit tray | Closes the icon; the daemon keeps running, but nothing restarts it until you sign in again |
+
+**When was the daemon last down?**
+
+```powershell
+undo status               # last down  2026-12-12 12:23 to 2026-12-12 15:37 (3 h 14 min), ended unexpectedly (sleep, ...)
+```
+
+* The app shows the same line on *Overview* (Daemon card), and the TUI on its dashboard.
+* Short restarts (an update, `undo restart`) are not reported.
+
+**Is the tray running?**
+
+```powershell
+undo service status       # tray icon and restart after sleep: running
+Get-Content "$env:LOCALAPPDATA\Undo\logs\guardian.log" -Tail 20
+```
 
 ### Updating
 
@@ -487,6 +525,28 @@ If you set up Option A before, remove it first, so only one daemon runs:
 ```sh
 sudo sh ~/undo/services/linux/uninstall_service.sh --system
 ```
+
+#### After sleep, a crash, or a killed process
+
+* Both units have `Restart=on-failure` (`RestartSec=5`): systemd starts the daemon again 5 seconds after it ends unexpectedly.
+* Suspend on Linux pauses the daemon and resumes it on wake; it keeps running.
+* There is no tray icon on Linux.
+* When was it last down?
+
+```sh
+undo status                                 # last down  <start> to <end> (<duration>), <reason>
+journalctl --user -u undo --since today     # Option B; Option A: sudo journalctl -u undo
+```
+
+**Without systemd** (a container, WSL without systemd, a desktop session script): run the guardian, which checks every 15 seconds and starts the daemon if it does not answer:
+
+```sh
+nohup undo-daemon --guard >/dev/null 2>&1 &   # from source: python -m undo_core.daemon --guard
+```
+
+* Only one guardian runs per data directory; a second one exits at once.
+* A daemon you stopped with `undo stop` stays stopped until `undo start`.
+* Log: `logs/guardian.log` in the data directory.
 
 ### 6. Check exclusions, then track folders
 

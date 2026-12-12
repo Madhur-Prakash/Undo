@@ -3339,6 +3339,37 @@
         ],
         "title": "DoctorCheck"
       },
+      "Downtime": {
+        "properties": {
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "ended_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ended At"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "ended_at",
+          "seconds",
+          "reason"
+        ],
+        "title": "Downtime",
+        "description": "The last time the daemon was not running, from its last sign of life to its next start."
+      },
       "DryRunRequest": {
         "properties": {
           "dry_run": {
@@ -5539,6 +5570,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/UpdateInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_downtime": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Downtime"
               },
               {
                 "type": "null"
