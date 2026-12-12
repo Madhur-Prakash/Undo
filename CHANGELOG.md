@@ -5,6 +5,23 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Documentation
+
+- The docs were rebuilt: short points instead of long paragraphs, and every command in its own
+  copyable code block.
+  - Every page has the same header (release, platform and audience tags), a navigation bar, a
+    contents list, and previous / next links, so the docs read in order from the
+    [documentation index](docs/README.md).
+  - Pages link to the related sections of each other; tips and warnings stand out as callouts.
+  - [Local API](docs/API.md) endpoints are grouped by area; [Troubleshooting](docs/TROUBLESHOOTING.md)
+    gives every problem a cause, a fix and the command to run.
+- Fixed: [Development](docs/DEVELOPMENT.md) showed the old `track` command (renamed `init` in
+  2.0.0), and [Contributing](CONTRIBUTING.md) recommended `make format`, which also reformats
+  every Dart file.
+- [CLI › Settings](docs/CLI.md#settings): `api.allow_remote` has its own row.
+
 ## [2.2.2] - 2026-12-11
 
 Bug fixes for automatic-snapshot settings.
@@ -707,6 +724,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[Unreleased]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.2...HEAD
 [2.2.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0
