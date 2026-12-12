@@ -1,19 +1,30 @@
-# Development
+<div align="center">
 
-> **Undo docs** · [Index](README.md) · [Installation](INSTALLATION.md) · [CLI](CLI.md) · [Recovery](RECOVERY.md) · [Troubleshooting](TROUBLESHOOTING.md) · **Development** · [Architecture](ARCHITECTURE.md) · [Storage](STORAGE.md) · [API](API.md) · [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md)
-How to work on Undo: set up a checkout, run each part, check your changes, and try them on a real
-installation with the update scripts. For how to report bugs and open pull requests, see
-[CONTRIBUTING.md](../CONTRIBUTING.md); for security problems, [SECURITY.md](../SECURITY.md).
+# 🛠️ Development
 
-**On this page:**
+**Set up a checkout, run each part, check your changes, try them on a real install, and release.**
 
-* [Repository layout](#repository-layout)
-* [Setup](#setup)
-* [Running each part](#running-each-part)
-* [Checks before you commit](#checks-before-you-commit)
-* [Trying your changes on a real install](#trying-your-changes-on-a-real-install)
-* [Releasing](#releasing)
-* [Conventions](#conventions)
+[![Latest release](https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80)](https://github.com/Madhur-Prakash/Undo/releases/latest)
+![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=uv&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B?logo=flutter&logoColor=white)
+![Lint](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
+![Types](https://img.shields.io/badge/types-mypy-2A6DB2)
+![For](https://img.shields.io/badge/for-contributors-B8860B)
+
+[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · **Develop**
+
+</div>
+
+---
+
+* Reporting bugs and opening pull requests: [CONTRIBUTING.md](../CONTRIBUTING.md).
+* Security problems: [SECURITY.md](../SECURITY.md).
+* How the code fits together: [Architecture](ARCHITECTURE.md).
+
+**On this page**
+
+[Repository layout](#repository-layout) · [Setup](#setup) · [Running each part](#running-each-part) · [Checks before you commit](#checks-before-you-commit) · [Trying your changes on a real install](#trying-your-changes-on-a-real-install) · [Releasing](#releasing) · [Conventions](#conventions)
 
 ---
 
@@ -28,15 +39,15 @@ installation with the update scripts. For how to report bugs and open pull reque
 | `gui/assets/` | The app icon (`undo.ico`, `undo.png`) |
 | `services/` | systemd unit and scripts (Linux), pywin32 service (Windows) |
 | `packaging/linux/` | Linux release-archive installer and `.desktop` entry |
-| `scripts/` | Task runner, build, release, update scripts (below) |
+| `scripts/` | Task runner, build, release and update scripts (below) |
 | `docs/` | This documentation |
 
-The backend is the only place with logic. The CLI, the dashboard and the app all call the same
-operations: in-process, or through the daemon's API. See [Architecture](ARCHITECTURE.md).
+> [!NOTE]
+> The backend is the only place with logic. The CLI, the dashboard and the app all call the same operations: in-process, or through the daemon's [API](API.md).
 
 ## Setup
 
-You need:
+**You need:**
 
 * [uv](https://docs.astral.sh/uv/). It installs Python 3.12 from `.python-version`.
 * For the app: [Flutter](https://flutter.dev).
@@ -53,11 +64,10 @@ make setup            # or: ./make.sh setup   (Git Bash / no make)   or: python 
 * sets up a **separate development data directory**, `.dev-home/`;
 * runs `flutter pub get`.
 
-All `make` targets that run Undo use `UNDO_HOME=.dev-home`, so development never touches the
-history of an Undo you have installed.
+> [!TIP]
+> All `make` targets that run Undo use `UNDO_HOME=.dev-home`, so development never touches the history of an Undo you have installed.
 
-Every target works three ways: `make <target>`, `./make.sh <target>` (Git Bash on Windows) and
-`python scripts/dev.py <target>`.
+Every target works three ways: `make <target>`, `./make.sh <target>` (Git Bash on Windows) and `python scripts/dev.py <target>`.
 
 | Target | What it does |
 |---|---|
@@ -80,7 +90,7 @@ Start the daemon in one terminal and use it from another:
 
 ```sh
 make backend                       # daemon, console logs, data in .dev-home/
-make cli ARGS="track ~/scratch"    # a throwaway folder to experiment with
+make cli ARGS="init ~/scratch"     # a throwaway folder to experiment with
 make cli ARGS="status"
 make tui
 make gui
@@ -95,7 +105,8 @@ uv run python -m undo_core.daemon --console-log
 uv run undo init ~/scratch
 ```
 
-Use a throwaway folder such as `~/scratch` while developing, not your real documents.
+> [!WARNING]
+> Use a throwaway folder such as `~/scratch` while developing, not your real documents.
 
 ## Checks before you commit
 
@@ -110,20 +121,20 @@ cd gui/undo_desktop && flutter test
 
 | Folder | What it tests |
 |---|---|
-| `backend/tests/unit/` | Hashing, blob store, exclusions, settings, versioning, retention and GC, restore safety, autostart, checkpoint |
+| `backend/tests/unit/` | Hashing, blob store, exclusions, settings, versioning, schedules, export, update check, retention and GC, restore safety, autostart, checkpoint |
 | `backend/tests/integration/` | A real daemon (watcher, API, auth, ownership, restart), the CLI, the TUI |
 | `backend/tests/filesystem/` | Event processing, symlinks, case sensitivity, permissions |
 | `backend/tests/recovery/` | Crash recovery |
 | `backend/tests/stress/` | Many files, concurrent captures, GC racing with capture |
+| `gui/undo_desktop/test/` | Widget tests: formatting, models, toolbar layout, the snapshot, export, update and settings screens |
 
-Tests that cannot run on a platform skip themselves with a reason. For example, symlink tests
-need Developer Mode on Windows, and POSIX-permission tests need Linux.
+* Tests that cannot run on a platform skip themselves with a reason.
+* For example, symlink tests need Developer Mode on Windows, and POSIX-permission tests need Linux.
 
 ## Trying your changes on a real install
 
 * Tests run against throwaway data directories.
-* To see a change working on a **real installation**, use the update scripts. That covers
-  autostart, the real data directory, the installed app, and the server's systemd service.
+* To see a change working on a **real installation**, use the update scripts: they cover autostart, the real data directory, the installed app, and the server's systemd service.
 * The scripts install **whatever code is checked out**: a local branch as well as `git pull`.
 
 ### On Windows (Git Bash)
@@ -135,12 +146,11 @@ bash scripts/update_windows.sh --dev          # for a `uv tool install` setup in
 bash scripts/update_windows.sh --pull         # git pull first
 ```
 
-The default mode tests exactly what users get: the frozen `undo.exe` and `undo-daemon.exe`, the
-Flutter release build and the installer's steps. It:
+The default mode tests exactly what users get (the frozen `undo.exe` and `undo-daemon.exe`, the Flutter release build, the installer's steps). It:
 
-1. builds the installer (logs in `gui/installer/build/`),
-2. closes the app and stops the daemon,
-3. installs silently with *start at sign-in* and *add to PATH*,
+1. builds the installer (logs in `gui/installer/build/`);
+2. closes the app and stops the daemon;
+3. installs silently with *start at sign-in* and *add to PATH*;
 4. prints `undo --version`, `undo status` and `undo service status`.
 
 Then open a **new** terminal and try your change with `undo …`, or open the app.
@@ -157,15 +167,25 @@ bash scripts/update_linux.sh --pull           # git pull first
 
 The script:
 
-* detects how the daemon runs: systemd user service, system service, `undo start`, or not
-  running;
+* detects how the daemon runs: systemd user service, system service, `undo start`, or not running;
 * stops it and reinstalls;
 * applies migrations and new default settings (`undo setup`);
 * restarts the daemon, waits until it answers, and prints `undo status`.
 
-**`--editable`** installs the checkout itself rather than a copy. After that, Python edits on the
-server only need a daemon restart (`systemctl --user restart undo`), not a reinstall. That is
-handy while iterating on a server; switch back with a plain `update_linux.sh` run.
+**`--editable`** installs the checkout itself rather than a copy:
+
+* After that, Python edits on the server need only a daemon restart, not a reinstall:
+
+  ```sh
+  systemctl --user restart undo
+  ```
+
+* Handy while iterating on a server.
+* Switch back to a normal install with a plain run:
+
+  ```sh
+  bash scripts/update_linux.sh
+  ```
 
 ### What to check after an update
 
@@ -176,96 +196,121 @@ undo service status      # autostart still installed
 undo logs -n 50          # anything unexpected at startup
 ```
 
-A schema migration or a new settings default is applied on the first start of the new code.
-Data written by an older version stays readable.
+* A schema migration or a new settings default is applied on the first start of the new code.
+* Data written by an older version stays readable.
 
 ## Releasing
 
-1. Move the *Unreleased* entries in [CHANGELOG.md](../CHANGELOG.md) under a new version heading,
-   with a compare link at the bottom.
-2. Set the version everywhere: `uv run python scripts/release.py X.Y.Z --no-build`. This updates
-   both Python packages, `__version__`, the Flutter `pubspec.yaml`, `uv.lock`, and the
-   `VERSION=` line of the Linux download commands in README.md and INSTALLATION.md. Then:
-   * `uv run python scripts/dev.py docs` regenerates `docs/API_OPENAPI.json`;
-   * update the supported version in [SECURITY.md](../SECURITY.md) and the `undo --version`
-     example in [INSTALLATION.md](INSTALLATION.md).
-3. Run the checks above, then build the Windows installer
-   ([how](INSTALLATION.md#building-the-installer)). It is written to
-   `gui/installer/Undo-Setup-X.Y.Z.exe`; `bash scripts/update_windows.sh` builds it and installs it
-   on this computer.
-4. Build the Linux release archive **on a Linux machine** (any one with uv and the checkout; with
-   Flutter installed it also contains the desktop app, without it the archive is server-only):
+> [!IMPORTANT]
+> Finished files go in `releases/` (git-ignored), one per version, with the same name from the build to the release page. Nothing is renamed.
 
-```sh
-cd ~/undo
-git pull
-python3 scripts/build.py                    # writes dist/undo-linux-X.Y.Z.tar.gz
-sha256sum dist/undo-linux-X.Y.Z.tar.gz      # line for SHA256SUMS.txt
-```
+1. **Changelog.** Move the *Unreleased* entries in [CHANGELOG.md](../CHANGELOG.md) under a new version heading, with a compare link at the bottom.
 
-5. Copy the archive to the computer you publish from (run this **there**, in the checkout), or
-   upload it from the Linux machine with `gh release upload vX.Y.Z dist/undo-linux-X.Y.Z.tar.gz`:
+2. **Version.** Set it everywhere: both Python packages, `__version__`, the Flutter `pubspec.yaml`, `uv.lock`, and the `VERSION=` line of the Linux download commands in README.md and INSTALLATION.md:
 
-```sh
-scp user@server:~/undo/dist/undo-linux-X.Y.Z.tar.gz releases/linux/
-```
+   ```sh
+   uv run python scripts/release.py X.Y.Z --no-build
+   uv run python scripts/dev.py docs          # regenerates docs/API_OPENAPI.json
+   ```
 
-6. Keep the finished files in `releases/` (git-ignored), one per version, and leave nothing in
-   `gui/installer/` or `dist/`. Every file keeps the same name from the build to the release
-   page; nothing is renamed:
+   Then update by hand: the supported version in [SECURITY.md](../SECURITY.md), and the `undo --version` example in [INSTALLATION.md](INSTALLATION.md).
 
-| Built as | Kept as | Uploaded as |
-|---|---|---|
-| `gui/installer/Undo-Setup-X.Y.Z.exe` | `releases/windows/Undo-Setup-X.Y.Z.exe` | `Undo-Setup-X.Y.Z.exe` |
-| `dist/undo-linux-X.Y.Z.tar.gz` (on Linux) | `releases/linux/undo-linux-X.Y.Z.tar.gz` | `undo-linux-X.Y.Z.tar.gz` |
+3. **Windows installer.** Run the checks above, then build it ([how](INSTALLATION.md#building-the-installer)). It is written to `gui/installer/Undo-Setup-X.Y.Z.exe`. This builds it and installs it on this computer:
 
-7. Check the archive before publishing: its wheels must be `undo_cli-X.Y.Z` and `undo_core-X.Y.Z`.
+   ```sh
+   bash scripts/update_windows.sh
+   ```
 
-```sh
-tar -tzf releases/linux/undo-linux-X.Y.Z.tar.gz | grep whl
-```
+4. **Linux archive**, on a Linux machine (any one with uv and the checkout; with Flutter it also contains the desktop app, without it the archive is server-only):
 
-8. Optional: write `SHA256SUMS.txt` with one line per file
-   (`sha256sum Undo-Setup-X.Y.Z.exe undo-linux-X.Y.Z.tar.gz > SHA256SUMS.txt`) so people can
-   check downloads.
-9. Commit, tag `vX.Y.Z`, push, and create a GitHub release. Attach `Undo-Setup-X.Y.Z.exe` and
-   `undo-linux-X.Y.Z.tar.gz` exactly as they are named in `releases/`, plus `SHA256SUMS.txt` if
-   made. The Linux download commands in the README and INSTALLATION.md link to
-   `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the name must match.
+   ```sh
+   cd ~/undo
+   git pull
+   python3 scripts/build.py                    # writes dist/undo-linux-X.Y.Z.tar.gz
+   sha256sum dist/undo-linux-X.Y.Z.tar.gz      # line for SHA256SUMS.txt
+   ```
+
+5. **Copy the archive** to the computer you publish from (run this **there**, in the checkout):
+
+   ```sh
+   scp user@server:~/undo/dist/undo-linux-X.Y.Z.tar.gz releases/linux/
+   ```
+
+   Or upload it from the Linux machine:
+
+   ```sh
+   gh release upload vX.Y.Z dist/undo-linux-X.Y.Z.tar.gz
+   ```
+
+6. **Keep the finished files** in `releases/`, and leave nothing in `gui/installer/` or `dist/`:
+
+   | Built as | Kept as | Uploaded as |
+   |---|---|---|
+   | `gui/installer/Undo-Setup-X.Y.Z.exe` | `releases/windows/Undo-Setup-X.Y.Z.exe` | `Undo-Setup-X.Y.Z.exe` |
+   | `dist/undo-linux-X.Y.Z.tar.gz` (on Linux) | `releases/linux/undo-linux-X.Y.Z.tar.gz` | `undo-linux-X.Y.Z.tar.gz` |
+
+7. **Check the archive** before publishing: its wheels must be `undo_cli-X.Y.Z` and `undo_core-X.Y.Z`.
+
+   ```sh
+   tar -tzf releases/linux/undo-linux-X.Y.Z.tar.gz | grep whl
+   ```
+
+8. **Optional checksums**, one line per file, so people can check downloads:
+
+   ```sh
+   sha256sum Undo-Setup-X.Y.Z.exe undo-linux-X.Y.Z.tar.gz > SHA256SUMS.txt
+   ```
+
+9. **Publish.** Commit, tag `vX.Y.Z`, push, and create a GitHub release. Attach `Undo-Setup-X.Y.Z.exe` and `undo-linux-X.Y.Z.tar.gz` exactly as they are named in `releases/`, plus `SHA256SUMS.txt` if made.
+
+   ```sh
+   git tag -a vX.Y.Z -m "Undo X.Y.Z"
+   git push origin main vX.Y.Z
+   ```
+
+> [!WARNING]
+> The Linux download commands in the README and INSTALLATION.md link to `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the uploaded name must match exactly.
 
 ### Release file names
 
-* From 2.1.2 on, every release file carries its version: `Undo-Setup-X.Y.Z.exe` and
-  `undo-linux-X.Y.Z.tar.gz`. The name is the same when built, in `releases/`, and on GitHub.
-* Do not rename files of releases already published. 1.0.0 to 2.1.1 have `undo-linux.tar.gz`,
-  and their changelog entries and old links use that name.
-* There is no fixed "latest" file name, so `releases/latest/download/...` links do not work
-  for the Linux archive. The docs give two download commands instead
-  ([Installation › Linux server](INSTALLATION.md#2-install-undo)):
+* From 2.1.2 on, every release file carries its version: `Undo-Setup-X.Y.Z.exe` and `undo-linux-X.Y.Z.tar.gz`. The name is the same when built, in `releases/`, and on GitHub.
+* Do not rename files of releases already published. 1.0.0 to 2.1.1 have `undo-linux.tar.gz`, and their changelog entries and old links use that name.
+* There is no fixed "latest" file name, so `releases/latest/download/...` links do not work for the Linux archive. The docs give two download commands instead ([Installation › Linux server](INSTALLATION.md#2-install-undo)):
   * one with a `VERSION=X.Y.Z` line, which `scripts/release.py` updates on each bump;
-  * one that asks GitHub's API for the newest release
-    ([Always the newest release](INSTALLATION.md#always-the-newest-release)). It finds the
-    archive by the pattern `undo-linux-*.tar.gz`, so keep that name pattern.
+  * one that asks GitHub's API for the newest release ([Always the newest release](INSTALLATION.md#always-the-newest-release)). It finds the archive by the pattern `undo-linux-*.tar.gz`, so keep that name pattern.
 
 ## Conventions
 
-* Python 3.12+, type-annotated and checked with mypy, formatted and linted with ruff.
-* All business logic lives in `undo_core`. Clients only call `UndoService` operations, through
-  `LocalBackend` or the API.
-* Every write goes through a short `BEGIN IMMEDIATE` transaction. Slow work (hashing,
-  compression) happens before it. See [Architecture › Concurrency model](ARCHITECTURE.md#concurrency-model).
-* Never write file content without verifying it, and never overwrite a user's file without
-  versioning it first. See [Recovery › Restore guarantees](RECOVERY.md#restore-guarantees).
-* New behaviour gets a test. User-visible changes get a [CHANGELOG](../CHANGELOG.md) entry and,
-  if needed, a docs update.
-* Shell scripts (`*.sh`) are executable and use LF line endings:
-  * [`.gitattributes`](../.gitattributes) keeps them LF, also on Windows.
-  * Git attributes cannot set the executable bit. Add a new script with
-    `git add --chmod=+x path/to/script.sh`, then check with `git ls-files -s -- '*.sh'`: each
-    line must start with `100755`.
-  * In the docs, run scripts with `sh` or `bash` (`sudo sh services/linux/install_service.sh`), so
-    they work even from a copy that lost the executable bit.
+| Area | Rule |
+|---|---|
+| Python | 3.12+, type-annotated and checked with mypy, formatted and linted with ruff |
+| Logic | All business logic lives in `undo_core`. Clients only call `UndoService` operations, through `LocalBackend` or the API. |
+| Writes | Every write goes through a short `BEGIN IMMEDIATE` transaction; slow work (hashing, compression) happens before it ([Concurrency model](ARCHITECTURE.md#concurrency-model)) |
+| Safety | Never write file content without verifying it, and never overwrite a user's file without versioning it first ([Restore guarantees](RECOVERY.md#restore-guarantees)) |
+| Changes | New behaviour gets a test. User-visible changes get a [CHANGELOG](../CHANGELOG.md) entry and, if needed, a docs update. |
+| Database | A schema change is a new `backend/src/undo_core/database/migrations/mNNNN_*.py` with `upgrade(conn)`; it runs by itself when a data directory is opened |
+
+**Shell scripts** (`*.sh`) are executable and use LF line endings:
+
+* [`.gitattributes`](../.gitattributes) keeps them LF, also on Windows.
+* Git attributes cannot set the executable bit. Add a new script with:
+
+  ```sh
+  git add --chmod=+x path/to/script.sh
+  ```
+
+* Then check: each line must start with `100755`.
+
+  ```sh
+  git ls-files -s -- '*.sh'
+  ```
+
+* In the docs, run scripts with `sh` or `bash` (`sudo sh services/linux/install_service.sh`), so they work even from a copy that lost the executable bit.
 
 ---
 
-Related: [Architecture](ARCHITECTURE.md) · [Installation › Building the installer](INSTALLATION.md#building-the-installer) · [Troubleshooting](TROUBLESHOOTING.md)
+<div align="center">
+
+[← Previous: Architecture](ARCHITECTURE.md) · [Docs home](README.md) · [Contributing →](../CONTRIBUTING.md)
+
+</div>
