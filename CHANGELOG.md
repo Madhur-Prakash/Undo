@@ -45,6 +45,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   2.0.0), and [Contributing](CONTRIBUTING.md) recommended `make format`, which also reformats
   every Dart file.
 - [CLI › Settings](docs/CLI.md#settings): `api.allow_remote` has its own row.
+- The tray icon and the restart after sleep are documented:
+  [Installation › The tray icon](docs/INSTALLATION.md#the-tray-icon), what happens on Linux
+  ([After sleep, a crash, or a killed process](docs/INSTALLATION.md#after-sleep-a-crash-or-a-killed-process)),
+  [Troubleshooting](docs/TROUBLESHOOTING.md#the-daemon-stopped-while-the-computer-slept-windows),
+  the `undo-daemon` options in [CLI](docs/CLI.md), the guardian in
+  [Architecture](docs/ARCHITECTURE.md#keeping-the-daemon-running), and the new data-directory
+  files in [Storage](docs/STORAGE.md).
 
 ## [2.2.2] - 2026-12-11
 
