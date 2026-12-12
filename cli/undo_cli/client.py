@@ -183,12 +183,19 @@ class LocalBackend(Backend):
         if op == "health":
             return None
         needs_lock = op in WRITE_OPS and not (op in _DRY_RUN_CAPABLE and kwargs.get("dry_run"))
-        if needs_lock and not self.lock.held:
+        # Hold the lock only for this call: the TUI stays open for a long time, and keeping the
+        # lock would make `undo start` and the app's daemon start fail with "locked".
+        took_lock = needs_lock and not self.lock.held
+        if took_lock:
             self.lock.acquire(purpose="undo-cli")
-        method = getattr(self.service, op)
-        return jsonable(
-            method(**{k: v for k, v in kwargs.items() if v is not None or k == "value"})
-        )
+        try:
+            method = getattr(self.service, op)
+            return jsonable(
+                method(**{k: v for k, v in kwargs.items() if v is not None or k == "value"})
+            )
+        finally:
+            if took_lock:
+                self.lock.release()
 
     def close(self) -> None:
         self.lock.release()

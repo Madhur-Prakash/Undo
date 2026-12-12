@@ -32,6 +32,7 @@ from undo_core.database.models import (
     SnapshotEntry,
     Version,
 )
+from undo_core.database.prefix import key_under
 from undo_core.database.repositories import (
     ExclusionRepository,
     FileRepository,
@@ -1317,10 +1318,7 @@ class UndoService:
                 )
                 q = select(File.id).where(File.root_id == root_id)
                 if prefix_key:
-                    q = q.where(
-                        (File.path_key == prefix_key)
-                        | File.path_key.startswith(prefix_key + "/", autoescape=True)
-                    )
+                    q = q.where(key_under(File.path_key, prefix_key))
                 file_ids = list(s.scalars(q))
         if not file_ids:
             raise NotFoundError(f"No history recorded for {path}")

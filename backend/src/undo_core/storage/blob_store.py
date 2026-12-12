@@ -90,8 +90,7 @@ class BlobStore:
         self._settings = settings
         self._pins: Counter[str] = Counter()
         self._pin_lock = threading.Lock()
-        self._chunk_locks: dict[str, threading.Lock] = {}
-        self._chunk_locks_guard = threading.Lock()
+        self._chunk_locks: tuple[threading.Lock, ...] = tuple(threading.Lock() for _ in range(256))
 
     # ------------------------------------------------------------------ helpers
     def abs_path(self, rel: str) -> Path:
@@ -266,13 +265,12 @@ class BlobStore:
 
     # ------------------------------------------------------------------ chunked
     def _chunk_lock(self, digest: str) -> threading.Lock:
-        with self._chunk_locks_guard:
-            lock = self._chunk_locks.get(digest)
-            if lock is None:
-                if len(self._chunk_locks) > 4096:
-                    self._chunk_locks.clear()
-                lock = self._chunk_locks[digest] = threading.Lock()
-            return lock
+        """One of a fixed set of locks, picked by the chunk's hash.
+
+        A fixed set never has to be cleared, so a lock in use can never be replaced (which let
+        two threads store the same chunk at once). Two chunks sharing a lock only wait briefly.
+        """
+        return self._chunk_locks[hash(digest) % len(self._chunk_locks)]
 
     def _store_chunk(self, digest: str, data: bytes, name: str) -> int:
         with self._chunk_lock(digest):

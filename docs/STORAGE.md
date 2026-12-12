@@ -55,6 +55,7 @@ undo-data/
 └── logs/guardian.log    tray icon / guardian log: restarts, wake-ups (1 MB × 3)
 ```
 
+* The data directory is private to your account: `chmod 700` on Linux; on Windows an `icacls` rule for your account and SYSTEM only, applied by `undo setup`, also for a folder outside your profile such as `D:\Undo`. Stored files are compressed, **not encrypted**.
 * The data directory is always excluded from monitoring, even inside a tracked folder.
 * Tracking the data directory, or a folder inside it, is refused. Installed builds also refuse Undo's program folder.
 

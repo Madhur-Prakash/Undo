@@ -132,3 +132,20 @@ def write_opened(
 
 
 __all__ = ["OPENED_DIR", "ClearResult", "clear_opened", "opened_dir", "write_opened"]
+
+
+# Opening a copy of one of these runs it (a script, a program, a shortcut to one), with the
+# original's name. The clients ask first. Keep in step with gui/.../util/launch.dart.
+RUNS_AS_PROGRAM = frozenset(
+    {
+        ".bat", ".cmd", ".com", ".cpl", ".exe", ".hta", ".jar", ".js", ".jse", ".lnk", ".msc",
+        ".msi", ".msp", ".pif", ".ps1", ".psm1", ".py", ".pyw", ".reg", ".scr", ".sh", ".url",
+        ".vbe", ".vbs", ".ws", ".wsf", ".wsh", ".appimage", ".desktop", ".run", ".command",
+        ".app", ".pl", ".rb",
+    }
+)  # fmt: skip
+
+
+def runs_as_program(name: str) -> bool:
+    """True if opening a file with this name would run it rather than show it."""
+    return Path(name).suffix.lower() in RUNS_AS_PROGRAM

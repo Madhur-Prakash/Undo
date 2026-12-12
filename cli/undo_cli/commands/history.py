@@ -9,6 +9,7 @@ import click
 import typer
 from rich.syntax import Syntax
 from rich.table import Table
+from undo_core.recovery.opened import runs_as_program
 
 from undo_cli import sorting
 from undo_cli.commands.common import call, resolve_root, session
@@ -526,6 +527,9 @@ def register(app: typer.Typer) -> None:
             False, "--print-path", "-p", help="Make the copy and print its path; don't open it"
         ),
         clean: bool = typer.Option(False, "--clean", help="Delete all temporary copies now"),
+        yes: bool = typer.Option(
+            False, "--yes", "-y", help="Open scripts and programs without asking"
+        ),
         json_out: bool = typer.Option(False, "--json"),
     ) -> None:
         """Open a version in its default app (video player, image viewer, …).
@@ -558,6 +562,15 @@ def register(app: typer.Typer) -> None:
             )
             raise typer.Exit(2)
         r = call(ctx, "open_version", version_id=version_id, spinner="Writing a temporary copy...")
+        if (
+            not (print_path or json_out or yes)
+            and runs_as_program(r["path"])
+            and not typer.confirm(
+                f"{Path(r['path']).name} is a script or program: opening it runs it. Run it?",
+                default=False,
+            )
+        ):
+            print_path = True  # make the copy, show where it is, run nothing
         launched = None if print_path or json_out else launch(r["path"])
         if json_out:
             render.print_json(r)

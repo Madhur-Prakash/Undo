@@ -27,6 +27,7 @@ from undo_core.database.models import (
     SnapshotEntry,
     Version,
 )
+from undo_core.database.prefix import key_prefix
 from undo_core.platform.paths import path_key
 from undo_core.utils.timeutil import utcnow
 
@@ -104,8 +105,7 @@ class FileRepository:
         )
 
     def _prefix_clause(self, prefix: str) -> Any:
-        key = path_key(prefix.rstrip("/")) + "/"
-        return File.path_key.like(_like_escape(key) + "%", escape="\\")
+        return key_prefix(File.path_key, path_key(prefix.rstrip("/")) + "/")
 
     def active_under(self, root_id: int, prefix: str) -> Sequence[File]:
         stmt = select(File).where(File.root_id == root_id, File.deleted_at.is_(None))
@@ -377,8 +377,7 @@ class SkipRepository:
     def clear_root(self, root_id: int, prefix: str = "") -> None:
         stmt = delete(SkipRecord).where(SkipRecord.root_id == root_id)
         if prefix:
-            key = path_key(prefix.rstrip("/")) + "/"
-            stmt = stmt.where(SkipRecord.path_key.like(_like_escape(key) + "%", escape="\\"))
+            stmt = stmt.where(key_prefix(SkipRecord.path_key, path_key(prefix.rstrip("/")) + "/"))
         self.s.execute(stmt)
 
     def list(self, root_id: int | None, limit: int = 1000) -> Sequence[SkipRecord]:

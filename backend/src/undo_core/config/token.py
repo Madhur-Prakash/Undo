@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import secrets
 from pathlib import Path
 
 from undo_core.platform.permissions import secure_file
-from undo_core.utils.atomic import atomic_write_text
-from undo_core.utils.errors import NotInitializedError
+from undo_core.utils.errors import NotInitializedError, UndoError
 
 
 def ensure_token(path: Path) -> str:
@@ -16,9 +16,34 @@ def ensure_token(path: Path) -> str:
         if token:
             return token
     token = secrets.token_urlsafe(32)
-    atomic_write_text(path, token, mode=0o600)
-    secure_file(path)
+    _write_private(path, token)
     return token
+
+
+def _write_private(path: Path, token: str) -> None:
+    """Write the token so it is never readable by others, not even for a moment.
+
+    The file is created empty with owner-only permissions, restricted (Windows ACL), and only
+    then filled and moved into place. If it cannot be made private, setup stops rather than
+    leaving a token other users could read.
+    """
+    tmp = path.with_name(path.name + ".new")
+    tmp.unlink(missing_ok=True)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    try:
+        if not secure_file(tmp):
+            raise UndoError(
+                f"Could not make the API token file private ({tmp}). Check the permissions of "
+                "the data directory, then run `undo setup` again."
+            )
+        os.write(fd, token.encode("utf-8"))
+        os.fsync(fd)
+    except BaseException:
+        os.close(fd)
+        tmp.unlink(missing_ok=True)
+        raise
+    os.close(fd)
+    os.replace(tmp, path)
 
 
 def read_token(path: Path) -> str:

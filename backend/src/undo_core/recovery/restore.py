@@ -15,7 +15,7 @@ from sqlalchemy import select
 from undo_core.database.engine import Database
 from undo_core.database.models import File, Operation, Root, Version
 from undo_core.domain import RestoreItem, RestoreResult
-from undo_core.platform.paths import is_within, normalize_path, safe_join
+from undo_core.platform.paths import is_within, normalize_path, path_key, safe_join
 from undo_core.recovery.merge import content_hash, write_merged
 from undo_core.recovery.restore_safety import RestoreAction, plan_target, write_verified
 from undo_core.roots import find_root_for_path, root_ref
@@ -335,11 +335,16 @@ class RestoreEngine:
             else (safe_join(root_path, prefix) if prefix else root_path)
         )
         dest_for: dict[str, Path] = {}
-        strip = prefix.rstrip("/") + "/" if prefix else ""
+        # Entries were matched with path_key (case-insensitive on Windows and macOS), so strip
+        # the folder the same way: `undo restore <root>\SRC --to out` must write out\a.txt,
+        # not out\src\a.txt.
+        # Drop whole path components, since case folding can change a name's length.
+        strip_key = path_key(prefix.rstrip("/")) + "/" if prefix else ""
+        depth = len(prefix.rstrip("/").split("/")) if prefix else 0
         for e in entries:
             rel = (
-                e.relative_path[len(strip) :]
-                if strip and e.relative_path.startswith(strip)
+                "/".join(e.relative_path.split("/")[depth:])
+                if strip_key and path_key(e.relative_path).startswith(strip_key)
                 else e.relative_path
             )
             dest = safe_join(base, rel)

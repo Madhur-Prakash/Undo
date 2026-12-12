@@ -129,7 +129,7 @@ More on exclusions: [CLI › Exclusions](CLI.md#exclusions).
 > Open a **new** terminal first: terminals that were already open still have the old `PATH`. In VS Code, close and reopen VS Code.
 
 ```powershell
-undo --version            # e.g. undo 2.2.2
+undo --version            # e.g. undo 2.3.0
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
@@ -346,14 +346,16 @@ pip install "undo-core[windows-service]"
 ```
 
 ```powershell
-undo --data-dir D:\UndoData init
-python services\windows\install_service.py --data-dir D:\UndoData [--user .\alice --password ***]
+undo --data-dir D:\UndoData setup
+python services\windows\install_service.py --data-dir D:\UndoData --user .\alice
 python services\windows\uninstall_service.py
 ```
 
+* `--user` is required: the service runs as the account that owns the tracked folders, never as LocalSystem. The daemon can read and restore anything its account can, so as LocalSystem the API token would give control of the whole computer.
+* The password is asked for; it is never passed on the command line, where the process list and the shell history would show it.
+
 > [!WARNING]
-> * A service running as LocalSystem can only see files LocalSystem can read. Use `--user` to run it as the account that owns the tracked folders.
-> * This has not been tested yet.
+> This has not been tested yet.
 
 ---
 
@@ -387,7 +389,7 @@ undo --version
 **Or, from the release archive**, without git (`undo-linux-<version>.tar.gz` on the [releases page](https://github.com/Madhur-Prakash/Undo/releases)):
 
 ```sh
-VERSION=2.2.2
+VERSION=2.3.0
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux

@@ -27,6 +27,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from undo_core.database.models import File, PathHistory, SkipRecord, SnapshotEntry, Version
+from undo_core.database.prefix import key_under
 from undo_core.utils.errors import ConflictError, InvalidInputError, NotFoundError
 
 
@@ -190,10 +191,7 @@ def skip_records_cleanup(session: Session, root_id: int, prefix_key: str | None)
     """Drop skip records below a forgotten folder; they are rebuilt by the next scan."""
     stmt = delete(SkipRecord).where(SkipRecord.root_id == root_id)
     if prefix_key:
-        stmt = stmt.where(
-            (SkipRecord.path_key == prefix_key)
-            | SkipRecord.path_key.startswith(prefix_key + "/", autoescape=True)
-        )
+        stmt = stmt.where(key_under(SkipRecord.path_key, prefix_key))
     session.execute(stmt)
 
 

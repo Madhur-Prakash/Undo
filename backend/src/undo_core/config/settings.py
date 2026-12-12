@@ -99,6 +99,13 @@ class ExclusionSettings(_Section):
         return {**data, "defaults": patterns, "defaults_version": d.DEFAULT_EXCLUSIONS_VERSION}
 
 
+REMOTE_API_WARNING = (
+    "The API has no encryption (plain HTTP): with api.allow_remote on, the token and the full "
+    "contents of your files cross the network readable by anyone on the way, and whoever has "
+    "the token can read and restore any file. Use it only over a VPN or an SSH tunnel."
+)
+
+
 class ApiSettings(_Section):
     host: str = d.DEFAULT_API_HOST
     port: int = Field(d.DEFAULT_API_PORT, ge=0, le=65535)
@@ -116,6 +123,14 @@ class ApiSettings(_Section):
                     "api.host must be a loopback address unless api.allow_remote is true"
                 )
         return self
+
+    @property
+    def exposed(self) -> bool:
+        """True when the API listens on an address other computers can reach."""
+        try:
+            return not ipaddress.ip_address(self.host).is_loopback
+        except ValueError:
+            return self.host != "localhost"
 
 
 class DaemonSettings(_Section):

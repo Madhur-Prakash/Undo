@@ -9,9 +9,8 @@ from pathlib import Path
 import httpx
 import pytest
 from helpers import write
-from sqlalchemy import update
 from undo_core import updates
-from undo_core.database.models import Snapshot
+from undo_core.database.models import Snapshot, Version
 from undo_core.service import UndoService
 from undo_core.utils.errors import ConflictError, InvalidInputError, NotFoundError
 from undo_core.versioning.capture import RootRef
@@ -80,10 +79,16 @@ def test_export_version(service: UndoService, tracked: RootRef, tmp_path: Path) 
 
 
 def _age_automatic(service: UndoService, hours: float) -> None:
-    """Make every automatic snapshot look ``hours`` older."""
+    """Make every automatic snapshot, and every version, look ``hours`` older.
+
+    Versions age too, so a version recorded before a snapshot stays older than it: only a
+    change made after the snapshot counts as a change.
+    """
     with service.db.write() as s:
         for snap in s.query(Snapshot).filter(Snapshot.automatic.is_(True)):
             snap.created_at = snap.created_at - timedelta(hours=hours)
+        for version in s.query(Version):
+            version.timestamp = version.timestamp - timedelta(hours=hours)
 
 
 def test_schedule_off_takes_nothing(service: UndoService, tracked: RootRef) -> None:
@@ -120,7 +125,9 @@ def test_manual_snapshots_are_never_pruned(service: UndoService, tracked: RootRe
         write(tracked.path / "a.txt", f"v{n}")
         service.scan(tracked.id)
         with service.db.write() as s:
-            s.execute(update(Snapshot).values(created_at=Snapshot.created_at - timedelta(days=2)))
+            # Computed in Python: SQLite would store "created_at - interval" as a number.
+            for snap in s.query(Snapshot):
+                snap.created_at = snap.created_at - timedelta(days=2)
         service.run_scheduled_snapshots()
     names = [s.name for s in service.list_snapshots()]
     assert "mine" in names

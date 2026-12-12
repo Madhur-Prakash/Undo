@@ -1,6 +1,6 @@
 [project]
 name = "undo-core"
-version = "2.2.2"
+version = "2.3.0"
 description = "Undo backend: content-addressed file version history, filesystem monitoring daemon and local API."
 license = { text = "MIT" }
 authors = [{ name = "Madhur Prakash Mangal" }]

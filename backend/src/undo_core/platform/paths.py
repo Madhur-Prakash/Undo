@@ -109,7 +109,10 @@ def resolve_root_path(path: str | os.PathLike[str]) -> Path:
 
 def _cmp(path: Path | str) -> str:
     text = os.path.normpath(str(path))
-    return os.path.normcase(text) if IS_WINDOWS else text
+    if IS_WINDOWS:
+        return os.path.normcase(text)
+    # macOS file systems ignore case like path_key does; normcase leaves case alone there.
+    return text.casefold() if CASE_INSENSITIVE else text
 
 
 def is_within(child: Path | str, parent: Path | str) -> bool:

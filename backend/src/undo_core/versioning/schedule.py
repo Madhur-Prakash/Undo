@@ -93,14 +93,18 @@ def last_slot(policy: Any, now: datetime) -> datetime | None:
     if schedule == "daily" and hm is None:
         return None
     hour, minute = hm or (0, 0)
+    # Work on the local wall clock without a fixed offset, then attach the offset that applies
+    # on the slot's own day: across a daylight-saving change the slot stays at the set time
+    # instead of moving by an hour.
     local = now.astimezone()
-    slot = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    wall = local.replace(tzinfo=None)
+    slot = wall.replace(hour=hour, minute=minute, second=0, microsecond=0)
     if schedule == "weekly":
         target = WEEKDAYS.index(_get(policy, "weekday", "mon"))
-        slot -= timedelta(days=(local.weekday() - target) % 7)
-    if slot > local:
+        slot -= timedelta(days=(wall.weekday() - target) % 7)
+    if slot > wall:
         slot -= _period(policy)
-    return slot
+    return slot.astimezone()
 
 
 def _slack(interval: int) -> int:

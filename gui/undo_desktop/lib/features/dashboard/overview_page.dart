@@ -39,7 +39,7 @@ class UpdateBanner extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           FilledButton.icon(
-            onPressed: () => openInDefaultApp(update.url ?? 'https://github.com/Madhur-Prakash/Undo/releases'),
+            onPressed: () => openInDefaultApp(safeReleaseUrl(update.url)),
             icon: const Icon(Icons.open_in_new),
             label: const Text('Download'),
           ),

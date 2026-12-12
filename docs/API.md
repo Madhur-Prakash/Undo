@@ -34,11 +34,16 @@ http://127.0.0.1:<port>/api/v1
 * **Loopback only.** `api.host` must be a loopback address unless `api.allow_remote` is on ([settings](CLI.md#settings)).
 
 > [!CAUTION]
-> Do not turn on `api.allow_remote` unless you must: anyone who can reach the port and has the token could read and restore your files.
+> Do not turn on `api.allow_remote` unless you must.
+> * The API has **no encryption** (plain HTTP): the token and the full contents of your files cross the network readable by anyone on the way.
+> * Whoever has the token can read and restore any file.
+> * Use it only over a VPN or an SSH tunnel. The daemon log, `undo settings set`, the TUI and the app warn when it is on.
 
 ## Authentication
 
 * Every endpoint except `GET /ping` needs `Authorization: Bearer <token>` (or `X-Undo-Token: <token>`).
+* The OpenAPI schema (`/api/v1/openapi.json`) and the interactive docs need the token too: as a header, or as `?token=` (a browser cannot send a header when it opens a page).
+* `GET /ping` answers only `{"app": "undo"}`: no version without the token.
 * The token is created by `undo setup`, stored in `<data dir>/api_token` with owner-only permissions, compared in constant time, and never expires.
 
 Read the token:
@@ -76,6 +81,8 @@ Every error has the same shape:
 | 423 | `locked` |
 | 500 | `storage_integrity`, `internal_error` |
 
+* An `internal_error` (an unexpected exception) carries its details only for clients on this computer. Others get a generic message; the details are in the daemon log (`undo logs`).
+
 * All timestamps are ISO-8601 in UTC.
 * Long operations (scan, verify, snapshot creation, export) run synchronously: use generous timeouts.
 
@@ -84,10 +91,12 @@ Every error has the same shape:
 1. Open in a browser:
 
    ```text
-   http://127.0.0.1:47821/api/v1/docs
+   http://127.0.0.1:47821/api/v1/docs?token=<token>
    ```
 
-2. Click **Authorize** and paste the token (without `Bearer`).
+   Without the token the page answers `401`. Read the token as shown under [Authentication](#authentication).
+
+2. Click **Authorize** and paste the token (without `Bearer`), so *Try it out* sends it too.
 3. Use *Try it out*.
 
 > [!WARNING]
@@ -109,7 +118,7 @@ Paths are relative to `/api/v1`.
 
 | Method & path | Body / query | Returns |
 |---|---|---|
-| `GET /ping` | (no auth) | `{app, version, api_version}` |
+| `GET /ping` | (no auth) | `{app}`; the version is in `GET /health` |
 | `GET /health` | | `HealthInfo` (pid, uptime, watchers, queue, captures, jobs, recovery, errors) |
 | `GET /status` | | `StatusInfo`; its `update` field is the daemon's last update check (`null` when `updates.check` is off), and `last_downtime` the last time the daemon was down (`started_at`, `ended_at`, `seconds`, `reason`; `null` if never). Reading it never goes online |
 | `GET /updates?force=bool` | | `UpdateInfo` (`current`, `latest`, `update_available`, `url`, `checked_at`, `error`): the newest release on GitHub. Reuses a check from the last 6 hours unless `force=true` |

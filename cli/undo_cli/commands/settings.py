@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import typer
 from rich.table import Table
+from undo_core.config.settings import REMOTE_API_WARNING
 
 from undo_cli.commands.common import call, resolve_root, session
 from undo_cli.output import render
@@ -112,4 +113,6 @@ def settings_set(
     section, _, name = key.partition(".")
     render.success(f"{key} = {data[section][name]}")
     if section == "api":
+        if data["api"].get("allow_remote"):
+            render.warn(REMOTE_API_WARNING)
         render.warn("API changes take effect after `undo restart`.")

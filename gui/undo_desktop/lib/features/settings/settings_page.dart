@@ -863,7 +863,9 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                 'api',
                 'allow_remote',
                 'Allow a non-loopback listen address',
-                help: 'Not recommended: anyone who can reach the port and has the token could read and restore your files.',
+                help: 'Not recommended. The API has no encryption (plain HTTP): with this on, the token and the full '
+                    'contents of your files cross the network readable by anyone on the way, and whoever has the token '
+                    'can read and restore any file. Use it only over a VPN or an SSH tunnel.',
               ),
             ],
           ),
@@ -1119,7 +1121,7 @@ class _CheckUpdateButtonState extends ConsumerState<_CheckUpdateButton> {
       if (text != null) Text(text),
       if (info != null && info.updateAvailable)
         TextButton.icon(
-          onPressed: () => openInDefaultApp(info.url ?? 'https://github.com/Madhur-Prakash/Undo/releases'),
+          onPressed: () => openInDefaultApp(safeReleaseUrl(info.url)),
           icon: const Icon(Icons.open_in_new),
           label: const Text('Download'),
         ),

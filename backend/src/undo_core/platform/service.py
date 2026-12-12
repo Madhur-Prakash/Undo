@@ -257,7 +257,7 @@ def install_autostart(paths: UndoPaths, *, system: bool = False) -> ServiceResul
         if system:
             raise UndoError(
                 "For a machine-wide Windows service run (as administrator): "
-                "python services/windows/install_service.py --data-dir <dir>"
+                "python services/windows/install_service.py --data-dir <dir> --user <your account>"
             )
         return _install_task(paths)
     raise UndoError("Autostart installation is supported on Linux and Windows")

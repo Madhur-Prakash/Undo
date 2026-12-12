@@ -5,7 +5,10 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.3.0] - 2026-12-12
+
+Undo keeps running after Windows sleeps, shows when the daemon was last down, and fixes the
+findings of a security and bug audit.
 
 ### Added
 
@@ -28,6 +31,64 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **`undo-daemon --guard`**: the same guardian without an icon, on any OS, for Linux setups
   without systemd. With systemd nothing changes: the units already restart the daemon
   (`Restart=on-failure`).
+
+### Fixed
+
+- **Linux: folder operations also hit folders whose names differ only in case.** A prefix
+  query for `docs/` also matched `Docs/...`, so `undo forget ~/proj/docs` also deleted the
+  history of `~/proj/Docs`, deleting or renaming `docs` recorded changes for `Docs`, and
+  recovering deleted files from `docs` listed files from `Docs`. Folder matching is now exact.
+- **Restoring a folder typed in a different case put files in the wrong place** (Windows and
+  macOS). `undo restore <root>\SRC --to out` wrote `out\src\a.txt` instead of `out\a.txt`;
+  without `--to` it made an extra nested copy. `undo recover` on a folder had the same fault.
+- **The TUI kept the data directory locked** in local mode (no daemon) after its first change,
+  so `undo start`, other `undo` commands and the app's daemon start failed with "data directory
+  is locked" until the TUI closed. The lock is now held only during each change.
+- **A daemon could fail to start** when a check for the lock ran at the same moment, and that
+  check could delete the running daemon's owner file. The check no longer touches the owner
+  file, and taking the lock retries for half a second.
+- **macOS:** checks whether a path is inside a folder now ignore case, like the rest of Undo.
+- **Point-in-time restore after retention:** retention could delete a deletion marker, and a
+  folder restore to a time after the deletion then brought the file back. Markers are kept
+  while an older version of the file is kept.
+- **Time zones:** daily and weekly retention count local days and weeks instead of UTC ones,
+  and weekly snapshot times no longer move by an hour across a daylight-saving change.
+- **A long storage verify no longer holds up other jobs:** retention, garbage collection and
+  verify run in their own thread, so maintenance, automatic snapshots, database checkpoints
+  and the heartbeat keep their schedule.
+- **Chunk storage:** the table of per-chunk locks was cleared while locks could be held, which
+  could let two threads store the same chunk at once (duplicate work, no corruption). It is now
+  a fixed set of locks.
+- **Tests:** two automatic-snapshot tests were wrong (one aged only the snapshots, the other
+  did date arithmetic in SQL, which SQLite stores as a number).
+
+### Security
+
+- **Windows service: never as LocalSystem.** `services/windows/install_service.py` now requires
+  `--user` and refuses LocalSystem. As LocalSystem, anyone with the API token could read and
+  write any file on the computer. The password is asked for instead of passed as `--password`,
+  where the process list and the shell history showed it. The installer's per-user autostart
+  was never affected.
+- **Remote API warning.** `api.allow_remote` is plain HTTP: the token and your files cross the
+  network unencrypted. The daemon log, `undo settings set`, the TUI and the app now say so;
+  use it only over a VPN or an SSH tunnel ([Local API](docs/API.md#address)).
+- **Private data directory on Windows.** `undo setup` restricts the data directory to your
+  account and SYSTEM, also when it is outside your profile (for example `D:\Undo`). Before,
+  such a folder kept its parent's permissions, so other users could read the stored files.
+- **API token never readable by others.** The token file is restricted before the token is
+  written into it, and setup stops if it cannot be restricted (before, it was written first and
+  restricted afterwards, and a failure was only logged).
+- **Opening an old script asks first.** *Open* on a stored `.bat`, `.ps1`, `.lnk`, `.sh`, `.exe`
+  or similar version runs it, so the app, the TUI and `undo open` now ask (`undo open --yes`
+  skips the question).
+- **Update link checked.** The app opens the *Download* link only if it is a GitHub page of the
+  Undo project.
+- **Fewer details over the network.** Unexpected errors return their details only to clients on
+  this computer. `/ping` no longer returns the version, and the OpenAPI schema and the
+  interactive docs need the token (open them as `/api/v1/docs?token=<token>`).
+- **Linux installer quoting.** `install_service.sh` passes `--data-dir` and `--python` as
+  arguments and escapes them for the unit file, so a path with `'` or `#` no longer breaks it;
+  invalid `--user` names are refused.
 
 ### Documentation
 
@@ -52,6 +113,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the `undo-daemon` options in [CLI](docs/CLI.md), the guardian in
   [Architecture](docs/ARCHITECTURE.md#keeping-the-daemon-running), and the new data-directory
   files in [Storage](docs/STORAGE.md).
+- [Security policy](SECURITY.md) lists the new protections; [Local API](docs/API.md) explains
+  plain HTTP with `api.allow_remote`, the token for the docs page and the error details;
+  [Installation](docs/INSTALLATION.md#machine-wide-windows-service-optional-advanced) shows the
+  service with the required `--user`; [CLI](docs/CLI.md) has `undo open --yes`;
+  [Storage](docs/STORAGE.md) and [Architecture](docs/ARCHITECTURE.md#scheduled-jobs-daemon)
+  describe the data-directory permissions and the job lanes.
 
 ## [2.2.2] - 2026-12-11
 
@@ -755,7 +822,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
-[Unreleased]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.2...HEAD
+[2.3.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.2...v2.3.0
 [2.2.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0

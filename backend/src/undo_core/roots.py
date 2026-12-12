@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from undo_core.database.models import File, PathHistory, Root, Version
+from undo_core.database.prefix import key_prefix, relative_prefix
 from undo_core.database.repositories import FileRepository
 from undo_core.platform.paths import (
     is_within,
@@ -76,23 +77,21 @@ def resolve_path(session: Session, path: str | Path) -> PathTarget:
     key = path_key(rel).rstrip("/") + "/"
     has_children = (
         session.scalar(
-            select(File.id)
-            .where(File.root_id == root.id, File.path_key.startswith(key, autoescape=True))
-            .limit(1)
+            select(File.id).where(File.root_id == root.id, key_prefix(File.path_key, key)).limit(1)
         )
         or session.scalar(
             select(Version.id)
             .join(File, File.id == Version.file_id)
             .where(
                 File.root_id == root.id,
-                Version.relative_path.startswith(rel.rstrip("/") + "/", autoescape=True),
+                relative_prefix(Version.relative_path, rel.rstrip("/") + "/"),
             )
             .limit(1)
         )
         or session.scalar(
             select(PathHistory.id)
             .join(File, File.id == PathHistory.file_id)
-            .where(File.root_id == root.id, PathHistory.path_key.startswith(key, autoescape=True))
+            .where(File.root_id == root.id, key_prefix(PathHistory.path_key, key))
             .limit(1)
         )
     )

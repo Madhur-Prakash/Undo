@@ -25,8 +25,8 @@
 
 | Version | Security fixes |
 |---|---|
-| 2.2.x (latest) | Yes |
-| 2.1.x, 2.0.x and 1.x | No: update to the [latest release](https://github.com/Madhur-Prakash/Undo/releases/latest) |
+| 2.3.x (latest) | Yes |
+| 2.2.x, 2.1.x, 2.0.x and 1.x | No: update to the [latest release](https://github.com/Madhur-Prakash/Undo/releases/latest) |
 
 How to update: [Windows](docs/INSTALLATION.md#updating) · [Linux server](docs/INSTALLATION.md#updating-1).
 
@@ -76,11 +76,17 @@ Report it privately through GitHub:
 | Protection | How |
 |---|---|
 | **Local API only** | The daemon listens on `127.0.0.1`. A non-loopback address needs `api.allow_remote`. |
-| **Token** | Every API route except `/ping` needs a random token (32 bytes from Python's `secrets`), compared in constant time. Stored in the data directory with owner-only permissions (`chmod 600` on Linux, an `icacls` rule for your account on Windows). |
+| **Token** | Every API route except `/ping` needs a random token (32 bytes from Python's `secrets`), compared in constant time; so do the OpenAPI schema and the interactive docs. `/ping` answers only `{"app": "undo"}`, no version. The token file is created with owner-only permissions before the token is written (`chmod 600` on Linux, an `icacls` rule for your account on Windows); if that fails, setup stops. |
+| **Private data directory** | The data directory is restricted to your account (`chmod 700` on Linux; on Windows an `icacls` rule for your account and SYSTEM), also when you choose a folder outside your profile, such as `D:\Undo`. Stored files are compressed, not encrypted. |
+| **No internal details over the network** | An unexpected error returns its details only to clients on this computer; others get a generic message, and the details go to the log. |
+| **Remote access warns** | `api.allow_remote` is plain HTTP: the daemon log, `undo settings set`, the TUI and the app say so. Use it only over a VPN or an SSH tunnel. |
+| **Opening old scripts asks first** | *Open* on a stored `.bat`, `.ps1`, `.lnk`, `.sh` or other program file asks before running it (`undo open --yes` skips the question). |
+| **Update link checked** | The app opens a release link only if it is an `https://github.com/` page of the Undo project. |
 | **No silent overwrites** | Restores need explicit overwrite permission, and the current content is versioned first. |
 | **Verified data** | Every stored object is verified by its BLAKE3 hash when it is written and again before every restore. |
 | **Tracked files only** | Comparing a version with a file on disk, and merging, only read and write files inside tracked folders, so the API cannot be used to read arbitrary files. |
 | **Per-user install** | The Windows installer and autostart need no administrator rights, and the daemon runs as you. |
+| **No LocalSystem service** | The optional Windows service needs `--user` and refuses LocalSystem; its password is asked for, never passed on the command line. The Linux installer passes paths as arguments and escapes them for the unit file. |
 
 Details: [Architecture › Communication](docs/ARCHITECTURE.md#communication) · [Local API › Authentication](docs/API.md#authentication).
 

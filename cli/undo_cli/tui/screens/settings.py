@@ -9,6 +9,7 @@ from textual import work
 from textual.app import ComposeResult
 from textual.containers import Horizontal
 from textual.widgets import Button, DataTable, Label
+from undo_core.config.settings import REMOTE_API_WARNING
 from undo_core.utils.errors import UndoError
 
 from undo_cli.tui.widgets.common import DataPane, PromptModal, keep_place, typed_path
@@ -50,6 +51,7 @@ HELP: dict[str, str] = {
     "snapshots.at": "For daily and weekly: local time of day, 24-hour (09:00). Empty: daily is "
     "24 hours after the last one, weekly is midnight",
     "snapshots.weekday": "For weekly: the day of the week",
+    "api.allow_remote": "Not recommended. " + REMOTE_API_WARNING,
     "updates.check": "Check GitHub for the latest version of Undo "
     "(nothing about your files is sent)",
 }
@@ -137,6 +139,8 @@ class SettingsPane(DataPane):
         def done(values: dict[str, str] | None) -> None:
             if values is not None:
                 self.run_op("set_setting", f"{key} updated", key=key, value=values["value"])
+                if key == "api.allow_remote" and values["value"].strip().lower() == "true":
+                    self.app.notify(REMOTE_API_WARNING, severity="warning", timeout=20)
 
         options = CHOICES.get(key) or (
             [("true (on)", "true"), ("false (off)", "false")] if isinstance(value, bool) else []

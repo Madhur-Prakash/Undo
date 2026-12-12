@@ -3,7 +3,10 @@
 Always kept, regardless of policy:
 * the latest version of every file (its current state, or its DELETE marker),
 * the latest *content* version of every file (so deleted files stay recoverable),
-* every version referenced by a manual snapshot.
+* every version referenced by a manual snapshot,
+* a deletion marker while an older version of its file is kept (point-in-time restores need it).
+
+Daily and weekly rules count local calendar days and weeks.
 
 With ``keep_all`` the rule-based pruning is disabled; only the storage quota
 (``max_storage_bytes``) can then remove versions. Otherwise a version is kept
@@ -16,7 +19,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
@@ -46,6 +49,12 @@ class _V:
     parent_id: int | None
 
 
+def _local_day(ts: datetime) -> date:
+    """The local calendar day of a stored (naive UTC) timestamp."""
+    aware = ts.replace(tzinfo=UTC) if ts.tzinfo is None else ts
+    return aware.astimezone().date()
+
+
 def _rule_keep(versions: list[_V], policy: RetentionSettings, now: datetime) -> set[int]:
     """Versions kept by time/count rules. ``versions`` is newest-first."""
     keep: set[int] = set()
@@ -60,7 +69,7 @@ def _rule_keep(versions: list[_V], policy: RetentionSettings, now: datetime) -> 
         for v in versions:
             if v.timestamp < cutoff:
                 break
-            day = v.timestamp.date().isoformat()
+            day = _local_day(v.timestamp).isoformat()
             if day not in seen_days:
                 seen_days.add(day)
                 keep.add(v.id)
@@ -70,7 +79,7 @@ def _rule_keep(versions: list[_V], policy: RetentionSettings, now: datetime) -> 
         for v in versions:
             if v.timestamp < cutoff:
                 break
-            iso = v.timestamp.isocalendar()
+            iso = _local_day(v.timestamp).isocalendar()
             week = (iso[0], iso[1])
             if week not in seen_weeks:
                 seen_weeks.add(week)
@@ -151,6 +160,16 @@ def plan_retention(
                 if refcount[v.blob_hash] == 0 and v.blob_hash not in removed_hashes:
                     removed_hashes.add(v.blob_hash)
                     reclaim += sizes.get(v.blob_hash, 0)
+
+    # A deletion marker is what tells a point-in-time restore that the file did not exist after
+    # it. Keep it while any older version of that file is kept; markers hold no data.
+    for versions in by_file.values():
+        kept_older = False
+        for v in reversed(versions):  # oldest first
+            if v.blob_hash is None and v.operation == Operation.DELETE.value and kept_older:
+                plan.remove.discard(v.id)
+            if v.id not in plan.remove:
+                kept_older = True
 
     plan.estimated_reclaim_bytes = reclaim
     plan.files_affected = len(

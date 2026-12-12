@@ -191,7 +191,7 @@ undo settings set updates.check false
 | `undo diff-file VERSION [PATH] [-u]` | Compare a version with the file on disk. |
 | `undo diff A B [-u]` | Compare two versions side by side. |
 | `undo cat VERSION` | Print a text version. |
-| `undo open VERSION [-p] [--json]` | Open a version in its default app (video player, image viewer, PDF reader, …) through a temporary copy. |
+| `undo open VERSION [-p] [-y] [--json]` | Open a version in its default app (video player, image viewer, PDF reader, …) through a temporary copy. |
 | `undo open --clean` | Delete all temporary copies now. |
 | `undo export VERSION --to DIR\|FILE.zip [--overwrite]` | Write one version of a file into a `.zip`, checked against its hash. |
 | `undo forget PATH [--before TIME] [--dry-run] [-y]` | Remove a file's or folder's history. |
@@ -226,6 +226,7 @@ undo settings set updates.check false
 
 * Writes a **read-only temporary copy** under `<data dir>/opened/` and opens that. The tracked file is not touched and no version is recorded.
 * `-p` (`--print-path`) makes the copy and prints its path without opening it.
+* A script or program (`.bat`, `.cmd`, `.ps1`, `.exe`, `.lnk`, `.sh`, `.py` and similar) **runs** when opened, so Undo asks first; answering no prints the path. `-y` (`--yes`) skips the question. The TUI and the app ask too.
 * On a Linux server or over SSH (no desktop) it prints the path instead.
 * Copies are deleted after an hour, when the daemon starts or stops, or with `--clean`. A copy still open in an app that locks it (Windows) is deleted on a later pass.
 * A version that records a deletion has no content: open an earlier one.
@@ -380,7 +381,7 @@ undo settings set KEY VALUE         # change one
 | `exclusions.defaults` | see below | default exclusion patterns |
 | `exclusions.defaults_version` | 3 | internal: version of the default list (see below) |
 | `api.host` / `api.port` | 127.0.0.1 / 47821 | loopback only unless `api.allow_remote` |
-| `api.allow_remote` | false | allow a non-loopback `api.host`; not recommended: anyone who can reach the port and has the token could read and restore your files |
+| `api.allow_remote` | false | allow a non-loopback `api.host`. Not recommended: plain HTTP, so the token and your files cross the network unencrypted, and whoever has the token can read and restore any file. Only over a VPN or an SSH tunnel; Undo warns when it is on |
 | `daemon.autostart` | true | the app and TUI start the daemon when needed |
 | `daemon.gc_interval_seconds` / `gc_grace_seconds` | 86400 / 3600 | |
 | `daemon.verify_interval_seconds` | 0 | scheduled verification (0 = off) |

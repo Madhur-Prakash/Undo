@@ -1,12 +1,21 @@
-"""FastAPI application factory. Bound to loopback by the daemon; every route except /ping needs the token."""
+"""FastAPI application factory. Bound to loopback by the daemon; every route except /ping needs the token.
+
+The OpenAPI schema and the interactive docs need the token too: as a header, or, because a
+browser cannot send one when opening a page, as ``?token=`` on the docs URL.
+"""
 
 from __future__ import annotations
 
+import ipaddress
+import secrets
 from collections.abc import Callable
+from typing import Any
+from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from undo_core import API_VERSION, __version__
 from undo_core.api.dependencies import require_token
@@ -21,7 +30,7 @@ from undo_core.api.routes import (
     storage,
 )
 from undo_core.service import UndoService
-from undo_core.utils.errors import UndoError
+from undo_core.utils.errors import AuthenticationError, UndoError
 from undo_core.utils.logging import get_logger
 
 log = get_logger(__name__)
@@ -35,8 +44,8 @@ def create_app(
         title="Undo local API",
         version=__version__,
         description="Local, token-protected API of the Undo daemon.",
-        openapi_url=f"{PREFIX}/openapi.json",
-        docs_url=f"{PREFIX}/docs",
+        openapi_url=None,  # served below, behind the token
+        docs_url=None,
         redoc_url=None,
     )
     app.state.service = service
@@ -61,25 +70,61 @@ def create_app(
         )
 
     @app.exception_handler(Exception)
-    async def _unexpected(_request: Request, exc: Exception) -> JSONResponse:
+    async def _unexpected(request: Request, exc: Exception) -> JSONResponse:
         log.exception("unhandled API error")
+        # The exception text can name internal paths; only clients on this computer see it.
+        message = (
+            f"{type(exc).__name__}: {exc}"
+            if _is_loopback(request)
+            else "Unexpected error in the Undo daemon (see its log: undo logs)"
+        )
         return JSONResponse(
             status_code=500,
-            content={
-                "error": {
-                    "code": "internal_error",
-                    "message": f"{type(exc).__name__}: {exc}",
-                    "details": {},
-                }
-            },
+            content={"error": {"code": "internal_error", "message": message, "details": {}}},
         )
 
     @app.get(f"{PREFIX}/ping", tags=["health"])
     def ping() -> dict[str, str]:
-        """Unauthenticated liveness probe used for discovery (reveals no data)."""
-        return {"app": "undo", "version": __version__, "api_version": API_VERSION}
+        """Unauthenticated liveness probe used for discovery (no version, no data)."""
+        return {"app": "undo"}
+
+    def _docs_token(request: Request) -> str:
+        """The token from the Authorization / X-Undo-Token header or ``?token=``."""
+        header = request.headers.get("Authorization", "")
+        supplied = (
+            header[7:].strip()
+            if header.lower().startswith("bearer ")
+            else request.headers.get("X-Undo-Token", "") or request.query_params.get("token", "")
+        )
+        expected: str = request.app.state.token
+        if not supplied or not secrets.compare_digest(supplied.encode(), expected.encode()):
+            raise AuthenticationError(
+                "Missing or invalid API token (open the docs as /api/v1/docs?token=<token>)"
+            )
+        return supplied
+
+    @app.get(f"{PREFIX}/openapi.json", include_in_schema=False)
+    def openapi_schema(request: Request) -> dict[str, Any]:
+        _docs_token(request)
+        return app.openapi()
+
+    @app.get(f"{PREFIX}/docs", include_in_schema=False)
+    def docs_page(request: Request) -> HTMLResponse:
+        token = _docs_token(request)
+        return get_swagger_ui_html(
+            openapi_url=f"{PREFIX}/openapi.json?token={quote(token)}",
+            title="Undo local API",
+        )
 
     auth = [Depends(require_token)]
     for module in (health, roots, files, history, restore, snapshots, storage, settings):
         app.include_router(module.router, prefix=PREFIX, dependencies=auth)
     return app
+
+
+def _is_loopback(request: Request) -> bool:
+    host = request.client.host if request.client else ""
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return host in ("localhost", "testclient")

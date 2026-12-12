@@ -163,6 +163,8 @@
 | update-check | 1 h while `updates.check` is on | ask GitHub for the newest release; a check from the last 6 hours is reused, so GitHub is asked at most every 6 hours |
 
 * Intervals are re-read every cycle, so settings changes apply live.
+* Jobs run in two lanes, one thread each: `retention`, `gc` and `verify` in the *storage* lane, the rest in the main lane. A full verify that takes hours no longer holds up maintenance, automatic snapshots, checkpoints or the heartbeat; storage jobs still run one at a time.
+* Daily and weekly retention count **local** calendar days and weeks. Weekly snapshot times stay at the set local time across daylight-saving changes.
 * Due times are worked out from the stored data (the newest automatic snapshot, the time of the last update check), not from when the daemon started, so restarts do not delay or repeat them.
 * What the settings mean for users: [CLI › Settings](CLI.md#settings).
 

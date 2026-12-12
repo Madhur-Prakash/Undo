@@ -15,6 +15,7 @@ import uvicorn
 
 from undo_core import API_VERSION, __version__
 from undo_core.config.defaults import OPENED_KEEP_SECONDS
+from undo_core.config.settings import REMOTE_API_WARNING
 from undo_core.config.token import ensure_token
 from undo_core.context import UndoContext
 from undo_core.daemon import uptime
@@ -289,16 +290,19 @@ class DaemonManager:
             lambda: ctx.settings.retention.interval_seconds,
             retention,
             initial_delay=min(600, s.retention.interval_seconds),
+            lane="storage",
         )
         sched.add(
             "gc",
             lambda: ctx.settings.daemon.gc_interval_seconds,
             lambda: service.garbage_collect(dry_run=False),
+            lane="storage",
         )
         sched.add(
             "verify",
             lambda: ctx.settings.daemon.verify_interval_seconds,
             lambda: service.verify_storage(full=True),
+            lane="storage",
         )
         sched.add("maintenance", lambda: 30.0, maintenance)
         # A sign of life for the next start: a run that ends without a clean stop is reported
@@ -383,6 +387,8 @@ class DaemonManager:
             info = write_daemon_info(self.paths, str(host), int(port))
             self.api_url = info.base_url
             log.info("API listening", extra={"url": info.base_url})
+            if settings.api.allow_remote and settings.api.exposed:
+                log.warning(REMOTE_API_WARNING, extra={"url": info.base_url})
             self._started.set()
             if self._stop_requested.is_set():
                 self.server.should_exit = True

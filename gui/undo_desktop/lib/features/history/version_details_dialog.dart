@@ -241,6 +241,17 @@ Future<void> showPreview(
 
 /// Writes a temporary read-only copy of [v] and opens it in its default app (`undo open`).
 Future<void> openVersion(BuildContext context, WidgetRef ref, VersionInfo v) async {
+  if (runsAsProgram(v.name)) {
+    final ok = await confirmDialog(
+      context,
+      title: 'Run ${v.name}?',
+      message: '${v.name} is a script or program: opening it runs it, with the code of this '
+          'old version. Run it only if you trust it.',
+      confirm: 'Run',
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+  }
   final opened = await runAction(context, () => ref.read(apiProvider).openVersion(v.id));
   if (opened == null || !context.mounted) return;
   final problem = await openInDefaultApp(opened.path);

@@ -3,7 +3,7 @@
   "info": {
     "title": "Undo local API",
     "description": "Local, token-protected API of the Undo daemon.",
-    "version": "2.2.2"
+    "version": "2.3.0"
   },
   "paths": {
     "/api/v1/ping": {
@@ -12,7 +12,7 @@
           "health"
         ],
         "summary": "Ping",
-        "description": "Unauthenticated liveness probe used for discovery (reveals no data).",
+        "description": "Unauthenticated liveness probe used for discovery (no version, no data).",
         "operationId": "ping_api_v1_ping_get",
         "responses": {
           "200": {

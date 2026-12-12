@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from rich.console import Group
@@ -10,6 +11,7 @@ from textual.app import ComposeResult
 from textual.containers import Vertical, VerticalScroll
 from textual.screen import ModalScreen, Screen
 from textual.widgets import Checkbox, DataTable, Footer, Header, Label, Select, Static
+from undo_core.recovery.opened import runs_as_program
 from undo_core.utils.errors import UndoError
 
 from undo_cli import sorting
@@ -17,7 +19,7 @@ from undo_cli.output import render
 from undo_cli.output.render import short_hash, size, when
 from undo_cli.tui.screens.forget import start_delete_version, start_forget
 from undo_cli.tui.screens.restore import RestoreModal
-from undo_cli.tui.widgets.common import DataPane, SortBar
+from undo_cli.tui.widgets.common import ConfirmModal, DataPane, SortBar
 
 
 class ActivityPane(DataPane):
@@ -275,21 +277,52 @@ class FileHistoryScreen(Screen[None]):
     @work(thread=True, group="open")
     def open_version(self, version_id: int) -> None:
         """Temporary read-only copy, opened in its default app (like `undo open`)."""
-        from undo_cli.launch import launch
-
         self.app.call_from_thread(self.app.notify, f"Opening version {version_id} ...")
         try:
             r = self.app.backend.call("open_version", version_id=version_id)  # type: ignore[attr-defined]
         except UndoError as exc:
             self.app.call_from_thread(self.app.notify, exc.message, severity="error")
             return
-        problem = launch(r["path"])
+        if runs_as_program(r["path"]):
+            self.app.call_from_thread(self._confirm_run, version_id, r["path"])
+            return
+        self.app.call_from_thread(self._launch_copy, version_id, r["path"])
+
+    def _confirm_run(self, version_id: int, path: str) -> None:
+        """Opening a script or program runs it: ask first."""
+
+        def done(ok: bool | None) -> None:
+            if ok:
+                self._launch_copy(version_id, path)
+            else:
+                self.app.notify(
+                    f"Not run. Temporary copy (deleted after an hour): {path}", timeout=15
+                )
+
+        self.app.push_screen(
+            ConfirmModal(
+                f"{Path(path).name} is a script or program: opening it runs it.\n\nRun it?",
+                "Run",
+                "warning",
+            ),
+            done,
+        )
+
+    def _launch_copy(self, version_id: int, path: str) -> None:
+        """Open the copy (on the UI thread; launching only starts a process)."""
+        from undo_cli.launch import launch
+
+        problem = launch(path)
         if problem is None:
-            message = f"Opened version {version_id}: a temporary copy, deleted after an hour."
-            self.app.call_from_thread(self.app.notify, message)
+            self.app.notify(
+                f"Opened version {version_id}: a temporary copy, deleted after an hour."
+            )
         else:
-            message = f"Not opened ({problem}). Temporary copy (deleted after an hour): {r['path']}"
-            self.app.call_from_thread(self.app.notify, message, severity="warning", timeout=15)
+            self.app.notify(
+                f"Not opened ({problem}). Temporary copy (deleted after an hour): {path}",
+                severity="warning",
+                timeout=15,
+            )
 
     def action_compare_disk(self) -> None:
         v = self._selected()

@@ -29,6 +29,20 @@ done
 
 command -v systemctl >/dev/null 2>&1 || { echo "systemctl not found" >&2; exit 1; }
 
+# Values go into a systemd unit (through sed) and into commands: refuse what would break them.
+case "$RUN_AS" in
+  *[!A-Za-z0-9._-]*) echo "--user: not a valid account name: $RUN_AS" >&2; exit 2 ;;
+esac
+for value in "$PYTHON" "$DATA_DIR"; do
+  case "$value" in
+    *"
+"*) echo "paths must not contain line breaks" >&2; exit 2 ;;
+  esac
+done
+
+# Escape a value for the replacement side of sed s#...#...#.
+sed_escape() { printf '%s' "$1" | sed -e 's/[\\#&]/\\&/g'; }
+
 if [ -z "$PYTHON" ]; then
   # The undo launcher: in PATH, or (sudo resets PATH) in the service account's ~/.local/bin,
   # where uv tool and pipx put it.
@@ -61,15 +75,17 @@ fi
 if [ ! -f "$DATA_DIR/config.json" ]; then
   echo "Initialising $DATA_DIR"
   if [ "$SCOPE" = system ]; then
-    su -s /bin/sh "$RUN_AS" -c "'$PYTHON' -c 'from undo_core.context import UndoContext; UndoContext.open(\"$DATA_DIR\", require_initialized=False).initialize()'"
+    # The paths are passed as arguments ($0, $1), never pasted into the command text.
+    su -s /bin/sh "$RUN_AS" -c '"$0" -c "import sys; from undo_core.context import UndoContext; UndoContext.open(sys.argv[1], require_initialized=False).initialize()" "$1"' "$PYTHON" "$DATA_DIR"
   else
-    "$PYTHON" -c "from undo_core.context import UndoContext; UndoContext.open('$DATA_DIR', require_initialized=False).initialize()"
+    "$PYTHON" -c "import sys; from undo_core.context import UndoContext; UndoContext.open(sys.argv[1], require_initialized=False).initialize()" "$DATA_DIR"
   fi
 fi
 
 mkdir -p "$UNIT_DIR"
 UNIT="$UNIT_DIR/undo.service"
-sed -e "s#@UNDO_PYTHON@#$PYTHON#g" -e "s#@UNDO_HOME@#$DATA_DIR#g" -e "s#@UNDO_DOCS@#$HERE/../../docs/INSTALLATION.md#g" \
+sed -e "s#@UNDO_PYTHON@#$(sed_escape "$PYTHON")#g" -e "s#@UNDO_HOME@#$(sed_escape "$DATA_DIR")#g" \
+  -e "s#@UNDO_DOCS@#$(sed_escape "$HERE/../../docs/INSTALLATION.md")#g" \
   "$HERE/undo.service" > "$UNIT"
 if [ "$SCOPE" = system ]; then
   sed -i -e "s#^\[Service\]#[Service]\nUser=$RUN_AS#" -e "s#^WantedBy=default.target#WantedBy=multi-user.target#" "$UNIT"

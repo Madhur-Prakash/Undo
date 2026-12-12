@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import threading
+import time
 from collections.abc import Hashable, Iterator
 from pathlib import Path
 from typing import IO, Any
@@ -28,6 +29,40 @@ if sys.platform == "win32":
     import msvcrt
 else:
     import fcntl
+
+
+# A probe (is_locked) holds the lock for a moment; retrying this long keeps a real
+# acquire that collides with one from failing.
+_RETRY_SECONDS = 0.5
+_RETRY_STEP = 0.05
+
+
+def _try_lock(path: Path) -> IO[bytes] | None:
+    """Open and lock ``path`` without waiting. Returns the open handle, or None if held."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = open(path, "a+b")  # noqa: SIM115 - kept open while locked
+    try:
+        if sys.platform == "win32":
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
+def _unlock(handle: IO[bytes]) -> None:
+    try:
+        if sys.platform == "win32":
+            handle.seek(0)
+            with contextlib.suppress(OSError):
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    finally:
+        handle.close()
 
 
 class ProcessLock:
@@ -44,22 +79,18 @@ class ProcessLock:
         with self._guard:
             if self._handle is not None:
                 return
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            handle = open(self.path, "a+b")  # noqa: SIM115 - kept open while locked
-            try:
-                if sys.platform == "win32":
-                    handle.seek(0)
-                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-                else:
-                    fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except OSError as exc:
-                handle.close()
+            deadline = time.monotonic() + _RETRY_SECONDS
+            handle = _try_lock(self.path)
+            while handle is None and time.monotonic() < deadline:
+                time.sleep(_RETRY_STEP)
+                handle = _try_lock(self.path)
+            if handle is None:
                 holder = read_lock_owner(self.path)
                 raise LockedError(
                     "The Undo data directory is in use by another process"
                     + (f" ({holder.get('purpose')}, pid {holder.get('pid')})" if holder else ""),
                     details={"holder": holder},
-                ) from exc
+                )
             self._handle = handle
             _write_owner(self.path, purpose)
 
@@ -67,18 +98,12 @@ class ProcessLock:
         with self._guard:
             if self._handle is None:
                 return
-            try:
-                if sys.platform == "win32":
-                    self._handle.seek(0)
-                    with contextlib.suppress(OSError):
-                        msvcrt.locking(self._handle.fileno(), msvcrt.LK_UNLCK, 1)
-                else:
-                    fcntl.flock(self._handle.fileno(), fcntl.LOCK_UN)
-            finally:
-                self._handle.close()
-                self._handle = None
-                with contextlib.suppress(OSError):
-                    _owner_path(self.path).unlink()
+            handle, self._handle = self._handle, None
+            # Remove the owner file while still holding the lock, so it can never delete the
+            # file of the next owner.
+            with contextlib.suppress(OSError):
+                _owner_path(self.path).unlink()
+            _unlock(handle)
 
     def __enter__(self) -> ProcessLock:
         self.acquire()
@@ -108,28 +133,15 @@ def read_lock_owner(lock_path: Path) -> dict[str, Any] | None:
 
 
 def is_locked(lock_path: Path) -> bool:
-    """True if some process currently holds the lock (probe without keeping it)."""
-    probe = ProcessLock(lock_path)
-    try:
-        probe.acquire(purpose="probe")
-    except LockedError:
+    """True if some process currently holds the lock.
+
+    Takes the lock for an instant and gives it back at once, without touching the owner file.
+    A real acquire that collides with the probe retries briefly (``_RETRY_SECONDS``).
+    """
+    handle = _try_lock(lock_path)
+    if handle is None:
         return True
-    # We got it: nobody holds it. Release without deleting a real owner file.
-    with probe._guard:
-        handle = probe._handle
-        probe._handle = None
-    if handle is not None:
-        try:
-            if sys.platform == "win32":
-                handle.seek(0)
-                with contextlib.suppress(OSError):
-                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-            else:
-                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-        finally:
-            handle.close()
-    with contextlib.suppress(OSError):
-        _owner_path(lock_path).unlink()
+    _unlock(handle)
     return False
 
 
