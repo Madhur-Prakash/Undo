@@ -142,7 +142,7 @@ More on exclusions: [CLI › Exclusions](CLI.md#exclusions).
 > Open a **new** terminal first: terminals that were already open still have the old `PATH`. In VS Code, close and reopen VS Code.
 
 ```powershell
-undo --version            # e.g. undo 2.3.0
+undo --version            # e.g. undo 2.3.1
 (Get-Command undo).Source # ...\AppData\Local\Programs\Undo\backend\undo.exe
 undo status               # daemon  running
 undo service status       # autostart at sign-in: installed
@@ -403,7 +403,7 @@ undo --version
 **Or, from the release archive**, without git (`undo-linux-<version>.tar.gz` on the [releases page](https://github.com/Madhur-Prakash/Undo/releases)):
 
 ```sh
-VERSION=2.3.0
+VERSION=2.3.1
 curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
 tar xzf undo-linux-$VERSION.tar.gz
 cd undo-linux

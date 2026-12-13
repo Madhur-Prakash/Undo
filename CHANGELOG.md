@@ -5,6 +5,14 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.1] - 2026-12-13
+
+A minor Windows tray fix.
+
+### Fixed
+
+- **Windows tray:** Daemon recovery after sleep no longer shows a toast notification.
+
 ## [2.3.0] - 2026-12-12
 
 Undo keeps running after Windows sleeps, shows when the daemon was last down, and fixes the
@@ -838,6 +846,7 @@ First release.
 - The desktop app cannot connect to a daemon on another machine: the API listens on `127.0.0.1`
   only. On servers, use `undo tui` over SSH.
 
+[2.3.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.2...v2.3.0
 [2.2.2]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1

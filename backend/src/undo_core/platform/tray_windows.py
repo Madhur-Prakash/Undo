@@ -54,8 +54,7 @@ PBT_APMRESUMEAUTOMATIC = 0x0012
 WTS_SESSION_LOGON = 0x5
 WTS_SESSION_UNLOCK = 0x8
 NIM_ADD, NIM_MODIFY, NIM_DELETE = 0, 1, 2
-NIF_MESSAGE, NIF_ICON, NIF_TIP, NIF_INFO = 0x1, 0x2, 0x4, 0x10
-NIIF_INFO = 0x1
+NIF_MESSAGE, NIF_ICON, NIF_TIP = 0x1, 0x2, 0x4
 IMAGE_ICON = 1
 LR_LOADFROMFILE, LR_DEFAULTSIZE = 0x10, 0x40
 IDI_APPLICATION = 32512
@@ -202,7 +201,6 @@ class Tray:
         self.hwnd: int | None = None
         self.icon = None
         self._taskbar_created = 0
-        self._shown_once = False
         self._wndproc = WNDPROC(self._on_message)  # keep a reference: Windows calls it
 
     # ------------------------------------------------------------------ window + icon
@@ -248,13 +246,6 @@ class Tray:
         if not shell32.Shell_NotifyIconW(action, ctypes.byref(data)) and action == NIM_ADD:
             log.warning("could not add the tray icon (is Explorer running?)")
 
-    def _balloon(self, title: str, text: str) -> None:
-        data = self._data(NIF_INFO)
-        data.szInfoTitle = title[:63]
-        data.szInfo = text[:255]
-        data.dwInfoFlags = NIIF_INFO
-        shell32.Shell_NotifyIconW(NIM_MODIFY, ctypes.byref(data))
-
     def _tooltip(self) -> str:
         return {
             "running": "Undo: running, recording changes",
@@ -271,22 +262,18 @@ class Tray:
     # ------------------------------------------------------------------ checks
     def _check_soon(self, delay_ms: int) -> None:
         if delay_ms <= 0:
-            self._run(self.guardian.check, automatic=True)
+            self._run(self.guardian.check)
         else:
             user32.SetTimer(self.hwnd, TIMER_SOON, delay_ms, None)
 
-    def _run(self, action, *, automatic: bool = False) -> None:  # type: ignore[no-untyped-def]
-        before = self.guardian.restarts
-
+    def _run(self, action) -> None:  # type: ignore[no-untyped-def]
         def work() -> None:
             try:
                 action()
             except Exception as exc:  # never let a worker kill the tray
                 log.exception("tray action failed")
                 self.guardian.state, self.guardian.last_error = "error", str(exc)
-            restarted = automatic and self.guardian.restarts > before and self._shown_once
-            self._shown_once = True
-            user32.PostMessageW(self.hwnd, WM_APP_REFRESH, 1 if restarted else 0, 0)
+            user32.PostMessageW(self.hwnd, WM_APP_REFRESH, 0, 0)
 
         threading.Thread(target=work, name="undo-tray-action", daemon=True).start()
 
@@ -381,7 +368,7 @@ class Tray:
             if msg == WM_TIMER:
                 if wparam == TIMER_SOON:
                     user32.KillTimer(hwnd, TIMER_SOON)
-                self._run(self.guardian.check, automatic=True)
+                self._run(self.guardian.check)
                 return 0
             if msg == WM_POWERBROADCAST:
                 if wparam in (PBT_APMRESUMEAUTOMATIC, PBT_APMRESUMESUSPEND):
@@ -394,12 +381,6 @@ class Tray:
                 return 0
             if msg == WM_APP_REFRESH:
                 self._notify(NIM_MODIFY)
-                if wparam == 1:
-                    self._balloon(
-                        "Undo is recording again",
-                        "The daemon had stopped (for example while the computer slept). "
-                        "Undo started it again; changes made meanwhile are found by its scan.",
-                    )
                 return 0
             if msg == self._taskbar_created and self._taskbar_created:
                 self._notify(NIM_ADD)  # Explorer restarted: put the icon back
