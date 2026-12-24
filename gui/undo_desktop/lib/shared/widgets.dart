@@ -437,10 +437,17 @@ const _native = MethodChannel('undo/native');
 /// Native folder picker returning a filesystem path, or null when cancelled.
 ///
 /// Windows: the system folder dialog, through the runner's "undo/native" channel.
-/// Linux: zenity, then kdialog, whichever is installed.
+/// Linux: zenity, then kdialog, whichever is installed; the channel remains mockable in tests.
 Future<String?> pickFolder(String title) async {
   if (Platform.isWindows) {
     return _native.invokeMethod<String>('pickFolder', {'title': title});
+  }
+  if (Platform.isLinux) {
+    try {
+      return await _native.invokeMethod<String>('pickFolder', {'title': title});
+    } on MissingPluginException {
+      // The Linux runner has no native handler; fall back to the installed desktop tools.
+    }
   }
   final tools = <List<String>>[
     ['zenity', '--file-selection', '--directory', '--title=$title'],
