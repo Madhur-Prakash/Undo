@@ -1,0 +1,4056 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official documentation for Undo">
+      
+      
+        <meta name="author" content="Madhur Prakash">
+      
+      
+      
+        <link rel="prev" href="../SECURITY/">
+      
+      
+        <link rel="next" href="../LICENSE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Changelog - Undo Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Undo Documentation" class="md-header__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Undo Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../INSTALLATION/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ARCHITECTURE/" class="md-tabs__link">
+          
+  
+  
+  Core Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CLI/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DEVELOPMENT/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../TROUBLESHOOTING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../SECURITY/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../LICENSE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOCUMENTATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Documentation index
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Undo Documentation" class="md-nav__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    Undo Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTALLATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STORAGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEVELOPMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TROUBLESHOOTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#231-windows-installer-exe-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 · Windows installer (.exe) - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.1 · Windows installer (.exe) - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#230-windows-installer-exe-2026-12-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.0 · Windows installer (.exe) - 2026-12-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.0 · Windows installer (.exe) - 2026-12-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.2 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#221-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.1 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-as-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export as .zip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-pickers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot pickers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.2 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.2 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.1 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.1 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-windows-installer-exe-2026-12-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.0 · Windows installer (.exe) - 2026-12-10
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.0 · Windows installer (.exe) - 2026-12-10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporary-copies-are-deleted-completely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporary copies are deleted completely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#200-windows-installer-exe-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0.0 · Windows installer (.exe) - 2026-11-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.0.0 · Windows installer (.exe) - 2026-11-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-windows-installer-exe-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 · Windows installer (.exe) - 2026-11-26
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.1 · Windows installer (.exe) - 2026-11-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-windows-installer-exe-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0 · Windows installer (.exe) - 2026-11-26
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.0 · Windows installer (.exe) - 2026-11-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-windows-installer-exe-2026-11-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 · Windows installer (.exe) - 2026-11-25
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1.0 · Windows installer (.exe) - 2026-11-25">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolving-restores-like-merge-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolving restores like merge conflicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparing-and-restore-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing and restore previews
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#100-windows-installer-exe-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 · Windows installer (.exe) - 2026-11-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 · Windows installer (.exe) - 2026-11-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restore-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restore and recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daemon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-and-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command line and TUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-and-packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and packaging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#231-windows-installer-exe-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 · Windows installer (.exe) - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.1 · Windows installer (.exe) - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#230-windows-installer-exe-2026-12-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.0 · Windows installer (.exe) - 2026-12-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.0 · Windows installer (.exe) - 2026-12-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.2 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#221-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.1 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-as-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export as .zip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-pickers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot pickers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.2 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.2 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-windows-installer-exe-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.1 · Windows installer (.exe) - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.1 · Windows installer (.exe) - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-windows-installer-exe-2026-12-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.0 · Windows installer (.exe) - 2026-12-10
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.0 · Windows installer (.exe) - 2026-12-10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporary-copies-are-deleted-completely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporary copies are deleted completely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#200-windows-installer-exe-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0.0 · Windows installer (.exe) - 2026-11-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.0.0 · Windows installer (.exe) - 2026-11-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-windows-installer-exe-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 · Windows installer (.exe) - 2026-11-26
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.1 · Windows installer (.exe) - 2026-11-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-windows-installer-exe-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0 · Windows installer (.exe) - 2026-11-26
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.0 · Windows installer (.exe) - 2026-11-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-windows-installer-exe-2026-11-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 · Windows installer (.exe) - 2026-11-25
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1.0 · Windows installer (.exe) - 2026-11-25">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolving-restores-like-merge-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolving restores like merge conflicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparing-and-restore-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing and restore previews
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#100-windows-installer-exe-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 · Windows installer (.exe) - 2026-11-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 · Windows installer (.exe) - 2026-11-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Added">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restore-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restore and recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daemon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-and-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command line and TUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-and-packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and packaging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="changelog">Changelog</h1>
+<p>All notable changes to Undo are documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and Undo follows
+<a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="231-windows-installer-exe-2026-12-13"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.3.0...v2.3.1">2.3.1</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/Undo-Setup-2.3.1.exe">Windows installer (.exe)</a> - 2026-12-13</h2>
+<p>A minor Windows tray fix.</p>
+<p>Other release downloads: <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/undo-linux-2.3.1.tar.gz">Linux archive</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/tag/v2.3.1">all release files</a>.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Windows tray:</strong> Daemon recovery after sleep no longer shows a toast notification.</li>
+</ul>
+<h2 id="230-windows-installer-exe-2026-12-12"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.2.2...v2.3.0">2.3.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.0/Undo-Setup-2.3.0.exe">Windows installer (.exe)</a> - 2026-12-12</h2>
+<p>Undo keeps running after Windows sleeps, shows when the daemon was last down, and fixes the
+findings of a security and bug audit.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Undo's icon in the Windows system tray, which keeps the daemon running.</strong> Windows can end
+  background programs while the computer sleeps (Modern Standby) or shuts down; the daemon was
+  then gone until the next sign-in or until you opened the app.</li>
+<li>Autostart now runs <code>undo-daemon --tray</code>: the tray icon starts the daemon, checks it every
+    15 seconds and right after waking or unlocking, and starts it again if it ended, with a
+    notification.</li>
+<li>A daemon you stopped on purpose (<code>undo stop</code>, <em>Stop</em> in the app or the tray) stays stopped.</li>
+<li>A daemon that keeps failing (for example because of a broken setting) is retried less often
+    each time, from 30 seconds up to every 30 minutes, instead of every 15 seconds forever.
+    <em>Start daemon</em> in the tray tries at once.</li>
+<li>Left-click opens the app; the right-click menu shows the state and the last downtime, and
+    has Open Undo, Open terminal dashboard, Start / Stop / Restart daemon, Open log folder and
+    Exit tray. See <a href="../INSTALLATION/#the-tray-icon">Installation › The tray icon</a>.</li>
+<li>Run <code>undo service install</code> once (or install this version) to switch an existing autostart
+    to the tray; <code>undo service status</code> says whether the tray is running.</li>
+<li><strong>When the daemon was last down</strong>: <code>undo status</code> (<code>last down</code>), the app's <em>Overview</em> (Daemon
+  card) and the TUI dashboard show when it stopped, when it came back, for how long, and why:
+  <em>ended unexpectedly (sleep, shutdown, or the process was ended)</em>, <em>stopped by you</em> or
+  <em>stopped</em>. Restarts shorter than 90 seconds are not reported.</li>
+<li><strong><code>undo-daemon --guard</code></strong>: the same guardian without an icon, on any OS, for Linux setups
+  without systemd. With systemd nothing changes: the units already restart the daemon
+  (<code>Restart=on-failure</code>).</li>
+</ul>
+<h3 id="fixed_1">Fixed</h3>
+<ul>
+<li><strong>Linux: folder operations also hit folders whose names differ only in case.</strong> A prefix
+  query for <code>docs/</code> also matched <code>Docs/...</code>, so <code>undo forget ~/proj/docs</code> also deleted the
+  history of <code>~/proj/Docs</code>, deleting or renaming <code>docs</code> recorded changes for <code>Docs</code>, and
+  recovering deleted files from <code>docs</code> listed files from <code>Docs</code>. Folder matching is now exact.</li>
+<li><strong>Restoring a folder typed in a different case put files in the wrong place</strong> (Windows and
+  macOS). <code>undo restore &lt;root&gt;\SRC --to out</code> wrote <code>out\src\a.txt</code> instead of <code>out\a.txt</code>;
+  without <code>--to</code> it made an extra nested copy. <code>undo recover</code> on a folder had the same fault.</li>
+<li><strong>The TUI kept the data directory locked</strong> in local mode (no daemon) after its first change,
+  so <code>undo start</code>, other <code>undo</code> commands and the app's daemon start failed with "data directory
+  is locked" until the TUI closed. The lock is now held only during each change.</li>
+<li><strong>A daemon could fail to start</strong> when a check for the lock ran at the same moment, and that
+  check could delete the running daemon's owner file. The check no longer touches the owner
+  file, and taking the lock retries for half a second.</li>
+<li><strong>macOS:</strong> checks whether a path is inside a folder now ignore case, like the rest of Undo.</li>
+<li><strong>Point-in-time restore after retention:</strong> retention could delete a deletion marker, and a
+  folder restore to a time after the deletion then brought the file back. Markers are kept
+  while an older version of the file is kept.</li>
+<li><strong>Time zones:</strong> daily and weekly retention count local days and weeks instead of UTC ones,
+  and weekly snapshot times no longer move by an hour across a daylight-saving change.</li>
+<li><strong>A long storage verify no longer holds up other jobs:</strong> retention, garbage collection and
+  verify run in their own thread, so maintenance, automatic snapshots, database checkpoints
+  and the heartbeat keep their schedule.</li>
+<li><strong>Chunk storage:</strong> the table of per-chunk locks was cleared while locks could be held, which
+  could let two threads store the same chunk at once (duplicate work, no corruption). It is now
+  a fixed set of locks.</li>
+<li><strong>Two automatic snapshots in the same minute:</strong> the fallback name could already be taken, and
+  the snapshot was then skipped with only a warning in the log. Names now get a counter
+  (<code>auto 2026-12-12 14:00 (2)</code>).</li>
+<li><strong>Tests:</strong> two automatic-snapshot tests were wrong (one aged only the snapshots, the other
+  did date arithmetic in SQL, which SQLite stores as a number).</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li><strong>Windows service: never as LocalSystem.</strong> <code>services/windows/install_service.py</code> now requires
+  <code>--user</code> and refuses LocalSystem. As LocalSystem, anyone with the API token could read and
+  write any file on the computer. The password is asked for instead of passed as <code>--password</code>,
+  where the process list and the shell history showed it. The installer's per-user autostart
+  was never affected.</li>
+<li><strong>Remote API warning.</strong> <code>api.allow_remote</code> is plain HTTP: the token and your files cross the
+  network unencrypted. The daemon log, <code>undo settings set</code>, the TUI and the app now say so;
+  use it only over a VPN or an SSH tunnel (<a href="../API/#address">Local API</a>).</li>
+<li><strong>Private data directory on Windows.</strong> <code>undo setup</code> restricts the data directory to your
+  account and SYSTEM, also when it is outside your profile (for example <code>D:\Undo</code>). Before,
+  such a folder kept its parent's permissions, so other users could read the stored files.
+  The account is named by its SID, so it also works for Microsoft and Azure AD accounts. A
+  data directory set up by an older version is restricted once, in the background, at the
+  daemon's next start, also for users who never run <code>undo setup</code> again.</li>
+<li><strong>API token never readable by others.</strong> The token file is restricted before the token is
+  written into it, and setup stops if it cannot be restricted (before, it was written first and
+  restricted afterwards, and a failure was only logged).</li>
+<li><strong>Opening an old script asks first.</strong> <em>Open</em> on a stored <code>.bat</code>, <code>.ps1</code>, <code>.lnk</code>, <code>.sh</code>, <code>.exe</code>
+  or similar version runs it, so the app, the TUI and <code>undo open</code> now ask (<code>undo open --yes</code>
+  skips the question).</li>
+<li><strong>Update link checked.</strong> The app opens the <em>Download</em> link only if it is a GitHub page of the
+  Undo project.</li>
+<li><strong>Fewer details over the network.</strong> Unexpected errors return their details only to clients on
+  this computer. <code>/ping</code> no longer returns the version, and the OpenAPI schema and the
+  interactive docs need the token (open them as <code>/api/v1/docs?token=&lt;token&gt;</code>). The token is
+  swapped at once for a cookie holding a random docs-only session id, never the token, sent
+  only to <code>/api/v1/docs</code>: the token does not stay in the browser history, and other servers on
+  127.0.0.1 (browsers send cookies to every port) never receive it.</li>
+<li><strong>Linux installer quoting.</strong> <code>install_service.sh</code> passes <code>--data-dir</code> and <code>--python</code> as
+  arguments and escapes them for the unit file, so a path with <code>'</code> or <code>#</code> no longer breaks it;
+  invalid <code>--user</code> names are refused.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li>The docs were rebuilt: short points instead of long paragraphs, and every command in its own
+  copyable code block.</li>
+<li>Every page has the same header (badges for the release, platforms and audience), a
+    navigation bar, a contents list, and previous / next links, so the docs read in order from
+    the <a href="../DOCUMENTATION/">documentation index</a>.</li>
+<li>No emojis: the README and the technical pages show badges with the versions Undo is built
+    on (Python 3.12, FastAPI, SQLAlchemy, Textual, Flutter and others).</li>
+<li>Pages link to the related sections of each other; tips and warnings stand out as callouts.</li>
+<li><a href="../API/">Local API</a> endpoints are grouped by area; <a href="../TROUBLESHOOTING/">Troubleshooting</a>
+    gives every problem a cause, a fix and the command to run.</li>
+<li>Fixed: <a href="../DEVELOPMENT/">Development</a> showed the old <code>track</code> command (renamed <code>init</code> in
+  2.0.0), and <a href="https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md">Contributing</a> recommended <code>make format</code>, which also reformats
+  every Dart file.</li>
+<li><a href="../CLI/#settings">CLI › Settings</a>: <code>api.allow_remote</code> has its own row.</li>
+<li>The tray icon and the restart after sleep are documented:
+  <a href="../INSTALLATION/#the-tray-icon">Installation › The tray icon</a>, what happens on Linux
+  (<a href="../INSTALLATION/#after-sleep-a-crash-or-a-killed-process">After sleep, a crash, or a killed process</a>),
+  <a href="../TROUBLESHOOTING/#the-daemon-stopped-while-the-computer-slept-windows">Troubleshooting</a>,
+  the <code>undo-daemon</code> options in <a href="../CLI/">CLI</a>, the guardian in
+  <a href="../ARCHITECTURE/#keeping-the-daemon-running">Architecture</a>, and the new data-directory
+  files in <a href="../STORAGE/">Storage</a>.</li>
+<li><a href="https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md">Security policy</a> lists the new protections; <a href="../API/">Local API</a> explains
+  plain HTTP with <code>api.allow_remote</code>, the token for the docs page and the error details;
+  <a href="../INSTALLATION/#machine-wide-windows-service-optional-advanced">Installation</a> shows the
+  service with the required <code>--user</code>; <a href="../CLI/">CLI</a> has <code>undo open --yes</code>;
+  <a href="../STORAGE/">Storage</a> and <a href="../ARCHITECTURE/#scheduled-jobs-daemon">Architecture</a>
+  describe the data-directory permissions and the job lanes.</li>
+<li>Every page's <em>On this page</em> index lists one section per line, with sub-sections indented
+  below (Installation, Storage) and each Troubleshooting area followed by its problems. The
+  Architecture index now includes <em>Keeping the daemon running</em>, and the Installation index
+  <em>The tray icon</em>.</li>
+</ul>
+<h2 id="222-windows-installer-exe-2026-12-11"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.2.1...v2.2.2">2.2.2</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.2/Undo-Setup-2.2.2.exe">Windows installer (.exe)</a> - 2026-12-11</h2>
+<p>Bug fixes for automatic-snapshot settings.</p>
+<h3 id="fixed_2">Fixed</h3>
+<ul>
+<li><strong>Turning automatic snapshots off failed</strong> with <em>"Invalid settings: snapshots.schedule: Input
+  should be 'off', 'hourly', 'daily', 'weekly' or 'custom'"</em>, in the TUI, the app and
+  <code>undo snapshot schedule off</code>. The word <em>off</em> was read as "false" for every setting; it now
+  means false only for on/off settings (<code>off</code>, <code>no</code>, <code>false</code> still turn those off).</li>
+<li><strong>TUI: choosing a schedule now asks for its details</strong>, like the app. <em>Snapshots</em> › <code>s</code>, or
+  <code>Enter</code> on any <code>snapshots.*</code> row in <em>Settings</em>, first asks <em>when</em>. The button says <em>Save</em> when
+  there is nothing more to set, and <em>Next</em> when a second step follows with only what that
+  choice needs:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Button</th>
+<th>Second step asks for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td>Save</td>
+<td>(saved straight away)</td>
+</tr>
+<tr>
+<td>Every hour</td>
+<td>Save</td>
+<td>(saved straight away; <em>keep</em> stays as it is)</td>
+</tr>
+<tr>
+<td>Every day</td>
+<td>Next</td>
+<td>a time (empty: 24 hours after the last one) and how many to keep</td>
+</tr>
+<tr>
+<td>Every week</td>
+<td>Next</td>
+<td>a day, a time and how many to keep</td>
+</tr>
+<tr>
+<td>Custom interval</td>
+<td>Next</td>
+<td>the interval (<code>90m</code>, <code>6h</code>, <code>2d</code>) and how many to keep</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Settings stay where you were after a change.</strong></li>
+<li>App: saving no longer scrolls <em>Settings</em> back to the top.</li>
+<li>TUI: the cursor stays on the setting you changed, and the list keeps its scroll position.
+    The same goes for <em>Snapshots</em> and <em>Exclusions</em> after a change.</li>
+<li>App: the snapshot <em>Time</em> is now two dropdowns, hour and minute (24-hour, every 5 minutes),
+  instead of a clock dial. The first choice, <em>No fixed time</em> (daily) or <em>Midnight</em> (weekly),
+  clears it.</li>
+<li>App: <em>Settings</em> › <em>Automatic snapshots</em> has its own <em>Save</em> button, and says <em>"Not saved yet"</em>
+  while the card has changes that are not saved (it used to show the old <em>"Saved: off"</em> next to
+  a new choice).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>App: automatic snapshot times are chosen with a 24-hour time picker; <em>Clear</em> removes the fixed
+  time (daily snapshots then run 24 hours after the previous one, and weekly snapshots run at
+  midnight).</li>
+</ul>
+<h3 id="documentation_1">Documentation</h3>
+<ul>
+<li><a href="../CLI/#terminal-ui">CLI › Terminal UI</a>: the two-step schedule form, and <code>Enter</code> on
+  <code>snapshots.*</code> settings.</li>
+</ul>
+<h3 id="updating">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.2.2.exe</code> as usual.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from
+  <code>undo-linux-2.2.2.tar.gz</code>.</li>
+<li>No setting or data changes.</li>
+</ul>
+<h2 id="221-windows-installer-exe-2026-12-11"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.2.0...v2.2.1">2.2.1</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.1/Undo-Setup-2.2.1.exe">Windows installer (.exe)</a> - 2026-12-11</h2>
+<p>Choose exactly when automatic snapshots are taken: at a time of day, on a day of the week, or
+every custom interval. See the schedule and the next run everywhere.</p>
+<h3 id="added_1">Added</h3>
+<ul>
+<li>New schedules and options (<code>snapshots.*</code> settings):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>When a snapshot is taken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every hour (<code>hourly</code>)</td>
+<td>an hour after the folder's previous automatic snapshot</td>
+</tr>
+<tr>
+<td>Every day (<code>daily</code>) at a time (<code>at</code>, e.g. <code>09:00</code>)</td>
+<td>every day at that local time</td>
+</tr>
+<tr>
+<td>Every day without a time</td>
+<td>24 hours after the previous one (as in 2.2.0)</td>
+</tr>
+<tr>
+<td>Every week (<code>weekly</code>)</td>
+<td>on <code>weekday</code> (default Monday) at <code>at</code> (default 00:00)</td>
+</tr>
+<tr>
+<td>Custom interval (<code>custom</code>)</td>
+<td>every <code>every</code>: e.g. <code>90m</code>, <code>6h</code>, <code>2d</code> (5 minutes to 365 days)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A time missed while the computer was off is caught up when the daemon next runs. Each
+  folder's first automatic snapshot is still taken within 5 minutes.</li>
+<li>The schedule in words and the next run (<em>"Every day at 09:00 · next 12 Dec 09:00"</em>):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>TUI</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Settings</em> › <em>Automatic snapshots</em>: <em>When</em>, then <em>Every</em> (number + minutes/hours/days), <em>Day</em>, <em>Time</em> (time picker) and <em>Keep</em>, with a plain-words explanation; a line on <em>Snapshots</em> with <em>Change</em></td>
+<td><em>Snapshots</em> › <code>s</code> (or <em>Schedule</em>) opens one form; the line above the buttons shows the schedule and next run; <em>Settings</em> has dropdowns for <code>snapshots.schedule</code> and <code>snapshots.weekday</code></td>
+<td><code>undo snapshot schedule [off\|hourly\|daily\|weekly\|custom] [--at 09:00] [--weekday fri] [--every 6h] [--keep N]</code>; an <code>auto snapshots</code> line in <code>undo status</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Local API: <code>GET /snapshots/schedule</code>.</li>
+<li>Settings <code>snapshots.every</code>, <code>snapshots.at</code> and <code>snapshots.weekday</code>; invalid values (an
+  interval under 5 minutes, a time like <code>25:00</code>) are refused with a message.</li>
+</ul>
+<h3 id="changed_1">Changed</h3>
+<ul>
+<li>Automatic snapshots are described with the schedule, e.g. <em>"Taken automatically (every day at
+  09:00)"</em>.</li>
+<li>App: <em>Settings</em> › <em>Updates</em> now reads <em>"Checks GitHub for the latest version of Undo"</em>. The TUI's
+  help for <code>updates.check</code> says the same.</li>
+</ul>
+<h3 id="fixed_3">Fixed</h3>
+<ul>
+<li>App: the <em>Schedule</em> dropdown in <em>Settings</em> › <em>Automatic snapshots</em> stretched across the whole
+  card with its text centred. Dropdowns are now as wide as their content.</li>
+</ul>
+<h3 id="documentation_2">Documentation</h3>
+<ul>
+<li><a href="../CLI/#snapshots">CLI › Snapshots</a>: <code>undo snapshot schedule</code>, a table of what each
+  schedule does, when the first snapshot comes, and what <em>keep</em> means.</li>
+<li>Settings table, TUI keys, Local API, Troubleshooting (<em>No automatic snapshots appear</em>).</li>
+<li>Recovery, Storage and Architecture use <code>undo snapshot schedule</code> and describe the new
+  <code>schedule</code> module.</li>
+</ul>
+<h3 id="updating_1">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.2.1.exe</code> as usual.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from
+  <code>undo-linux-2.2.1.tar.gz</code>.</li>
+<li>Your schedule is kept: <code>daily</code> without a time works as before. Nothing else changes.</li>
+</ul>
+<h2 id="220-windows-installer-exe-2026-12-11"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.1.2...v2.2.0">2.2.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.0/Undo-Setup-2.2.0.exe">Windows installer (.exe)</a> - 2026-12-11</h2>
+<p>Automatic snapshots, export to .zip, an update check, and snapshot pickers. Long text is never
+cut off with "…" any more. Everything is in the app, <code>undo tui</code> and the <code>undo</code> command.</p>
+<h3 id="added_2">Added</h3>
+<h4 id="automatic-snapshots">Automatic snapshots</h4>
+<ul>
+<li>New settings <code>snapshots.schedule</code> (<code>off</code>, <code>hourly</code>, <code>daily</code>, <code>weekly</code>; default <code>off</code>) and
+  <code>snapshots.keep</code> (default 7). While the daemon runs, it snapshots every tracked folder on that
+  schedule, named like <code>auto 2026-12-11 09:00</code>.</li>
+<li>A folder with no changes since its last automatic snapshot is skipped.</li>
+<li>Only automatic snapshots are deleted when a folder has more than <code>snapshots.keep</code>; snapshots
+    you create yourself always stay.</li>
+<li>The daemon checks every 5 minutes whether a folder is due, so a missed time (computer off)
+    is caught up soon after it starts.</li>
+<li>Automatic snapshots are marked: <em>auto</em> badge (app), <em>Auto</em> column (TUI, <code>undo snapshot list</code>),
+  "(auto)" in pickers and recent lists. Snapshot data now carries <code>"automatic": true|false</code>.</li>
+<li>Turn it on:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>TUI</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Settings</em> › <em>Automatic snapshots</em></td>
+<td><em>Settings</em> › <code>snapshots.schedule</code> (dropdown)</td>
+<td><code>undo settings set snapshots.schedule daily</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="export-as-zip">Export as .zip</h4>
+<ul>
+<li>Export every file of a snapshot, or one version of a file, as a <code>.zip</code>. Each file is checked
+  against its hash while it is written; the <code>.zip</code> appears under its name only when complete.</li>
+<li>Give a folder (the <code>.zip</code> is named after the snapshot, or <code>FILE.vID.zip</code> for a version) or a
+    full path ending in <code>.zip</code>. An existing <code>.zip</code> is replaced only when you confirm
+    (<code>--overwrite</code> in the CLI).</li>
+<li>Files keep their modification times inside the <code>.zip</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>App</th>
+<th>TUI</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapshot</td>
+<td><em>Snapshots</em> › archive icon</td>
+<td><em>Snapshots</em> › <code>e</code></td>
+<td><code>undo snapshot export SNAPSHOT --to DIR</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td>version details › <em>Export .zip</em>, or the archive icon in a file's history</td>
+<td>file history › <code>e</code></td>
+<td><code>undo export VERSION --to DIR</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="update-check">Update check</h4>
+<ul>
+<li>Undo asks GitHub for the newest release, at most every 6 hours, and tells you when a newer one
+  is out. Only the public release list is read; nothing about your files is sent.</li>
+<li>App: a banner on <em>Overview</em> with <em>Download</em>; <em>Settings</em> › <em>Updates</em> › <em>Check now</em>.</li>
+<li>TUI: a line on the dashboard and a <em>Check for updates</em> button.</li>
+<li>CLI: an <code>updates</code> line in <code>undo status</code>; <code>undo update-check</code> checks right away.</li>
+<li>Turn it off with <code>updates.check</code> (<em>Settings</em> › <em>Updates</em> in the app).</li>
+</ul>
+<h4 id="snapshot-pickers">Snapshot pickers</h4>
+<ul>
+<li>App: <em>Compare</em> opens two dropdowns (older and newer snapshot) when you have not ticked two.</li>
+<li>TUI: <em>Compare</em> picks the other snapshot from a dropdown, starting on the previous one of the
+  same folder, instead of asking you to type an id or name.</li>
+<li>CLI: <code>undo snapshot diff</code> with no snapshots (or only one) lists them and asks you to pick.</li>
+<li>TUI: <em>Settings</em> uses a dropdown for settings with fixed values (<code>snapshots.schedule</code>,
+  <code>daemon.log_level</code>, <code>ui.theme</code>) and for on/off settings.</li>
+</ul>
+<h4 id="documentation_3">Documentation</h4>
+<ul>
+<li><a href="../CLI/">CLI reference</a>: <code>undo snapshot export</code>, <code>undo export</code>, <code>undo update-check</code>, the
+  <code>snapshot diff</code> picker, automatic snapshots, the new settings and TUI keys.</li>
+<li><a href="../STORAGE/#retention">Storage › Retention</a>: how automatic snapshots are pruned.</li>
+<li><a href="../TROUBLESHOOTING/#snapshots-export-and-updates">Troubleshooting › Snapshots, export and updates</a>:
+  no automatic snapshots, export errors, a failed update check.</li>
+<li><a href="../ARCHITECTURE/">Architecture</a>: the <code>export</code> and <code>updates</code> modules, the <code>snapshots</code> and
+  <code>update-check</code> daemon jobs. <a href="../API/">Local API</a>: the new endpoints. Recovery: export
+  snapshots to an offline disk.</li>
+</ul>
+<h4 id="local-api">Local API</h4>
+<ul>
+<li><code>POST /snapshots/{ref}/export</code>, <code>POST /versions/{id}/export</code>, <code>GET /updates?force=</code>.</li>
+<li><code>/status</code> has an <code>update</code> field (the last check; never goes online itself).</li>
+</ul>
+<h3 id="fixed_4">Fixed</h3>
+<ul>
+<li>Text is never cut off with "…" any more, in the app, <code>undo tui</code> or the <code>undo</code> command; long
+  text wraps onto the next line instead.</li>
+<li>App: <em>Snapshots</em> › <em>Create</em>: a long folder path in the <strong>Root</strong> dropdown ran past the edge of
+  the dialog. It now wraps, in the field and in the list.</li>
+<li>App: <em>Files</em>: the root filter no longer grows as wide as the longest folder path. It is at most
+  320 pixels wide, and a long path wraps.</li>
+<li>App: in a narrow window, a page's title was squeezed by its buttons until it wrapped almost
+  letter by letter (and <em>Snapshots</em> overflowed its window). The buttons now wrap onto a second
+  line instead.</li>
+<li>App: the chosen folder in a dropdown (<em>Create snapshot</em>, <em>Compare</em>, the <em>Files</em> filter) is
+  shown in full on several lines; before, a long path was cut off at one line.</li>
+<li>App: full text, wrapped, instead of "…", in:</li>
+<li><em>Files</em>: file names and paths;</li>
+<li><em>History</em> and <em>Overview</em> › <em>Recent activity</em>: paths and names;</li>
+<li><em>Overview</em>: the watched folders;</li>
+<li>card titles, column headers, the diff summary line, and the descriptions in <em>Settings</em>.</li>
+<li>TUI: <em>Settings</em> shows long values in full (they were cut at 120 characters).</li>
+<li>CLI:</li>
+<li>every table column wraps long values instead of ending them with "…": recent activity,
+    snapshots, settings, exclusions, <code>undo doctor</code>, <code>undo status</code> and <code>undo versions</code>;</li>
+<li><code>undo settings show</code> lists every item of a list setting (it stopped after 6);</li>
+<li>side-by-side comparisons (<code>undo diff</code> and the TUI's compare views) keep all digits of line
+    numbers past 99,999.</li>
+</ul>
+<h3 id="changed_2">Changed</h3>
+<ul>
+<li><code>scripts/release.py X.Y.Z-dev.N</code> sets a development version. It leaves the <code>VERSION=</code> line of
+  the docs' download commands alone, since that version is not published.</li>
+<li>The Windows installer accepts a development version: Setup and its file name show it in full
+  (<code>Undo-Setup-2.3.0-dev.1.exe</code>), and Windows' file version gets the numbers only (<code>2.3.0</code>).</li>
+<li>Database: migration <code>m0002</code> adds the <code>automatic</code> column to snapshots. It runs by itself the
+  first time 2.2.0 opens the data directory; existing snapshots count as manual.</li>
+</ul>
+<h3 id="updating_2">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.2.0.exe</code> as usual.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from
+  <code>undo-linux-2.2.0.tar.gz</code>.</li>
+<li>History, settings and tracked folders are kept. Automatic snapshots stay off until you turn
+  them on; the update check is on (turn it off with <code>updates.check</code>).</li>
+</ul>
+<h2 id="212-windows-installer-exe-2026-12-11"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.1.1...v2.1.2">2.1.2</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.2/Undo-Setup-2.1.2.exe">Windows installer (.exe)</a> - 2026-12-11</h2>
+<p>Installing the Linux system service works again, and release files keep their version in
+their name.</p>
+<h3 id="changed_3">Changed</h3>
+<ul>
+<li>The Linux release archive is now named <strong><code>undo-linux-X.Y.Z.tar.gz</code></strong> (it was
+  <code>undo-linux.tar.gz</code>), the same name from the build, through <code>releases/linux/</code>, to the GitHub
+  release. The Windows installer was already named this way (<code>Undo-Setup-X.Y.Z.exe</code>).</li>
+<li><code>python3 scripts/build.py</code> writes <code>dist/undo-linux-X.Y.Z.tar.gz</code>. The folder inside is still
+    <code>undo-linux/</code>.</li>
+<li>
+<p>The download command in the README and INSTALLATION.md names the version:</p>
+<p><code>sh
+VERSION=2.1.2
+curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz</code></p>
+</li>
+<li>
+<p><code>scripts/release.py</code> updates that <code>VERSION=</code> line with the rest of the version bump.</p>
+</li>
+<li>The old link <code>releases/latest/download/undo-linux.tar.gz</code> no longer works: it always looks
+    in the newest release, and from 2.1.2 on no release has a file by that name. Use the
+    command above. Older versions still download by their own link, for example
+    <code>releases/download/v2.1.1/undo-linux.tar.gz</code>.</li>
+</ul>
+<h3 id="fixed_5">Fixed</h3>
+<ul>
+<li>Linux: <code>sudo ~/undo/services/linux/install_service.sh --system ...</code> failed with
+  <code>command not found</code>, because the shell scripts were not marked executable. They are now
+  (<code>services/linux/*.sh</code>, <code>scripts/*.sh</code>, <code>packaging/linux/*.sh</code>, <code>make.sh</code>), and the docs run
+  them with <code>sh</code>, which works either way.</li>
+<li>Linux: <code>install_service.sh --system</code> run with <code>sudo</code> now finds Undo installed with <code>uv tool</code>
+  or <code>pipx</code>. <code>sudo</code> drops <code>~/.local/bin</code> from <code>PATH</code>, so the script now also looks in the
+  <code>--user</code> account's <code>~/.local/bin</code> before falling back to <code>python3</code>.</li>
+<li>Shell scripts always have LF line endings, also when the repository is checked out on Windows
+  (new <code>.gitattributes</code>). With CRLF endings, <code>sh</code> fails on Linux.</li>
+</ul>
+<h3 id="documentation_4">Documentation</h3>
+<ul>
+<li><a href="../INSTALLATION/#5-start-the-daemon-and-keep-it-running">Installation › Linux server, step 5</a>:
+  the system service is now <strong>Option A</strong> and the user service <strong>Option B</strong>. Each says how to
+  remove the other first, so only one daemon runs.</li>
+<li><em>Stopping, restarting, logs</em>: a table with the commands for both options. <em>Updating</em> and
+  <em>Removing Undo</em> give both too.</li>
+<li><a href="../DEVELOPMENT/#conventions">Development › Conventions</a>: how to add a new shell script
+  (executable, LF line endings) and check it.</li>
+<li><a href="../DEVELOPMENT/#releasing">Development › Releasing</a>: each file's name when built, kept in
+  <code>releases/</code> and uploaded; nothing is renamed. <em>Release file names</em> explains the rule and why
+  older releases keep <code>undo-linux.tar.gz</code>.</li>
+<li><a href="../INSTALLATION/#always-the-newest-release">Installation › Always the newest release</a>: a
+  download command that asks GitHub for the newest release, so no version needs to be set, and
+  a table of the file names by version.</li>
+</ul>
+<h3 id="updating_3">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.1.2.exe</code> as usual. Nothing changed for Windows besides the
+  version.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from
+  <code>undo-linux-2.1.2.tar.gz</code>.</li>
+<li>To move from the user service to the system service:
+  <code>undo service uninstall</code>, then
+  <code>sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER"</code>.</li>
+<li>No command or setting changed; history, settings and tracked folders are kept.</li>
+</ul>
+<h2 id="211-windows-installer-exe-2026-12-11"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.1.0...v2.1.1">2.1.1</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.1/Undo-Setup-2.1.1.exe">Windows installer (.exe)</a> - 2026-12-11</h2>
+<h3 id="changed_4">Changed</h3>
+<ul>
+<li>TUI: <em>Snapshots</em> › <em>Create</em> now picks the root from a dropdown of tracked folders, like the
+  app, instead of asking you to type a root id or path. If the roots cannot be listed, the text
+  box is shown as before.</li>
+</ul>
+<h3 id="updating_4">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.1.1.exe</code> as usual.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from <code>undo-linux.tar.gz</code>.</li>
+<li>No command or setting changed; history, settings and tracked folders are kept.</li>
+</ul>
+<h2 id="210-windows-installer-exe-2026-12-10"><a href="https://github.com/Madhur-Prakash/Undo/compare/v2.0.0...v2.1.0">2.1.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.0/Undo-Setup-2.1.0.exe">Windows installer (.exe)</a> - 2026-12-10</h2>
+<p>Open any old version in its app, without restoring it.</p>
+<h3 id="added_3">Added</h3>
+<ul>
+<li><code>undo open VERSION</code>: opens a version in its default app (video player, image viewer, PDF
+  reader, …). Undo writes a temporary <strong>read-only</strong> copy and opens that; the tracked file is not
+  touched and nothing is recorded.</li>
+<li><code>-p</code> / <code>--print-path</code> makes the copy and prints its path; <code>--json</code> returns it.</li>
+<li>On a Linux server or over SSH (no desktop) it prints the path instead of opening.</li>
+<li><code>undo open --clean</code>: deletes all temporary copies now.</li>
+<li>Same actions in the TUI and the app:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>App</th>
+<th>TUI</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open a version</td>
+<td>open icon on a version, or <em>Open</em> in its details</td>
+<td>file history › <code>o</code></td>
+<td><code>undo open ID</code></td>
+</tr>
+<tr>
+<td>Delete opened copies</td>
+<td><em>Storage</em> › <em>Delete opened copies</em></td>
+<td><em>Storage</em> › <em>Clear opened</em></td>
+<td><code>undo open --clean</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Local API: <code>POST /versions/{id}/open</code>, <code>DELETE /opened</code>.</li>
+</ul>
+<h3 id="temporary-copies-are-deleted-completely">Temporary copies are deleted completely</h3>
+<ul>
+<li>Each copy (its folder and file) is deleted an hour after it was made: by the daemon's check
+  every 30 s, and before each new copy.</li>
+<li>All copies are deleted when the daemon starts and when it stops.</li>
+<li>A copy still open in an app that locks it (Windows) is deleted on a later pass.</li>
+<li>Copies live in <code>&lt;data dir&gt;/opened/</code>.</li>
+</ul>
+<h3 id="documentation_5">Documentation</h3>
+<ul>
+<li><a href="../STORAGE/#opened-copies">Storage › Opened copies</a>: where copies go and when they are
+  deleted.</li>
+<li>CLI reference, Recovery, Troubleshooting (<em>printed a path instead of opening</em>, <em>changes to an
+  opened file were not saved</em>, <em>opened copies are not deleted</em>), API, README.</li>
+<li><a href="../DEVELOPMENT/#releasing">Development › Releasing</a>: the full checklist, keeping finished
+  files in <code>releases/</code>, and checking the archive's wheel versions before publishing.</li>
+</ul>
+<h3 id="changed_5">Changed</h3>
+<ul>
+<li><code>bash scripts/update_windows.sh --no-build</code> also finds installers kept in <code>releases/windows/</code>,
+  not only a fresh build in <code>gui/installer/</code>.</li>
+</ul>
+<h3 id="updating_5">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.1.0.exe</code> as usual.</li>
+<li>Linux: <code>bash ~/undo/scripts/update_linux.sh --pull</code>, or reinstall from <code>undo-linux.tar.gz</code>.</li>
+<li>No command or setting changed; history, settings and tracked folders are kept.</li>
+</ul>
+<h2 id="200-windows-installer-exe-2026-11-29"><a href="https://github.com/Madhur-Prakash/Undo/compare/v1.2.1...v2.0.0">2.0.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.0.0/Undo-Setup-2.0.0.exe">Windows installer (.exe)</a> - 2026-11-29</h2>
+<p>Clearer command names. <strong>Breaking:</strong> scripts that use the old names must be updated.</p>
+<h3 id="changed_6">Changed</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Now</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>undo init</code></td>
+<td><code>undo setup</code></td>
+<td>Set Undo up: data directory, database, settings, API token</td>
+</tr>
+<tr>
+<td><code>undo track PATH</code></td>
+<td><code>undo init PATH</code></td>
+<td>Start tracking a folder</td>
+</tr>
+<tr>
+<td><code>undo untrack PATH --purge</code></td>
+<td><code>undo deinit PATH</code></td>
+<td>Remove a folder from Undo: stop tracking it and delete its history</td>
+</tr>
+<tr>
+<td><code>undo untrack PATH</code></td>
+<td><code>undo pause PATH</code></td>
+<td>Stop recording a folder; history kept</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The old names are <strong>removed</strong>: <code>undo track</code> and <code>undo untrack</code> now give <em>No such command</em>.</li>
+<li><code>undo init</code> always needs a folder (<code>undo init .</code> for the current one). An old script that
+  still runs plain <code>undo init</code> fails instead of tracking whatever folder it runs in.</li>
+<li>The Windows installer, <code>install.sh</code>, the update scripts and the desktop app run <code>undo setup</code>.</li>
+<li>The daemon's start-up flag is now <code>undo-daemon --setup</code> (was <code>--init</code>).</li>
+<li>New <code>undo resume PATH</code>: record a paused folder again (it is rescanned). The CLI can now pause
+  and resume like the app and the TUI.</li>
+<li><code>undo deinit</code> always deletes the folder's history (it asks first, showing how many versions);
+  <code>--purge</code> is gone. Use <code>undo pause</code> to keep the history.</li>
+<li><code>undo pause</code>, <code>undo resume</code> and <code>undo deinit</code> need the tracked folder itself (or its id): a
+  path inside one is refused, so a typo cannot pause or delete a whole folder.</li>
+<li><code>undo init</code> on a paused folder says to resume it.</li>
+<li>TUI <em>Roots</em>: <code>e</code> pause/resume, <strong><code>X</code> remove from Undo</strong> (like the app's ⊖); the old <code>x</code>
+  (which only paused) is gone.</li>
+<li>App: the pause/resume and remove buttons' tooltips name <code>undo pause</code>, <code>undo resume</code> and
+  <code>undo deinit</code>.</li>
+<li>Health checks and skipped files are in all three now (before: CLI only):</li>
+<li><code>undo doctor</code>: app <em>Storage</em> › <em>Run checks</em>; TUI <em>Storage</em> › <em>Checks</em>.</li>
+<li><code>undo skipped</code>: app <em>Skipped files</em> card (all folders) and a folder's block icon; TUI
+    <em>Roots</em> › <code>k</code>.</li>
+<li>Messages say "not set up" (run <code>undo setup</code>) instead of "not initialised".</li>
+<li>Development: <code>make setup</code>, <code>./make.sh setup</code>, <code>python scripts/dev.py setup</code> (was <code>init</code>).</li>
+</ul>
+<h3 id="fixed_6">Fixed</h3>
+<ul>
+<li>A snapshot named with digits only (for example "2024") can now be found by its name; before,
+  the name was always read as an id.</li>
+<li>Saved merges whose version no longer exists (history deleted, or folder removed) are cleaned
+  up instead of staying listed with a <em>Restore</em> that always failed.</li>
+<li>Checking a saved resolution before a restore no longer reads the whole file into memory when
+  it has grown large since.</li>
+<li><code>--json</code> output is pure JSON. <code>undo deinit</code>, <code>undo forget</code>, <code>undo delete-versions</code> and
+  <code>undo storage gc</code> need <code>-y</code> with <code>--json</code>, instead of deleting without asking, mixing a table
+  into the JSON or asking a question inside it.</li>
+<li><code>undo storage gc --retention</code> asked "Proceed?" only <em>after</em> retention had already deleted
+  versions. It now previews both and asks before anything is deleted.</li>
+<li>The TUI resolved typed relative paths (<code>.</code>, <code>../x</code>) in the daemon's folder instead of yours:
+  adding a folder, restore destinations, delete history, exclusion and snapshot folders.</li>
+<li>The TUI showed "Removed …" or "Tracking …" before the action ran, even when it then failed.
+  The <em>Roots</em> State column now says <em>tracking</em> / <em>paused</em>.</li>
+<li>The app kept using an old address and token after the daemon restarted (for example after an
+  update), so every request failed until the app was reopened. It now follows the restarted
+  daemon, and reconnects by itself when the daemon comes back.</li>
+<li>The app did not expand <code>~</code> in <code>UNDO_HOME</code> (the backend does), so it could look in another
+  data folder.</li>
+<li><code>undo service install</code> (Linux) restarts an already-running daemon, so a changed unit (for
+  example a moved data folder) takes effect. Unit files quote paths with spaces and escape <code>%</code>.</li>
+<li>Saving a resolution over a read-only file failed on Windows.</li>
+<li>A file deleted right after being stored could make its capture fail with an unexpected error.</li>
+<li><code>undo pause</code>, <code>undo resume</code> and <code>undo deinit</code> errors (unknown folder, a path inside one) show
+  a clean message, without a <em>Usage:</em> line above it.</li>
+</ul>
+<h3 id="documentation_6">Documentation</h3>
+<ul>
+<li><a href="../CLI/#pause-resume-and-deinit">CLI › Pause, resume and deinit</a>: what each does, and
+  where to find it in the app, the TUI and the CLI.</li>
+<li>CLI: destructive commands need <code>-y</code> with <code>--json</code>.</li>
+<li><a href="../RECOVERY/#renames-and-moves">Recovery › Renames and moves</a>: how renames are detected,
+  and what happens when a file moves out of a tracked folder or onto an existing name.</li>
+<li><a href="../STORAGE/#photos-videos-and-other-large-files">Storage › Photos, videos</a>: tracked but
+  not compressed, full copy per edit, no preview. Setting a list (<code>skip_extensions</code>) replaces it.</li>
+<li>Troubleshooting: overlapping folders; new entry for <em>"already tracked but paused"</em>.</li>
+</ul>
+<h3 id="updating_6">Updating</h3>
+<ul>
+<li>Windows: install <code>Undo-Setup-2.0.0.exe</code> as usual; it runs <code>undo setup</code> for you.</li>
+<li>Linux: run the update script or reinstall.</li>
+<li>Then update your own scripts and aliases: <code>init</code> → <code>setup</code>, <code>track</code> → <code>init</code>,
+  <code>untrack</code> → <code>pause</code>, <code>untrack --purge</code> → <code>deinit</code>.</li>
+<li>Scripts that run <code>deinit</code>, <code>forget</code>, <code>delete-versions</code> or <code>storage gc</code> with <code>--json</code> need <code>-y</code>
+  (without it they exit with code 2).</li>
+</ul>
+<h2 id="121-windows-installer-exe-2026-11-26"><a href="https://github.com/Madhur-Prakash/Undo/compare/v1.2.0...v1.2.1">1.2.1</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v1.2.1/Undo-Setup-1.2.1.exe">Windows installer (.exe)</a> - 2026-11-26</h2>
+<h3 id="fixed_7">Fixed</h3>
+<ul>
+<li>The desktop app shows <strong>full file paths</strong> instead of cutting them off with "…"; long paths
+  wrap onto the next line. This applies to:</li>
+<li>the restore preview (folder rollback, snapshot restore, single file);</li>
+<li>the merge editor's title and the comparison window's labels;</li>
+<li><em>Overview</em> &gt; <em>Saved merges</em>.</li>
+<li>The <code>undo</code> command no longer shortens long paths with "…" in its tables (restore plans, files,
+  folders, snapshots, skipped files, saved merges); they wrap instead.</li>
+<li>The TUI's restore preview shows the selected item's full path and detail below the table.</li>
+</ul>
+<h3 id="documentation_7">Documentation</h3>
+<ul>
+<li><a href="../STORAGE/#moving-the-data-directory">Storage › Moving the data directory</a>: setting
+  <code>UNDO_HOME</code> on Windows and Linux, step by step.</li>
+<li>How to check that autostart is enabled: <code>undo service status</code>, the Run key, Task Manager's
+  <em>Startup apps</em> (Windows); <code>systemctl --user is-enabled undo</code> and linger (Linux).</li>
+</ul>
+<h2 id="120-windows-installer-exe-2026-11-26"><a href="https://github.com/Madhur-Prakash/Undo/compare/v1.1.0...v1.2.0">1.2.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v1.2.0/Undo-Setup-1.2.0.exe">Windows installer (.exe)</a> - 2026-11-26</h2>
+<p>Resolving a conflict no longer writes the file straight away. Resolve several files, then
+restore them together.</p>
+<h3 id="changed_7">Changed</h3>
+<ul>
+<li><strong>Save resolution replaces Save to file</strong> in the merge editor (app, TUI <code>Ctrl+S</code>, CLI <code>w</code>).</li>
+<li>The resolved text is kept by Undo; <strong>the file is not changed</strong>.</li>
+<li>The next restore of that version writes the resolution instead of the stored version: a
+    single file, a folder rollback or a snapshot restore.</li>
+<li>Typical use: in a restore preview, resolve each conflicting file, then click <strong>Restore</strong>
+    once.</li>
+<li>A resolution is written even without <em>Overwrite</em>, since you already decided. The file's
+  current content is still saved as a version first, and its line endings are kept.</li>
+<li>If the file changed after it was resolved, the restore reports a <strong>conflict</strong> ("resolve it
+  again") instead of overwriting the newer content.</li>
+<li>Restoring a different version of the file ignores the resolution. Resolutions are deleted once
+  the file is restored.</li>
+<li><strong>Saved merges</strong> (was <em>Unfinished merges</em>) lists both unfinished merges and resolutions:</li>
+<li>App: <em>Overview</em> &gt; <em>Saved merges</em>, with <em>Edit</em> and <em>Restore</em> for resolved files.</li>
+<li>TUI: <code>u</code>. CLI: <code>undo merge-drafts</code> (new <em>State</em> and <em>Next step</em> columns).</li>
+<li>Restore previews mark resolved files: <strong>RESOLVED</strong> in the app, <code>(resolved)</code> in the TUI, and
+  "resolved in the merge editor" in the CLI's detail column.</li>
+</ul>
+<h3 id="added_4">Added</h3>
+<ul>
+<li><code>PUT /api/v1/merge/resolution</code> and <code>resolved</code> fields on <code>MergeDraft</code> and <code>RestoreItem</code>
+  (<a href="../API/">Local API</a>). <code>POST /merge/write</code> is kept for scripts.</li>
+</ul>
+<h2 id="110-windows-installer-exe-2026-11-25"><a href="https://github.com/Madhur-Prakash/Undo/compare/v1.0.0...v1.1.0">1.1.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v1.1.0/Undo-Setup-1.1.0.exe">Windows installer (.exe)</a> - 2026-11-25</h2>
+<p>Resolve restores like merge conflicts, compare any version with the file on disk, and rename
+snapshots. Everything is available in the desktop app, the <code>undo</code> command and <code>undo tui</code>.</p>
+<h3 id="added_5">Added</h3>
+<h4 id="resolving-restores-like-merge-conflicts">Resolving restores like merge conflicts</h4>
+<ul>
+<li><strong>Merge editor</strong> in the app, the TUI and the CLI: for each difference between the file on disk
+  and a stored version choose <em>keep disk</em>, <em>use version</em> or <em>both</em>, or edit the merged result by
+  hand, then save it to the file.</li>
+<li>The file's current content is saved as a version first, so a merge can itself be undone.</li>
+<li>The file's line endings are kept.</li>
+<li>Saving is refused if the file changed since the editor opened it.</li>
+<li>Binary files and files over 2 MiB cannot be merged; restore them to another folder instead.</li>
+<li>Open it from:</li>
+<li>App: <em>Resolve</em> on a conflict, error or overwrite in the restore preview, or <em>Edit and merge</em>
+    in any comparison.</li>
+<li>TUI: <code>m</code> in the restore preview or on a version in a file's history.</li>
+<li>CLI: <code>undo merge VERSION [PATH]</code>, interactively (<code>--all disk|version</code> to answer every
+    difference at once).</li>
+<li><strong>Save progress and resume later.</strong> Leaving with unsaved changes asks: save progress, discard
+  or keep editing. Unfinished merges are listed in the app (<em>Overview</em> &gt; <em>Unfinished merges</em>), in
+  the TUI (<code>u</code>) and by <code>undo merge-drafts</code>. Saved progress is stored in the data directory
+  (<code>merge-drafts/</code>) and deleted once the file is merged or restored.</li>
+</ul>
+<h4 id="comparing-and-restore-previews">Comparing and restore previews</h4>
+<ul>
+<li>Compare a stored version with the <strong>file on disk</strong>, side by side: what restoring it would
+  change. App: the compare icon on a restore-preview item or on a version in a file's history.
+  CLI: <code>undo diff-file VERSION [PATH]</code>. TUI: <code>c</code> in the restore preview and in a file's history.</li>
+<li>Restore previews can be <strong>filtered by outcome</strong> (conflicts, errors, overwrite, create,
+  identical; chips in the app, <code>t</code> in the TUI) and list what needs attention first. Identical
+  files can still be compared; the comparison just says they are identical.</li>
+<li>The version-to-version comparison in the app can merge the newer version into the file on disk.</li>
+</ul>
+<h4 id="snapshots">Snapshots</h4>
+<ul>
+<li><strong>Rename a snapshot</strong> and change its description, without changing its contents: <em>Rename</em> on
+  the app's <em>Snapshots</em> page, <code>n</code> in the TUI, <code>undo snapshot rename SNAPSHOT NEW_NAME
+  [--description TEXT]</code>. Names stay unique within a folder.</li>
+</ul>
+<h4 id="documentation_8">Documentation</h4>
+<ul>
+<li><code>CONTRIBUTING.md</code> (reporting bugs, making a change, checks, the rules the code follows) and
+  <code>SECURITY.md</code> (supported versions, reporting vulnerabilities privately, what is in scope),
+  linked from the README, the documentation index and every page's navigation bar.</li>
+<li><a href="../RECOVERY/#comparing-and-resolving-conflicts">Recovery</a> explains comparing and resolving
+  conflicts; the CLI, API and storage docs cover the new commands, endpoints and <code>merge-drafts/</code>.</li>
+</ul>
+<h3 id="changed_8">Changed</h3>
+<ul>
+<li>Snapshot names are matched ignoring case, spaces, <code>-</code> and <code>_</code>, so <code>try1</code> finds "try 1". An
+  unknown name now lists the existing snapshots and shows how to quote names with spaces.</li>
+<li>Only 1.1.x receives security fixes (see <code>SECURITY.md</code>).</li>
+</ul>
+<h3 id="security_1">Security</h3>
+<ul>
+<li>Comparing with the disk and merging only read and write files inside tracked folders, so the
+  local API cannot be used to read arbitrary files.</li>
+</ul>
+<h2 id="100-windows-installer-exe-2026-11-24"><a href="https://github.com/Madhur-Prakash/Undo/releases/tag/v1.0.0">1.0.0</a> · <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v1.0.0/Undo-Setup-1.0.0.exe">Windows installer (.exe)</a> - 2026-11-24</h2>
+<p>First release.</p>
+<h3 id="added_6">Added</h3>
+<h4 id="version-history">Version history</h4>
+<ul>
+<li>Automatic version capture for tracked folders: every create, modify, rename, move and delete
+  is recorded, from any application. Each version keeps size, timestamps, content hash and
+  the operation.</li>
+<li>Changes are captured once a file has stopped changing, so a file still being written is not
+  recorded half-done. Bursts of events are debounced, and the event queue is bounded so heavy
+  activity cannot exhaust memory.</li>
+<li>Rename and move detection, so a file keeps one history across new names and folders.</li>
+<li>Named snapshots of a whole folder, which can be compared and restored.</li>
+<li>Retention rules that thin out old versions on a schedule (<code>retention.*</code> settings), with a
+  preview before anything is deleted, and can be applied on demand (<code>undo storage gc --retention</code>,
+  <em>Apply retention now</em> in the app, <em>Apply retention</em> in the TUI).</li>
+<li>Exclusion rules: built-in, default and your own (<code>undo exclude</code>). Hidden-file and file-size
+  limits are configurable.</li>
+<li>Default exclusions for installed and built packages, which change constantly and are not
+  your work: Python wheels and eggs (<code>*.whl</code>, <code>*.egg</code>, <code>*.egg-info/</code>, <code>.eggs/</code>), environments
+  (<code>venv/</code>, <code>site-packages/</code>, <code>__pypackages__/</code>, <code>.nox/</code>), <code>*.pyc</code>/<code>*.pyo</code>; Node package stores
+  (<code>.npm/</code>, <code>.pnpm-store/</code>, <code>.yarn/</code>, <code>bower_components/</code>, <code>jspm_packages/</code>); Rust build output
+  and homes (<code>target/</code>, <code>.cargo/</code>, <code>.rustup/</code>, <code>*.crate</code>); log files (<code>*.log</code>). Later versions add new defaults to
+  existing installs once, on upgrade (<code>exclusions.defaults_version</code>); a default you removed is
+  never added back.</li>
+<li>Undo refuses to track its own data folder and, in installed builds, its program folder
+  (<code>%LOCALAPPDATA%\Programs\Undo</code>).</li>
+<li>Side-by-side comparison of two versions in the app, <code>undo diff</code> and <code>undo tui</code>, like an editor's
+  git diff: old on the left, new on the right, changed characters highlighted, <code>+added -removed</code>
+  counts. The app can switch to an inline view; <code>undo diff -u</code> prints a unified diff. Lines are
+  compared without their endings, so a CRLF/LF change is reported as a note instead of marking
+  every line as changed.</li>
+<li>Sorting for files, history and snapshots in the app, <code>undo tui</code> and the CLI. Each sort key
+  starts in its natural order (names A to Z, times newest first, sizes and counts largest first)
+  and can be reversed. Files are sorted by the daemon before paging
+  (<code>GET /files?sort=&amp;descending=</code>).</li>
+</ul>
+<h4 id="storage">Storage</h4>
+<ul>
+<li>Content-addressed storage with BLAKE3 hashes: identical content is stored once, across all
+  files and versions.</li>
+<li>Zstandard compression, with the raw bytes kept when compression would not save space.</li>
+<li>Optional fixed-size chunk deduplication for large files (off by default).</li>
+<li>Crash-safe writes: content goes to a staging file, is synced and verified, then published
+  under its hash. Leftovers from a crash are cleaned up at the next start.</li>
+<li><code>undo storage verify</code> checks stored content against its hashes. <code>undo storage gc</code> removes
+  content no version uses, and is safe to run while files are being captured.</li>
+<li>SQLite metadata in WAL mode, with schema migrations.</li>
+</ul>
+<h4 id="restore-and-recovery">Restore and recovery</h4>
+<ul>
+<li>Restore a file or folder by version, by time (<code>--at 2h</code>, <code>--at 2024-05-01T09:00</code>) or to the
+  version before a given one. Restore to the original place or to another folder (<code>--to</code>).</li>
+<li>Restores never overwrite silently. Replacing an existing file needs <code>--overwrite</code> or
+  confirmation, and the current content is saved as a version first.</li>
+<li>Every restore is checked against its hash before it is written. Damaged content never reaches
+  the destination, and no partial or temporary file is left behind.</li>
+<li><code>--dry-run</code> shows exactly what a restore would do.</li>
+<li>Recover deleted files and folders (<code>undo recover</code>).</li>
+<li>Roll back a tracked folder (or a subfolder) to a point in time, with a preview first; no
+  snapshot needed (<code>undo restore FOLDER --at TIME</code>, or <em>Roll back</em> on the app's <em>Overview</em>).</li>
+<li>Remove history on purpose: a file's or a folder's whole history, only versions older than a
+  date (each file's latest version is kept), or single versions. Previewed first; snapshot
+  versions are kept; files are never touched. Available everywhere: <code>undo forget</code> and
+  <code>undo delete-versions</code>, <em>Delete history</em> and the per-version delete in the app, and <code>f</code> / <code>x</code>
+  in the TUI.</li>
+</ul>
+<h4 id="daemon">Daemon</h4>
+<ul>
+<li>Background daemon watching tracked folders: ReadDirectoryChangesW on Windows, inotify on
+  Linux. It falls back to polling when native watching is unavailable or the inotify limit is
+  reached.</li>
+<li>Periodic and startup rescans catch changes made while the daemon was stopped or events were
+  missed.</li>
+<li>Only one daemon or writing command can own a data directory at a time. The lock is released by
+  the OS if the process dies, so a crash never leaves a stale lock.</li>
+<li>Local HTTP API (FastAPI) on <code>127.0.0.1</code> only, protected by a token stored in the data
+  directory. It is used by the CLI, the TUI and the desktop app.</li>
+<li>Health reporting: watcher state, queue depth, pending captures, recovery results (<code>undo status</code>,
+  <code>undo doctor</code>, <code>undo logs</code>).</li>
+<li>Autostart: at sign-in on Windows (per-user Run key, no admin needed), or a systemd user or
+  system unit on Linux
+  (<code>undo service install</code>).</li>
+</ul>
+<h4 id="command-line-and-tui">Command line and TUI</h4>
+<ul>
+<li><code>undo</code> command (Typer + Rich) with these command groups:</li>
+<li>setup: <code>init</code>, <code>config</code>, <code>track</code>, <code>untrack</code>, <code>roots</code>, <code>scan</code>, <code>skipped</code></li>
+<li>daemon: <code>start</code>, <code>stop</code>, <code>restart</code>, <code>status</code>, <code>doctor</code>, <code>logs</code>, <code>service</code></li>
+<li>history: <code>history</code>, <code>versions</code>, <code>files</code>, <code>log</code>, <code>search</code>, <code>show</code>, <code>diff</code>, <code>cat</code></li>
+<li>recovery: <code>restore</code>, <code>recover</code></li>
+<li>groups of subcommands: <code>snapshot</code>, <code>storage</code>, <code>exclude</code>, <code>settings</code></li>
+</ul>
+<p>Most commands take <code>--json</code> for scripts. Lists sort with <code>--sort KEY</code> and <code>--reverse</code>
+  (<code>undo files</code>, <code>undo log</code>, <code>undo snapshot list</code>).
+- The CLI talks to the daemon when one is running, and works directly on the data otherwise.
+- <code>undo tui</code>: a full-screen terminal dashboard (Textual) with tracked folders, files, history,
+  restore, snapshots, storage and settings. It works over SSH.</p>
+<h4 id="desktop-app">Desktop app</h4>
+<ul>
+<li>Flutter desktop app for Windows and Linux (Riverpod, GoRouter, Dio, Material 3, light and dark
+  themes). Its screens are Overview, Files, History, Snapshots, Storage and Settings, plus version
+  details, preview, diff and a restore dialog that shows what will happen first.</li>
+<li>Starts the daemon automatically when it is not running (<code>daemon.autostart</code>).</li>
+<li>Click a tracked folder on <em>Overview</em> to see its files. <em>Pause</em> stops recording a folder and
+  keeps its history; <em>Stop tracking</em> also deletes the folder's recorded history, after a
+  confirmation that says how much (<code>undo untrack --purge</code>). Neither touches the files themselves.</li>
+<li>Native folder picker with no Flutter plugins, so Windows Developer Mode is not needed to build.</li>
+<li>App icon: a bold counter-clockwise arrow ring with a violet-to-blue gradient on a light tile
+  (<code>gui/assets/undo.ico</code>, <code>gui/assets/undo.png</code>).</li>
+</ul>
+<h4 id="installation-and-packaging">Installation and packaging</h4>
+<ul>
+<li>Windows installer <code>Undo-Setup-1.0.0.exe</code>, built from <code>gui/installer/Undo.iss</code> (Inno Setup 7):</li>
+<li>per user, with no admin rights or Python needed;</li>
+<li>bundles the app, <code>undo.exe</code> and the windowless <code>undo-daemon.exe</code>;</li>
+<li>options to start the daemon at sign-in and to add <code>undo</code> to <code>PATH</code>;</li>
+<li>upgrades stop the daemon first; uninstalling asks before deleting history.</li>
+<li>Linux release archive with <code>installer/install.sh</code> / <code>uninstall.sh</code>. It installs the systemd user
+  service and adds the app with a menu entry (<code>.desktop</code> file and icon).</li>
+<li>systemd unit and scripts for a system-wide Linux service. pywin32 wrapper for a machine-wide
+  Windows service.</li>
+<li>Development tooling: uv workspace, <code>Makefile</code> and <code>make.sh</code>, <code>scripts/dev.py</code>, <code>build.py</code>,
+  <code>release.py</code>.</li>
+<li><code>scripts/update_linux.sh</code> and <code>scripts/update_windows.sh</code>: update Undo to the checked-out code
+  (optionally <code>--pull</code> first) and restart the daemon, whichever way it runs (systemd user or
+  system service, plain <code>undo start</code>; on Windows by building and silently running the
+  installer).</li>
+</ul>
+<h4 id="documentation_9">Documentation</h4>
+<ul>
+<li><code>README.md</code>, plus guides in <code>docs/</code>: architecture, storage, CLI, API (with the generated
+  OpenAPI file), installation, recovery and troubleshooting, with an index (<code>docs/DOCUMENTATION.md</code>)
+  and a development guide (<code>docs/DEVELOPMENT.md</code>). Every page has the same navigation bar.</li>
+</ul>
+<h3 id="known-limitations">Known limitations</h3>
+<ul>
+<li>Undo is not a backup. History lives on the same disk as your files, so it does not survive
+  disk failure, theft or ransomware that reaches the data directory. Keep independent backups.</li>
+<li>Tested on Windows 11. The Linux code paths (inotify, systemd, the Linux app build and install
+  scripts) have not yet been run on Linux.</li>
+<li>The machine-wide Windows service (pywin32) has not been tested. The tested way to start at
+  sign-in is <code>undo service install</code>.</li>
+<li>The Windows USN journal is only detected, not used, because it needs administrator rights.
+  Missed changes are found by rescanning folders instead.</li>
+<li>Empty folders and symlinks themselves are not versioned, and symlinks are not followed by
+  default.</li>
+<li>The desktop app cannot connect to a daemon on another machine: the API listens on <code>127.0.0.1</code>
+  only. On servers, use <code>undo tui</code> over SSH.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../SECURITY/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Security">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Security
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../LICENSE/" class="md-footer__link md-footer__link--next" aria-label="Next: License">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                License
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Madhur-Prakash/Undo" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

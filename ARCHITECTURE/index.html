@@ -1,0 +1,1788 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official documentation for Undo">
+      
+      
+        <meta name="author" content="Madhur Prakash">
+      
+      
+      
+        <link rel="prev" href="../INSTALLATION/">
+      
+      
+        <link rel="next" href="../STORAGE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Architecture - Undo Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Undo Documentation" class="md-header__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Undo Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../INSTALLATION/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Core Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CLI/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DEVELOPMENT/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../TROUBLESHOOTING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../SECURITY/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CHANGELOG/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../LICENSE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOCUMENTATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Documentation index
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Undo Documentation" class="md-nav__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    Undo Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTALLATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#communication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconciliation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-jobs-daemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled jobs (daemon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packaging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keeping-the-daemon-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the daemon running
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STORAGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEVELOPMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TROUBLESHOOTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#communication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconciliation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-jobs-daemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled jobs (daemon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packaging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keeping-the-daemon-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the daemon running
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<div align="center">
+<h1 id="architecture">Architecture</h1>
+<p><strong>How Undo is put together: the components, how the clients talk to the daemon, and the rules that keep data safe under concurrency.</strong></p>
+<p><a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&amp;color=3D5A80" /></a>
+<img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" />
+<img alt="FastAPI 0.165" src="https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&amp;logoColor=white" />
+<img alt="SQLAlchemy 2.1" src="https://img.shields.io/badge/SQLAlchemy-2.1-D71F00?logo=sqlalchemy&amp;logoColor=white" />
+<img alt="Pydantic 2.14" src="https://img.shields.io/badge/Pydantic-2.14-E92063?logo=pydantic&amp;logoColor=white" />
+<img alt="SQLite WAL" src="https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&amp;logoColor=white" />
+<img alt="Textual 8.2" src="https://img.shields.io/badge/Textual-8.2-5A4FCF" />
+<img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&amp;logoColor=white" />
+<img alt="For" src="https://img.shields.io/badge/for-developers-B8860B" /></p>
+<p><a href="../">Docs home</a> · <a href="../INSTALLATION/">Install</a> · <a href="../RECOVERY/">Recover</a> · <a href="../CLI/">CLI</a> · <a href="../STORAGE/">Storage</a> · <a href="../TROUBLESHOOTING/">Troubleshoot</a> · <a href="../API/">API</a> · <strong>Architecture</strong> · <a href="../DEVELOPMENT/">Develop</a></p>
+</div>
+<hr />
+<ul>
+<li><strong>One source of truth:</strong> the Python backend (<code>backend/src/undo_core</code>).</li>
+<li><strong>Three clients with no business logic:</strong></li>
+<li>the CLI (<code>cli/undo_cli</code>);</li>
+<li>the Textual TUI (<code>cli/undo_cli/tui</code>);</li>
+<li>the Flutter desktop app (<code>gui/undo_desktop</code>).</li>
+</ul>
+<pre><code class="language-text">                 ┌───────────────────────────── undo daemon (one per data directory) ─────────────────────────────┐
+ Filesystem ───► │ WatcherManager ──► EventProcessor ──► CaptureEngine ──► BlobStore ──► blobs/, chunks/          │
+                 │   (watchdog)        (queue, debounce,   (locks, retries,   (BLAKE3, zstd,                       │
+                 │                      backpressure)       stability)         staging, verify)                    │
+                 │        ▲                                      │                                                 │
+                 │        │ ReconcileQueue ◄── Scheduler          ▼                                                 │
+                 │        └── Reconciler (scans) ───────► version_manager ──► SQLite (WAL) undo.db                  │
+                 │                                                                   ▲                             │
+                 │                       UndoService (facade) ───────────────────────┘                             │
+                 │                              ▲                                                                  │
+                 │                    FastAPI app (127.0.0.1, bearer token)                                        │
+                 └──────────────────────────────┼─────────────────────────────────────────────────────────────────┘
+                                                │ HTTP /api/v1
+                         ┌──────────────────────┼──────────────────────┐
+                    undo CLI (Rich)        undo tui (Textual)     Flutter GUI (Riverpod, Dio)
+</code></pre>
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#components">Components</a></li>
+<li><a href="#communication">Communication</a></li>
+<li><a href="#concurrency-model">Concurrency model</a></li>
+<li><a href="#event-flow">Event flow</a></li>
+<li><a href="#reconciliation">Reconciliation</a></li>
+<li><a href="#scheduled-jobs-daemon">Scheduled jobs (daemon)</a></li>
+<li><a href="#packaging">Packaging</a></li>
+<li><a href="#keeping-the-daemon-running">Keeping the daemon running</a></li>
+</ul>
+<hr />
+<h2 id="components">Components</h2>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config/</code></td>
+<td>Pydantic <code>Settings</code> persisted to <code>config.json</code> (atomic writes, validation, live reload); defaults; API token</td>
+</tr>
+<tr>
+<td><code>database/</code></td>
+<td>SQLAlchemy models, WAL engine with <code>BEGIN IMMEDIATE</code> writers, ordered migrations, query repositories</td>
+</tr>
+<tr>
+<td><code>storage/</code></td>
+<td><code>BlobStore</code>, compression, deduplication, verification, garbage collection</td>
+</tr>
+<tr>
+<td><code>versioning/</code></td>
+<td>Capture, version bookkeeping, history, snapshots, retention, diff, forget, schedules</td>
+</tr>
+<tr>
+<td><code>filesystem/</code></td>
+<td>Exclusions, scanner, reconciler, event processor, watchers</td>
+</tr>
+<tr>
+<td><code>recovery/</code></td>
+<td>Safe restore, folder and snapshot restore, deleted files, merge, opened copies, export to <code>.zip</code></td>
+</tr>
+<tr>
+<td><code>daemon/</code></td>
+<td>Process lock, health counters, scheduler, startup recovery and discovery (<code>lifecycle.py</code>), <code>DaemonManager</code></td>
+</tr>
+<tr>
+<td><code>api/</code></td>
+<td>FastAPI app factory, auth dependency, request schemas, routes</td>
+</tr>
+<tr>
+<td><code>platform/</code></td>
+<td>Paths, permissions, autostart (systemd; Windows Run key)</td>
+</tr>
+<tr>
+<td><code>service.py</code></td>
+<td><code>UndoService</code>: the only API the outside world uses; returns models from <code>domain.py</code></td>
+</tr>
+<tr>
+<td><code>updates.py</code></td>
+<td>Update check: the newest release from GitHub's public API, compared with this version</td>
+</tr>
+<tr>
+<td><code>context.py</code></td>
+<td>Composition root wiring one data directory's components</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inside the packages:</strong></p>
+<ul>
+<li><code>storage/</code>: <code>BlobStore</code> ingests, verifies and reads content, and pins it during restores; chunk deduplication accounting (<a href="../STORAGE/#capture-and-publishing">how storage works</a>).</li>
+<li><code>versioning/</code>:</li>
+<li><code>CaptureEngine</code>: safe capture;</li>
+<li><code>version_manager</code>: create, modify, delete and move bookkeeping;</li>
+<li><code>forget</code>: removing history on purpose;</li>
+<li><code>schedule</code>: when automatic snapshots are due (intervals, a time of day, a weekday), the next run, and the schedule in words.</li>
+<li><code>filesystem/</code>: <code>Reconciler</code>, <code>EventProcessor</code>, <code>WatcherManager</code>; platform adapters <code>linux.py</code> (inotify limits) and <code>windows.py</code> (ReadDirectoryChangesW, USN probe).</li>
+<li><code>recovery/</code>:</li>
+<li>restore safety primitives, file and tree restore, point-in-time and snapshot resolution, deleted files;</li>
+<li><code>merge</code>: resolve a restore like a merge conflict;</li>
+<li><code>opened</code>: temporary read-only copies for <code>undo open</code>, removed after an hour and when the daemon starts or stops;</li>
+<li><code>export</code>: a snapshot or version written into a <code>.zip</code>, each file checked against its hash, written to a temporary file and renamed into place when complete.</li>
+<li><code>database/migrations/</code>: ordered <code>mNNNN_*.py</code> files with <code>upgrade(conn)</code>, recorded in <code>schema_migrations</code>, applied every time a data directory is opened.</li>
+</ul>
+<h2 id="communication">Communication</h2>
+<p><strong>Daemon ↔ clients:</strong></p>
+<ul>
+<li>The daemon binds the API to <code>127.0.0.1</code> (a configurable loopback address; non-loopback needs <code>api.allow_remote</code>).</li>
+<li>Every route except <code>/api/v1/ping</code> needs <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>The token is generated at <code>undo setup</code> and stored in <code>&lt;data&gt;/api_token</code> with owner-only permissions (chmod 600 / icacls).</li>
+<li>The daemon writes <code>&lt;data&gt;/daemon.json</code> (pid, host, port) for discovery; clients ping it and read the token.</li>
+<li>Endpoints: <a href="../API/">Local API</a>.</li>
+</ul>
+<p><strong>CLI without a daemon:</strong></p>
+<ul>
+<li><code>undo_cli.client.get_backend()</code> returns a <code>RemoteBackend</code> when a daemon answers, otherwise a <code>LocalBackend</code> running <code>UndoService</code> in-process.</li>
+<li>Both expose <code>call(op, **kwargs)</code> with the same operation names and return identical JSON, so rendering code does not know which is used.</li>
+<li>A local <em>write</em> first takes the data-directory process lock. If a daemon owns it, the command is routed to the daemon instead, so two processes never write concurrently.</li>
+</ul>
+<p><strong>GUI:</strong></p>
+<ul>
+<li><code>Discovery</code> reads <code>daemon.json</code> and <code>api_token</code>.</li>
+<li>If no daemon answers and <code>daemon.autostart</code> is on, it starts one, once:</li>
+<li>the installed app runs its bundled <code>backend\undo-daemon.exe --setup</code>, which creates the data directory on first use and opens no console window;</li>
+<li>a development build runs <code>undo setup</code> + <code>undo start</code> (<code>$UNDO_CLI</code>, else <code>undo</code> on <code>PATH</code>).</li>
+<li>A watchdog re-checks the connection every 15 s.</li>
+</ul>
+<p><strong>Path arguments</strong> are resolved to absolute paths by the client before they are sent, because the daemon has its own working directory.</p>
+<h2 id="concurrency-model">Concurrency model</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One daemon per data directory</strong></td>
+<td>An OS-level exclusive lock (<code>fcntl.flock</code> / <code>msvcrt.locking</code>) on <code>undo.lock</code>, held for the daemon's lifetime. The kernel releases it when the process dies, so stale PID files can never block a restart; the PID is informational only.</td>
+</tr>
+<tr>
+<td><strong>One writer to metadata</strong></td>
+<td>Writes use <code>BEGIN IMMEDIATE</code> (serialised across processes by SQLite) plus an in-process lock. Readers use WAL snapshots and never block writers.</td>
+</tr>
+<tr>
+<td><strong>No slow I/O inside write transactions</strong></td>
+<td>Files are hashed and compressed before the short transaction that records the result.</td>
+</tr>
+<tr>
+<td><strong>Per-file capture locks</strong></td>
+<td><code>KeyedLocks</code> make duplicate events for one file serialise; a per-hash lock makes concurrent captures of identical content store it once.</td>
+</tr>
+<tr>
+<td><strong>Bounded resources</strong></td>
+<td>Event queue (<code>monitor.event_queue_size</code>), capture workers (<code>capture.max_concurrent</code>), reconciliation workers, streaming I/O with 1 MiB buffers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="event-flow">Event flow</h2>
+<ol>
+<li>watchdog delivers an event to <code>_Handler</code> → <code>RawEvent</code> → <code>EventProcessor.submit()</code>.</li>
+<li>If the queue is full, the event is dropped, counted, and a reconciliation of the root is requested: backpressure without losing changes.</li>
+<li>The dispatcher thread turns created and modified events into <em>pending captures</em> keyed by path.</li>
+<li>New events slide the deadline by <code>capture.debounce_seconds</code>, capped at 30 s so continuously written files still get captured.</li>
+<li>Deletes and moves update metadata directly.</li>
+<li>A new or moved-in directory triggers a subtree reconciliation.</li>
+<li>The debounce thread hands due captures to a bounded thread pool running <code>CaptureEngine.capture</code>.</li>
+</ol>
+<h2 id="reconciliation">Reconciliation</h2>
+<p><code>Reconciler.reconcile(root, prefix, deep)</code> brings the database in line with the folder:</p>
+<ul>
+<li><strong>Scans</strong> the tree and compares it with the database.</li>
+<li><strong>Detects renames:</strong> filesystem identity confirmed by name and size, then a unique content-hash match (<a href="../RECOVERY/#renames-and-moves">what users see</a>).</li>
+<li><strong>Captures</strong> new and changed files. Size + mtime is the cheap change detector; <code>deep</code> mode re-hashes everything.</li>
+<li><strong>Records deletions.</strong></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Important</p>
+<p>If the root itself is missing (for example an unmounted drive), the scan aborts instead of recording mass deletions.</p>
+</div>
+<p><strong>It runs:</strong></p>
+<ul>
+<li>at daemon start (<code>monitor.initial_scan</code>);</li>
+<li>every <code>monitor.reconcile_interval_seconds</code>;</li>
+<li>after an event-queue overflow;</li>
+<li>for new or moved-in directories.</li>
+</ul>
+<h2 id="scheduled-jobs-daemon">Scheduled jobs (daemon)</h2>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Interval setting</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reconcile</td>
+<td><code>monitor.reconcile_interval_seconds</code></td>
+<td>full rescan of enabled roots</td>
+</tr>
+<tr>
+<td>retention</td>
+<td><code>retention.interval_seconds</code></td>
+<td>apply policy (then GC if versions were removed)</td>
+</tr>
+<tr>
+<td>gc</td>
+<td><code>daemon.gc_interval_seconds</code></td>
+<td>delete unreferenced data</td>
+</tr>
+<tr>
+<td>verify</td>
+<td><code>daemon.verify_interval_seconds</code> (0 = off)</td>
+<td>full integrity verification</td>
+</tr>
+<tr>
+<td>maintenance</td>
+<td>30 s</td>
+<td>restart dead observers, sync watches with roots, purge stale pins, delete expired opened copies</td>
+</tr>
+<tr>
+<td>checkpoint</td>
+<td>10 min</td>
+<td>WAL checkpoint (<code>TRUNCATE</code>), run outside any transaction</td>
+</tr>
+<tr>
+<td>heartbeat</td>
+<td>1 min</td>
+<td>write <code>daemon.heartbeat</code>, so the next start knows when and how the daemon last ended</td>
+</tr>
+<tr>
+<td>snapshots</td>
+<td>5 min while <code>snapshots.schedule</code> is not <code>off</code></td>
+<td>take the automatic snapshots that are due (skipping folders with no changes), then prune to <code>snapshots.keep</code></td>
+</tr>
+<tr>
+<td>update-check</td>
+<td>1 h while <code>updates.check</code> is on</td>
+<td>ask GitHub for the newest release; a check from the last 6 hours is reused, so GitHub is asked at most every 6 hours</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Intervals are re-read every cycle, so settings changes apply live.</li>
+<li>Jobs run in two lanes, one thread each: <code>retention</code>, <code>gc</code> and <code>verify</code> in the <em>storage</em> lane, the rest in the main lane. A full verify that takes hours no longer holds up maintenance, automatic snapshots, checkpoints or the heartbeat; storage jobs still run one at a time.</li>
+<li>Daily and weekly retention count <strong>local</strong> calendar days and weeks. Weekly snapshot times stay at the set local time across daylight-saving changes.</li>
+<li>Due times are worked out from the stored data (the newest automatic snapshot, the time of the last update check), not from when the daemon started, so restarts do not delay or repeat them.</li>
+<li>What the settings mean for users: <a href="../CLI/#settings">CLI › Settings</a>.</li>
+</ul>
+<h2 id="packaging">Packaging</h2>
+<p><strong>Windows</strong> (<code>gui/installer/Undo.iss</code>, Inno Setup 7):</p>
+<ul>
+<li>Bundles the Flutter release build (<code>Undo.exe</code>) with a PyInstaller build of the backend (<code>Undo.spec</code>).</li>
+<li>The backend build has <code>undo.exe</code> (console: CLI + TUI) and <code>undo-daemon.exe</code> (windowless), sharing one <code>_internal/</code>.</li>
+<li>In a frozen build, <code>daemon_command()</code> points at <code>undo-daemon.exe</code>, for <code>undo start</code> and for autostart.</li>
+<li>Autostart is the per-user Run key value <code>Undo</code>, which runs <code>undo-daemon.exe --tray</code>.</li>
+<li>Build steps: <a href="../INSTALLATION/#building-the-installer">Installation › Building the installer</a>.</li>
+</ul>
+<p><strong>Linux:</strong></p>
+<ul>
+<li><code>uv tool install ./cli --with ./backend</code>, or the release archive from <code>scripts/build.py</code> (wheels + <code>installer/install.sh</code>).</li>
+<li>Autostart is a systemd user unit, or a system unit through <code>services/linux/install_service.sh --system</code>.</li>
+</ul>
+<h2 id="keeping-the-daemon-running">Keeping the daemon running</h2>
+<ul>
+<li><strong>Guardian</strong> (<code>daemon/guardian.py</code>): <code>undo-daemon --tray</code> (Windows, with a tray icon from <code>platform/tray_windows.py</code>, plain Win32 through ctypes) or <code>--guard</code> (headless, any OS).</li>
+<li>Checks every 15 seconds; on Windows also on <code>WM_POWERBROADCAST</code> resume and session unlock.</li>
+<li>Starts the daemon with <code>start_background</code> when it does not answer and no process holds <code>undo.lock</code>.</li>
+<li>Holds <code>guard.lock</code>, so one guardian runs per data directory.</li>
+<li>Leaves the daemon stopped while <code>daemon.stopped</code> exists.</li>
+<li>Backs off when starts fail, or the daemon ends within 2 minutes of starting: the next try waits 30 s, then twice as long each time, up to 30 min (state <code>waiting</code>). A start from the tray resets it.</li>
+<li><strong>Why:</strong> Windows can end windowless background processes during Modern Standby or shutdown; a process with a tray icon keeps running and restarts the daemon. Linux suspend pauses processes instead, and systemd's <code>Restart=on-failure</code> covers crashes.</li>
+<li><strong>Uptime record</strong> (<code>daemon/uptime.py</code>):</li>
+<li>the daemon writes <code>daemon.heartbeat</code> every minute (<code>{seen, running, reason}</code>), and <code>running: false</code> when it stops cleanly;</li>
+<li>at start, a gap of 90 s or more becomes <code>daemon.downtime.json</code>: <em>ended unexpectedly</em> if the last heartbeat still said running, otherwise <em>stopped by you</em> or <em>stopped</em>;</li>
+<li><code>/daemon/shutdown</code> (<code>undo stop</code>, the app, the tray) writes <code>daemon.stopped</code>; the next daemon start, or a new guardian at sign-in, removes it;</li>
+<li><code>StatusInfo.last_downtime</code> carries it to <code>undo status</code>, the TUI and the app.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Installed builds refuse to track Undo's own data directory and program folder.</p>
+</div>
+<hr />
+<div align="center">
+<p><a href="../API/">← Previous: Local API</a> · <a href="../">Docs home</a> · <a href="../DEVELOPMENT/">Next: Development →</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../INSTALLATION/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Installation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../STORAGE/" class="md-footer__link md-footer__link--next" aria-label="Next: Storage">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Storage
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Madhur-Prakash/Undo" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

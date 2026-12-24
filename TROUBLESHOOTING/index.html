@@ -1,0 +1,3235 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official documentation for Undo">
+      
+      
+        <meta name="author" content="Madhur Prakash">
+      
+      
+      
+        <link rel="prev" href="../CONTRIBUTING/">
+      
+      
+        <link rel="next" href="../SECURITY/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Troubleshooting - Undo Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Undo Documentation" class="md-header__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Undo Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../INSTALLATION/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ARCHITECTURE/" class="md-tabs__link">
+          
+  
+  
+  Core Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CLI/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DEVELOPMENT/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../SECURITY/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CHANGELOG/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../LICENSE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOCUMENTATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Documentation index
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Undo Documentation" class="md-nav__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    Undo Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTALLATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STORAGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEVELOPMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#first-look" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First, look
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installing-and-starting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing and starting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installing and starting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#undo-is-not-recognised-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo is not recognised (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-command-not-found-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo: command not found (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-is-not-set-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Undo is not set up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-service-install-says-schtasks-failed-access-is-denied-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo service install says "schtasks failed: Access is denied" (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-service-status-says-not-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo service status says not installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-daemon-does-not-start-at-sign-in-windows-but-undo-service-status-says-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The daemon does not start at sign-in (Windows), but undo service status says installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-daemon-stopped-while-the-computer-slept-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The daemon stopped while the computer slept (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-uses-the-old-data-directory-after-moving-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Undo uses the old data directory after moving it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-service-stops-when-you-log-out-or-does-not-start-at-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux service stops when you log out, or does not start at boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-is-enabled-undo-says-could-not-be-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl is-enabled undo says "could not be found"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-undo-data-directory-is-in-use-by-another-process-exit-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Undo data directory is in use by another process" (exit 6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daemon-exited-during-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Daemon exited during startup"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behaviour-is-still-the-old-one-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behaviour is still the old one after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-tracked-your-home-folder-or-said-cannot-track-undos-own-data-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init . tracked your home folder, or said "Cannot track Undo's own data directory"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-inside-undos-program-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "is inside Undo's program folder"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-inside-tracked-root-or-contains-tracked-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "… is inside tracked root …" or "… contains tracked root …"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-says-is-already-tracked-but-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init says "… is already tracked but paused"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-shows-tracking-for-a-long-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init shows "Tracking …" for a long time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-first-scan-is-huge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first scan is huge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changes-are-not-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes are not captured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inotify-watch-limit-reached-using-polling-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "inotify watch limit reached … using polling" (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-temporarily_unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as temporarily_unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-permission_denied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as permission_denied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-too_large" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as too_large
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#high-cpu-during-the-first-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High CPU during the first scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restore-reports-conflict-exit-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restore reports conflict (exit 5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stored-data-failed-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "stored data failed verification"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-storage-verify-exits-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo storage verify exits 8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-history-for-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "No history for PATH"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-open-printed-a-path-instead-of-opening-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo open printed a path instead of opening the file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-to-an-opened-file-were-not-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes to an opened file were not saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opened-copies-are-not-deleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opened copies are not deleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snapshots-export-and-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots, export and updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshots, export and updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-automatic-snapshots-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No automatic snapshots appear
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-says-already-exists-or-is-not-a-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export says "already exists" or "is not a folder"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-update-check-says-last-check-failed-or-not-checked-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update check says "last check failed" or "not checked yet"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#storage-and-disk-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage and disk space
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage and disk space">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stored-is-larger-than-original-in-undo-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stored is larger than original in undo status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disk-usage-keeps-growing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disk usage keeps growing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-checkpoint-failed-database-table-is-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "job checkpoint failed … database table is locked"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-errors-after-a-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database errors after a crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desktop-app-and-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app and API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desktop app and API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-app-shows-not-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app shows "Not connected"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12700147821-shows-detailnot-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        127.0.0.1:47821 shows {"detail":"Not Found"}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-47821-is-busy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 47821 is busy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the installer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the installer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-compile-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compile fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#endupdateresource-failed-try-excluding-the-output-folder-from-your-antivirus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "EndUpdateResource failed, try excluding the Output folder from your antivirus"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flutter-could-not-build-the-desktop-app-and-flutterlog-shows-msb3073-cannot-find-native_assetswindows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Flutter could not build the desktop app", and flutter.log shows MSB3073 / "cannot find …native_assets/windows"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-flutter-directory-is-not-a-clone-while-compiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Flutter directory is not a clone" while compiling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-button-in-the-app-has-a-tooltip-but-no-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A button in the app has a tooltip but no icon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flutter-build-windows-fails-about-symlinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flutter build windows fails about symlinks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logs-and-resetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logs and resetting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logs and resetting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting over
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#first-look" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First, look
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installing-and-starting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing and starting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installing and starting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#undo-is-not-recognised-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo is not recognised (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-command-not-found-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo: command not found (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-is-not-set-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Undo is not set up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-service-install-says-schtasks-failed-access-is-denied-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo service install says "schtasks failed: Access is denied" (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-service-status-says-not-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo service status says not installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-daemon-does-not-start-at-sign-in-windows-but-undo-service-status-says-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The daemon does not start at sign-in (Windows), but undo service status says installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-daemon-stopped-while-the-computer-slept-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The daemon stopped while the computer slept (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-uses-the-old-data-directory-after-moving-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Undo uses the old data directory after moving it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-service-stops-when-you-log-out-or-does-not-start-at-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux service stops when you log out, or does not start at boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-is-enabled-undo-says-could-not-be-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl is-enabled undo says "could not be found"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-undo-data-directory-is-in-use-by-another-process-exit-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Undo data directory is in use by another process" (exit 6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daemon-exited-during-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Daemon exited during startup"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behaviour-is-still-the-old-one-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behaviour is still the old one after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-tracked-your-home-folder-or-said-cannot-track-undos-own-data-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init . tracked your home folder, or said "Cannot track Undo's own data directory"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-inside-undos-program-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "is inside Undo's program folder"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-inside-tracked-root-or-contains-tracked-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "… is inside tracked root …" or "… contains tracked root …"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-says-is-already-tracked-but-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init says "… is already tracked but paused"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-init-shows-tracking-for-a-long-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo init shows "Tracking …" for a long time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-first-scan-is-huge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first scan is huge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changes-are-not-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes are not captured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inotify-watch-limit-reached-using-polling-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "inotify watch limit reached … using polling" (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-temporarily_unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as temporarily_unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-permission_denied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as permission_denied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-skipped-as-too_large" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files skipped as too_large
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#high-cpu-during-the-first-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High CPU during the first scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restore-reports-conflict-exit-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restore reports conflict (exit 5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stored-data-failed-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "stored data failed verification"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-storage-verify-exits-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo storage verify exits 8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-history-for-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "No history for PATH"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo-open-printed-a-path-instead-of-opening-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        undo open printed a path instead of opening the file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-to-an-opened-file-were-not-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes to an opened file were not saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opened-copies-are-not-deleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opened copies are not deleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snapshots-export-and-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots, export and updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshots, export and updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-automatic-snapshots-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No automatic snapshots appear
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-says-already-exists-or-is-not-a-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export says "already exists" or "is not a folder"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-update-check-says-last-check-failed-or-not-checked-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update check says "last check failed" or "not checked yet"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#storage-and-disk-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage and disk space
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage and disk space">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stored-is-larger-than-original-in-undo-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stored is larger than original in undo status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disk-usage-keeps-growing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disk usage keeps growing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-checkpoint-failed-database-table-is-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "job checkpoint failed … database table is locked"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-errors-after-a-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database errors after a crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desktop-app-and-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app and API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desktop app and API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-app-shows-not-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app shows "Not connected"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12700147821-shows-detailnot-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        127.0.0.1:47821 shows {"detail":"Not Found"}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-47821-is-busy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 47821 is busy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the installer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the installer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-compile-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compile fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#endupdateresource-failed-try-excluding-the-output-folder-from-your-antivirus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "EndUpdateResource failed, try excluding the Output folder from your antivirus"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flutter-could-not-build-the-desktop-app-and-flutterlog-shows-msb3073-cannot-find-native_assetswindows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Flutter could not build the desktop app", and flutter.log shows MSB3073 / "cannot find …native_assets/windows"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-flutter-directory-is-not-a-clone-while-compiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Flutter directory is not a clone" while compiling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-button-in-the-app-has-a-tooltip-but-no-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A button in the app has a tooltip but no icon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flutter-build-windows-fails-about-symlinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flutter build windows fails about symlinks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logs-and-resetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logs and resetting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logs and resetting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting over
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<div align="center">
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p><strong>Each problem below has its cause and a fix you can copy and run.</strong></p>
+<p><a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&amp;color=3D5A80" /></a>
+<img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&amp;logoColor=white" />
+<img alt="Linux" src="https://img.shields.io/badge/Linux-server%20%7C%20desktop-FCC624?logo=linux&amp;logoColor=black" />
+<img alt="For" src="https://img.shields.io/badge/for-users-2E7D32" />
+<a href="https://github.com/Madhur-Prakash/Undo/issues"><img alt="Issues" src="https://img.shields.io/badge/still%20stuck%3F-open%20an%20issue-B22222" /></a></p>
+<p><a href="../">Docs home</a> · <a href="../INSTALLATION/">Install</a> · <a href="../RECOVERY/">Recover</a> · <a href="../CLI/">CLI</a> · <a href="../STORAGE/">Storage</a> · <strong>Troubleshoot</strong> · <a href="../API/">API</a> · <a href="../ARCHITECTURE/">Architecture</a> · <a href="../DEVELOPMENT/">Develop</a></p>
+</div>
+<hr />
+<h2 id="first-look">First, look</h2>
+<p>These three commands answer most questions:</p>
+<pre><code class="language-sh">undo status        # is the daemon running, what is tracked, recent errors
+undo doctor        # checks permissions, database, disk space, token, inotify limit
+undo logs -n 200   # the daemon's log, pretty-printed
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>CLI</th>
+<th>App</th>
+<th>TUI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>undo doctor</code></td>
+<td><em>Storage › Run checks</em></td>
+<td><em>Storage › Checks</em></td>
+</tr>
+<tr>
+<td><code>undo skipped</code></td>
+<td><em>Skipped files</em> card, or a folder's block icon</td>
+<td><em>Roots</em> › <code>k</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#installing-and-starting">Installing and starting</a>: command not found, autostart, data directory in use, old behaviour after an update</li>
+<li><a href="#tracking">Tracking</a>: wrong folder, overlapping folders, paused folders, slow or huge first scan</li>
+<li><a href="#capturing-changes">Capturing changes</a>: changes missing, inotify limit, skipped files, high CPU</li>
+<li><a href="#restoring">Restoring</a>: conflicts, damaged data, no history, opened copies</li>
+<li><a href="#snapshots-export-and-updates">Snapshots, export and updates</a>: no automatic snapshots, export errors, update check</li>
+<li><a href="#storage-and-disk-space">Storage and disk space</a>: space not freed, growing usage, database errors</li>
+<li><a href="#desktop-app-and-api">Desktop app and API</a>: not connected, API page, busy port</li>
+<li><a href="#building-the-installer">Building the installer</a>: compile errors, antivirus, Flutter, missing icons</li>
+<li><a href="#logs-and-resetting">Logs and resetting</a>: reading logs, starting over</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Still stuck? <a href="https://github.com/Madhur-Prakash/Undo/issues">Open an issue</a> with the output of <code>undo status</code> and <code>undo doctor</code>. For a security problem, follow the <a href="https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md">security policy</a> instead.</p>
+</div>
+<hr />
+<h2 id="installing-and-starting">Installing and starting</h2>
+<h3 id="undo-is-not-recognised-windows"><code>undo</code> is not recognised (Windows)</h3>
+<p><strong>Cause:</strong> the terminal was opened before Setup added <code>undo</code> to <code>PATH</code>.</p>
+<p><strong>Fix:</strong> open a new terminal (in VS Code, close and reopen VS Code), then:</p>
+<pre><code class="language-powershell">undo --version
+</code></pre>
+<p><strong>Or</strong> use the full path, which always works:</p>
+<pre><code class="language-powershell">&amp; &quot;$env:LOCALAPPDATA\Programs\Undo\backend\undo.exe&quot; status
+</code></pre>
+<h3 id="undo-command-not-found-linux"><code>undo: command not found</code> (Linux)</h3>
+<p><strong>Cause:</strong> <code>~/.local/bin</code> is not on <code>PATH</code>.</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+undo --version
+</code></pre>
+<h3 id="undo-is-not-set-up"><code>Undo is not set up</code></h3>
+<p><strong>Cause:</strong> no data directory yet, or <code>--data-dir</code> / <code>UNDO_HOME</code> points somewhere else.</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">undo setup
+undo config        # shows which data directory is used
+</code></pre>
+<h3 id="undo-service-install-says-schtasks-failed-access-is-denied-windows"><code>undo service install</code> says <em>"schtasks failed: Access is denied"</em> (Windows)</h3>
+<p><strong>Cause:</strong> older builds used a scheduled task, which Windows only lets administrators create.</p>
+<p><strong>Fix:</strong> <a href="../INSTALLATION/#updating">update Undo</a>. Autostart now uses the per-user Run key and needs no admin. Then:</p>
+<pre><code class="language-powershell">undo service install
+undo service status      # autostart at sign-in: installed
+</code></pre>
+<h3 id="undo-service-status-says-not-installed"><code>undo service status</code> says <em>not installed</em></h3>
+<p><strong>Cause:</strong> the <em>Start at sign-in</em> option was unticked in Setup, or an older build.</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">undo service install
+undo service status
+</code></pre>
+<h3 id="the-daemon-does-not-start-at-sign-in-windows-but-undo-service-status-says-installed">The daemon does not start at sign-in (Windows), but <code>undo service status</code> says <em>installed</em></h3>
+<p><strong>Cause:</strong> <em>Undo</em> is disabled in Task Manager's startup list, or the registered command points at an old data directory or program folder.</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-powershell">undo service status
+reg query &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; /v Undo
+</code></pre>
+<p><strong>Fix:</strong></p>
+<ol>
+<li><em>Task Manager › Startup apps › Undo › <strong>Enable</strong></em>.</li>
+<li>Re-register it with the current folders:</li>
+</ol>
+<pre><code class="language-sh">undo service install
+</code></pre>
+<p>More: <a href="../INSTALLATION/#starting-at-sign-in">Installation › Starting at sign-in</a>.</p>
+<h3 id="the-daemon-stopped-while-the-computer-slept-windows">The daemon stopped while the computer slept (Windows)</h3>
+<p><strong>Cause:</strong> Windows can end background programs during sleep (Modern Standby) or shutdown. The daemon is then gone until something starts it again.</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-powershell">undo status               # last down  &lt;start&gt; to &lt;end&gt; (&lt;duration&gt;), ended unexpectedly (sleep, ...)
+undo service status       # tray icon and restart after sleep: running
+</code></pre>
+<p><strong>Fix:</strong> the <a href="../INSTALLATION/#the-tray-icon">tray icon</a> starts the daemon again within seconds of waking. If <code>undo service status</code> says the tray is <em>not running</em>, or the registered command has no <code>--tray</code>:</p>
+<pre><code class="language-powershell">undo service install
+</code></pre>
+<ul>
+<li>Changes made while the daemon was down are found by the rescan it runs when it starts.</li>
+<li>Linux: systemd restarts the daemon (<code>Restart=on-failure</code>); see <a href="../INSTALLATION/#after-sleep-a-crash-or-a-killed-process">Installation › After sleep</a>.</li>
+</ul>
+<h3 id="undo-uses-the-old-data-directory-after-moving-it">Undo uses the old data directory after moving it</h3>
+<p><strong>Cause:</strong> <code>UNDO_HOME</code> is not visible yet (an old terminal or app session), or autostart still has the old path.</p>
+<p><strong>Fix:</strong> open a new terminal, re-run autostart, and check the path:</p>
+<pre><code class="language-sh">undo service install
+undo config --path
+</code></pre>
+<p>Full steps: <a href="../STORAGE/#moving-the-data-directory">Storage › Moving the data directory</a>.</p>
+<h3 id="linux-service-stops-when-you-log-out-or-does-not-start-at-boot">Linux service stops when you log out, or does not start at boot</h3>
+<p><strong>Cause:</strong> linger is off, so systemd only runs user services while you are logged in.</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-sh">loginctl show-user &quot;$USER&quot; -p Linger      # Linger=no means off
+</code></pre>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">sudo loginctl enable-linger &quot;$USER&quot;
+</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <a href="../INSTALLATION/#option-a-system-service">system service</a> starts at boot and needs no linger.</p>
+</div>
+<h3 id="systemctl-is-enabled-undo-says-could-not-be-found"><code>systemctl is-enabled undo</code> says <em>"could not be found"</em></h3>
+<p><strong>Cause:</strong> that command checks the <strong>system</strong> service, but <code>undo service install</code> installs a <strong>user</strong> service.</p>
+<p><strong>Fix:</strong> add <code>--user</code>:</p>
+<pre><code class="language-sh">systemctl --user is-enabled undo
+systemctl --user status undo
+</code></pre>
+<h3 id="the-undo-data-directory-is-in-use-by-another-process-exit-6"><em>"The Undo data directory is in use by another process"</em> (exit 6)</h3>
+<p><strong>Cause:</strong> the daemon, or another <code>undo</code> command, holds the data directory. After <code>kill</code>, the daemon is still finishing its current step.</p>
+<p><strong>Fix (Linux):</strong> stop it through systemd and wait until it is inactive:</p>
+<pre><code class="language-sh">systemctl --user stop undo
+systemctl --user is-active undo           # repeat until: inactive
+</code></pre>
+<p>If it hangs, force it. This is safe for your data: writes are crash-safe.</p>
+<pre><code class="language-sh">systemctl --user kill -s KILL undo
+</code></pre>
+<p><strong>Fix (Windows, or no systemd):</strong></p>
+<pre><code class="language-sh">undo stop
+</code></pre>
+<h3 id="daemon-exited-during-startup"><em>"Daemon exited during startup"</em></h3>
+<p><strong>Cause:</strong> the daemon hit an error before it could answer.</p>
+<p><strong>Fix:</strong> run it in the foreground to see the error:</p>
+<pre><code class="language-sh">undo start --foreground
+undo logs -n 50
+</code></pre>
+<h3 id="behaviour-is-still-the-old-one-after-an-update">Behaviour is still the old one after an update</h3>
+<p><strong>Cause:</strong> the old build is still installed.</p>
+<p><strong>Fix (Windows, Git Bash, in the repository):</strong></p>
+<pre><code class="language-sh">bash scripts/update_windows.sh
+</code></pre>
+<p><strong>Fix (Linux):</strong></p>
+<pre><code class="language-sh">bash ~/undo/scripts/update_linux.sh
+</code></pre>
+<p><strong>Check:</strong></p>
+<pre><code class="language-sh">undo --version
+undo status
+</code></pre>
+<hr />
+<h2 id="tracking">Tracking</h2>
+<h3 id="undo-init-tracked-your-home-folder-or-said-cannot-track-undos-own-data-directory"><code>undo init .</code> tracked your home folder, or said <em>"Cannot track Undo's own data directory"</em></h3>
+<p><strong>Cause:</strong> older builds sent <code>.</code> as typed, and the daemon resolved it from its own working directory.</p>
+<p><strong>Fix:</strong> update Undo, or pass a full path:</p>
+<pre><code class="language-sh">undo init ~/project                 # Linux
+undo init &quot;$PWD&quot;                    # PowerShell or bash: the current folder
+</code></pre>
+<p><strong>Remove the wrong folder</strong> and free its space:</p>
+<pre><code class="language-sh">undo roots                          # find the wrong path
+undo deinit /home/you -y            # replace with that path
+undo storage gc
+</code></pre>
+<h3 id="is-inside-undos-program-folder"><em>"is inside Undo's program folder"</em></h3>
+<p><strong>Cause:</strong> you picked <code>…\Programs\Undo</code> in the folder picker.</p>
+<p><strong>Fix:</strong> choose the folder that holds your files, for example:</p>
+<pre><code class="language-powershell">undo init &quot;$env:USERPROFILE\Documents&quot;
+</code></pre>
+<h3 id="is-inside-tracked-root-or-contains-tracked-root"><em>"… is inside tracked root …"</em> or <em>"… contains tracked root …"</em></h3>
+<p><strong>Cause:</strong> tracked folders cannot overlap: a tracked folder already covers everything below it. A <em>paused</em> folder counts too.</p>
+<p><strong>Fix:</strong> keep the parent only. Remove the other folder (pausing it is not enough):</p>
+<pre><code class="language-sh">undo roots
+undo deinit /path/to/inner/folder
+</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This deletes that folder's history. To keep it, leave both folders as they are, and exclude what you don't need:</p>
+<p><code>sh
+undo exclude add PATTERN</code></p>
+</div>
+<h3 id="undo-init-says-is-already-tracked-but-paused"><code>undo init</code> says <em>"… is already tracked but paused"</em></h3>
+<p><strong>Cause:</strong> the folder was paused. It is still in <code>undo roots</code> as <em>disabled</em>, with its history.</p>
+<p><strong>Fix:</strong> resume it (the app's play icon, or <code>e</code> on <em>Roots</em> in the TUI):</p>
+<pre><code class="language-sh">undo resume /path/to/folder
+</code></pre>
+<p><strong>Or</strong> start over without its history:</p>
+<pre><code class="language-sh">undo deinit /path/to/folder
+undo init /path/to/folder
+</code></pre>
+<h3 id="undo-init-shows-tracking-for-a-long-time"><code>undo init</code> shows <em>"Tracking …"</em> for a long time</h3>
+<p><strong>Cause:</strong> with no daemon running, the first scan happens in your terminal and prints nothing until it ends. Large trees take minutes.</p>
+<p><strong>Fix:</strong> press <strong>Ctrl+C</strong>. That is safe: the folder stays tracked. Then let the daemon scan in the background:</p>
+<pre><code class="language-sh">undo roots                           # the folder is listed
+systemctl --user start undo          # Linux; on Windows: undo start
+undo status                          # &quot;reconciling yes&quot;, counts going up
+</code></pre>
+<p><strong>Next time</strong>, skip the scan in the terminal:</p>
+<pre><code class="language-sh">undo init ~/project --no-scan
+</code></pre>
+<h3 id="the-first-scan-is-huge">The first scan is huge</h3>
+<p><strong>Cause:</strong> generated or downloaded files in the folder. Package folders (<code>node_modules/</code>, <code>venv/</code>, <code>target/</code>, …) are already skipped; build outputs and data are not.</p>
+<p><strong>Fix:</strong> find what is big, exclude it, then scan:</p>
+<pre><code class="language-sh">du -sh ~/project/* ~/project/.[!.]* 2&gt;/dev/null | sort -h | tail -15
+undo exclude add &quot;dist/&quot;
+undo exclude add &quot;*.csv&quot;
+undo scan ~/project
+</code></pre>
+<p>More: <a href="../INSTALLATION/#choosing-what-to-track">Installation › Choosing what to track</a>.</p>
+<hr />
+<h2 id="capturing-changes">Capturing changes</h2>
+<h3 id="changes-are-not-captured">Changes are not captured</h3>
+<p><strong>Check</strong> that the daemon runs and the folder is enabled, and see what was skipped and why:</p>
+<pre><code class="language-sh">undo status
+undo roots
+undo skipped | head -20
+</code></pre>
+<p><strong>Fix:</strong> reconcile now:</p>
+<pre><code class="language-sh">undo scan
+</code></pre>
+<h3 id="inotify-watch-limit-reached-using-polling-linux"><em>"inotify watch limit reached … using polling"</em> (Linux)</h3>
+<p><strong>Cause:</strong> the folder tree needs more inotify watches than the system allows. Undo then polls, which still captures changes, only later.</p>
+<p><strong>Fix:</strong> raise the limit once, then restart the daemon:</p>
+<pre><code class="language-sh">echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/90-undo.conf
+sudo sysctl --system
+systemctl --user restart undo
+undo status                          # watch shows &quot;inotify&quot;, no recent error
+</code></pre>
+<h3 id="files-skipped-as-temporarily_unavailable">Files skipped as <code>temporarily_unavailable</code></h3>
+<p><strong>Cause:</strong> another program holds an exclusive lock: common on Windows for databases, Outlook PST files and VM disks. Undo retries <code>capture.max_retries</code> times.</p>
+<p><strong>Fix:</strong> close that program, or exclude those files:</p>
+<pre><code class="language-sh">undo exclude add &quot;*.pst&quot;
+</code></pre>
+<h3 id="files-skipped-as-permission_denied">Files skipped as <code>permission_denied</code></h3>
+<p><strong>Cause:</strong> the daemon's account cannot read the file.</p>
+<p><strong>Fix:</strong> run the daemon as the user who owns the files: the per-user service, or on Linux:</p>
+<pre><code class="language-sh">sudo sh services/linux/install_service.sh --system --user OWNER
+</code></pre>
+<h3 id="files-skipped-as-too_large">Files skipped as <code>too_large</code></h3>
+<p><strong>Cause:</strong> the file is larger than <code>capture.max_file_size</code> (default 4 GiB).</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">undo settings set capture.max_file_size 20GB
+undo scan
+</code></pre>
+<h3 id="high-cpu-during-the-first-scan">High CPU during the first scan</h3>
+<p><strong>Cause:</strong> expected once: every file is hashed and compressed. Later scans only look at changed files.</p>
+<p><strong>Fix (small machines):</strong></p>
+<pre><code class="language-sh">undo settings set capture.max_concurrent 1
+undo settings set compression.level 1
+</code></pre>
+<hr />
+<h2 id="restoring">Restoring</h2>
+<h3 id="restore-reports-conflict-exit-5">Restore reports <code>conflict</code> (exit 5)</h3>
+<p><strong>Cause:</strong> the destination exists with different content, and Undo never overwrites silently.</p>
+<p><strong>Fix:</strong> replace it (its current content is saved as a version first), or restore elsewhere:</p>
+<pre><code class="language-sh">undo restore FILE --version 42 --overwrite
+undo restore FILE --version 42 --to /tmp/
+</code></pre>
+<p>Or compare and merge the two: <a href="../RECOVERY/#comparing-and-resolving-conflicts">Recovery › Comparing and resolving conflicts</a>.</p>
+<h3 id="stored-data-failed-verification"><em>"stored data failed verification"</em></h3>
+<p><strong>Cause:</strong> that stored version is damaged. Other versions are unaffected.</p>
+<p><strong>Fix:</strong> verify and repair. Repair works when a tracked file still has the same content.</p>
+<pre><code class="language-sh">undo storage verify
+</code></pre>
+<p>More: <a href="../RECOVERY/#repairing-damaged-storage">Recovery › Repairing damaged storage</a>.</p>
+<h3 id="undo-storage-verify-exits-8"><code>undo storage verify</code> exits 8</h3>
+<p><strong>Cause:</strong> damaged or missing objects remain after repair (they are listed).</p>
+<p><strong>Fix:</strong> restore those files from your independent backup.</p>
+<h3 id="no-history-for-path"><em>"No history for PATH"</em></h3>
+<p><strong>Cause:</strong> the path was never inside a tracked folder, or it is excluded.</p>
+<p><strong>Fix:</strong> search by any current or former name:</p>
+<pre><code class="language-sh">undo search report
+undo roots
+undo exclude list
+</code></pre>
+<h3 id="undo-open-printed-a-path-instead-of-opening-the-file"><code>undo open</code> printed a path instead of opening the file</h3>
+<p><strong>Cause:</strong> no desktop to open it in: a Linux server, SSH, or no <code>xdg-open</code>.</p>
+<p><strong>Fix:</strong> copy the file from that path, or restore the version where you can open it:</p>
+<pre><code class="language-sh">undo open 12 -p                                    # just make the copy and print its path
+undo restore PATH --version 12 --to ~/old-copies   # a lasting copy
+</code></pre>
+<h3 id="changes-to-an-opened-file-were-not-saved">Changes to an opened file were not saved</h3>
+<p><strong>Cause:</strong> <code>undo open</code> opens a temporary <strong>read-only copy</strong>, deleted after an hour. It is not your tracked file.</p>
+<p><strong>Fix:</strong> to get that version back, restore it (add <code>--to DIR</code> to keep the current file):</p>
+<pre><code class="language-sh">undo restore PATH --version ID
+</code></pre>
+<h3 id="opened-copies-are-not-deleted">Opened copies are not deleted</h3>
+<p><strong>Cause:</strong> an app still has the copy open, and Windows locks it.</p>
+<p><strong>Fix:</strong> close the app, then:</p>
+<pre><code class="language-sh">undo open --clean
+</code></pre>
+<ul>
+<li>Copies are also deleted an hour after they were made (while the daemon runs), and all of them when the daemon starts or stops.</li>
+<li>They live in <code>&lt;data dir&gt;/opened/</code> (<a href="../STORAGE/#opened-copies">details</a>).</li>
+</ul>
+<hr />
+<h2 id="snapshots-export-and-updates">Snapshots, export and updates</h2>
+<h3 id="no-automatic-snapshots-appear">No automatic snapshots appear</h3>
+<p><strong>Cause:</strong> one of:</p>
+<ul>
+<li><code>snapshots.schedule</code> is <code>off</code> (the default);</li>
+<li>the daemon is not running;</li>
+<li>nothing changed in the folder since its last automatic snapshot (it is then skipped on purpose);</li>
+<li>the folder is paused.</li>
+</ul>
+<p><strong>Check:</strong></p>
+<pre><code class="language-sh">undo snapshot schedule            # the schedule in words, and the next run (not &quot;Off&quot;)
+undo status                       # daemon: running
+</code></pre>
+<p><strong>Fix:</strong> set a schedule (<a href="../CLI/#automatic-snapshots">all options</a>):</p>
+<pre><code class="language-sh">undo snapshot schedule daily --at 09:00
+</code></pre>
+<ul>
+<li>The daemon checks every 5 minutes: the first one appears within about 5 minutes of turning it on, later ones up to 5 minutes after their time.</li>
+<li><code>daily</code> with <code>--at</code> uses the computer's local time; a time missed while it was off is caught up when the daemon next runs.</li>
+</ul>
+<h3 id="export-says-already-exists-or-is-not-a-folder">Export says <em>"already exists"</em> or <em>"is not a folder"</em></h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"already exists"</em></td>
+<td>a <code>.zip</code> with that name is there</td>
+<td>choose another name, or replace it: <code>--overwrite</code> in the CLI; the app and TUI ask you</td>
+</tr>
+<tr>
+<td><em>"is not a folder"</em></td>
+<td><code>--to</code> is neither an existing folder nor a path ending in <code>.zip</code></td>
+<td>give an existing folder, or a full path ending in <code>.zip</code></td>
+</tr>
+<tr>
+<td><em>"outside Undo's data directory"</em></td>
+<td>the destination is inside the data directory</td>
+<td>exports are never written there; pick another folder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-update-check-says-last-check-failed-or-not-checked-yet">The update check says <em>"last check failed"</em> or <em>"not checked yet"</em></h3>
+<p><strong>Cause:</strong> GitHub could not be reached (offline, proxy, firewall), or GitHub refused the request (60 an hour per address without signing in). Until the first check has run, <code>undo status</code> shows nothing about updates.</p>
+<p><strong>Fix:</strong> try again. The last good answer is kept and shown meanwhile.</p>
+<pre><code class="language-sh">undo update-check
+</code></pre>
+<p>To turn the check off:</p>
+<pre><code class="language-sh">undo settings set updates.check false
+</code></pre>
+<hr />
+<h2 id="storage-and-disk-space">Storage and disk space</h2>
+<h3 id="stored-is-larger-than-original-in-undo-status"><em>stored</em> is larger than <em>original</em> in <code>undo status</code></h3>
+<p><strong>Cause:</strong> removed history (<code>undo deinit</code>, retention) only frees space after garbage collection.</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-sh">undo storage gc --dry-run            # what would be freed
+undo storage gc
+undo status
+</code></pre>
+<h3 id="disk-usage-keeps-growing">Disk usage keeps growing</h3>
+<p><strong>Cause:</strong> by default every version is kept (<code>retention.keep_all</code>).</p>
+<p><strong>Fix:</strong> set a retention policy, then collect (<a href="../STORAGE/#retention">how retention works</a>):</p>
+<pre><code class="language-sh">undo settings set retention.keep_all false
+undo settings set retention.keep_days 30
+undo storage gc --retention
+</code></pre>
+<p><strong>Or</strong> cap the total size:</p>
+<pre><code class="language-sh">undo settings set retention.max_storage_bytes 50GB
+undo storage gc --retention
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Automatic snapshots keep the data they reference. With a schedule on, lower <code>snapshots.keep</code> to keep fewer of them.</p>
+</div>
+<h3 id="job-checkpoint-failed-database-table-is-locked"><em>"job checkpoint failed … database table is locked"</em></h3>
+<p><strong>Cause:</strong> a bug in older builds. It never affected data, because SQLite also checkpoints on its own.</p>
+<p><strong>Fix:</strong> update Undo: <a href="../INSTALLATION/#updating">Windows</a> · <a href="../INSTALLATION/#updating-on-linux">Linux</a>.</p>
+<h3 id="database-errors-after-a-crash">Database errors after a crash</h3>
+<p><strong>Cause:</strong> the daemon or the machine stopped mid-write.</p>
+<p><strong>Fix:</strong> restart the daemon. <a href="../RECOVERY/#crash-recovery">Startup recovery</a> runs automatically.</p>
+<pre><code class="language-sh">undo restart
+undo doctor                          # includes SQLite quick_check
+</code></pre>
+<hr />
+<h2 id="desktop-app-and-api">Desktop app and API</h2>
+<h3 id="the-app-shows-not-connected">The app shows <em>"Not connected"</em></h3>
+<p><strong>Fix:</strong> click <strong>Start daemon</strong> in the app, or:</p>
+<pre><code class="language-sh">undo start
+undo status
+</code></pre>
+<p><strong>Still not connected:</strong></p>
+<ul>
+<li>The installed app starts <code>backend\undo-daemon.exe</code> itself.</li>
+<li>A development build needs <code>undo</code> on <code>PATH</code>, or <code>UNDO_CLI</code> set to its full path.</li>
+<li>The app and the CLI must use the same data directory (<code>UNDO_HOME</code>).</li>
+</ul>
+<h3 id="12700147821-shows-detailnot-found"><code>127.0.0.1:47821</code> shows <code>{"detail":"Not Found"}</code></h3>
+<p><strong>Cause:</strong> that is the daemon, and it has no page at <code>/</code>.</p>
+<p><strong>Fix:</strong> open the interactive API docs instead:</p>
+<pre><code class="language-text">http://127.0.0.1:47821/api/v1/docs
+</code></pre>
+<p>Then click <strong>Authorize</strong> and paste the token from the data directory (<a href="../API/#authentication">how</a>).</p>
+<h3 id="port-47821-is-busy">Port 47821 is busy</h3>
+<p><strong>Cause:</strong> another program uses the default port. The daemon then picks a free one.</p>
+<p><strong>Check</strong> which port it uses:</p>
+<pre><code class="language-sh">undo status                          # the &quot;api&quot; line
+</code></pre>
+<p><strong>Or</strong> choose a fixed port:</p>
+<pre><code class="language-sh">undo settings set api.port 48000
+undo restart
+</code></pre>
+<hr />
+<h2 id="building-the-installer">Building the installer</h2>
+<p>How the build works: <a href="../INSTALLATION/#building-the-installer">Installation › Building the installer</a>.</p>
+<h3 id="the-compile-fails">The compile fails</h3>
+<p><strong>Fix:</strong> read the log the error names:</p>
+<pre><code class="language-sh">tail -40 gui/installer/build/uv.log
+tail -40 gui/installer/build/pyinstaller.log
+tail -40 gui/installer/build/flutter.log
+</code></pre>
+<h3 id="endupdateresource-failed-try-excluding-the-output-folder-from-your-antivirus"><em>"EndUpdateResource failed, try excluding the Output folder from your antivirus"</em></h3>
+<p><strong>Cause:</strong> an antivirus scan briefly locked the new setup file.</p>
+<p><strong>Fix:</strong> compile again (<code>scripts/update_windows.sh</code> retries by itself):</p>
+<pre><code class="language-sh">MSYS_NO_PATHCONV=1 &quot;/c/Program Files/Inno Setup 7/ISCC.exe&quot; /DBuildApp=0 gui/installer/Undo.iss
+</code></pre>
+<h3 id="flutter-could-not-build-the-desktop-app-and-flutterlog-shows-msb3073-cannot-find-native_assetswindows"><em>"Flutter could not build the desktop app"</em>, and <code>flutter.log</code> shows <code>MSB3073</code> / <em>"cannot find …native_assets/windows"</em></h3>
+<p><strong>Cause:</strong> <code>gui/undo_desktop/build/</code> was deleted by hand while Flutter's cache in <code>.dart_tool/</code> was kept. <code>Undo.iss</code> now recreates the missing folder.</p>
+<p><strong>Fix (if it still happens):</strong></p>
+<pre><code class="language-sh">cd gui/undo_desktop
+flutter clean
+flutter pub get
+cd ../..
+bash scripts/update_windows.sh
+</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Next time, clean with <code>make clean</code> (it runs <code>flutter clean</code>), not by deleting <code>build/</code>.</p>
+</div>
+<h3 id="the-flutter-directory-is-not-a-clone-while-compiling"><em>"The Flutter directory is not a clone"</em> while compiling</h3>
+<p><strong>Cause:</strong> <code>flutter.bat</code> was run by a bare name, which breaks its path detection.</p>
+<p><strong>Fix:</strong> <code>Undo.iss</code> finds the full path on <code>PATH</code>. If Flutter is not on <code>PATH</code>, pass it:</p>
+<pre><code class="language-sh">MSYS_NO_PATHCONV=1 &quot;/c/Program Files/Inno Setup 7/ISCC.exe&quot; /DFlutter=C:\\flutter\\bin\\flutter.bat gui/installer/Undo.iss
+</code></pre>
+<h3 id="a-button-in-the-app-has-a-tooltip-but-no-icon">A button in the app has a tooltip but no icon</h3>
+<p><strong>Cause:</strong> a release build keeps only the icons it finds, and an incremental rebuild reused an older, smaller icon font, so newly added icons were missing.</p>
+<p><strong>Fix:</strong> the installer and <code>scripts/build.py</code> now build with <code>--no-tree-shake-icons</code>, which ships the whole icon font. Rebuild and reinstall:</p>
+<pre><code class="language-sh">bash scripts/update_windows.sh
+</code></pre>
+<h3 id="flutter-build-windows-fails-about-symlinks"><code>flutter build windows</code> fails about symlinks</h3>
+<p><strong>Cause:</strong> only happens if a Flutter plugin is added. The app uses none.</p>
+<p><strong>Fix:</strong> enable Developer Mode:</p>
+<pre><code class="language-powershell">start ms-settings:developers
+</code></pre>
+<hr />
+<h2 id="logs-and-resetting">Logs and resetting</h2>
+<h3 id="reading-the-logs">Reading the logs</h3>
+<pre><code class="language-sh">undo logs -n 100                     # last 100 lines, pretty-printed
+undo logs -f                         # follow
+undo logs --raw | jq .               # raw JSON lines
+journalctl --user -u undo -n 50      # Linux: systemd's own log
+</code></pre>
+<ul>
+<li>The log file is <code>logs/undo.log</code> in the data directory: JSON lines with <code>ts</code>, <code>level</code>, <code>logger</code> and <code>msg</code>.</li>
+</ul>
+<p>For more detail:</p>
+<pre><code class="language-sh">undo settings set daemon.log_level DEBUG
+undo restart
+</code></pre>
+<h3 id="starting-over">Starting over</h3>
+<div class="admonition warning">
+<p class="admonition-title">Caution</p>
+<p><strong>This deletes all history.</strong> Your tracked files are not touched.</p>
+</div>
+<p>Linux:</p>
+<pre><code class="language-sh">systemctl --user stop undo
+rm -rf ~/.local/share/undo
+undo setup
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">undo stop
+Remove-Item -Recurse -Force &quot;$env:LOCALAPPDATA\Undo&quot;
+undo setup
+</code></pre>
+<hr />
+<div align="center">
+<p><a href="../STORAGE/">← Previous: Storage</a> · <a href="../">Docs home</a> · <a href="../API/">Next: Local API →</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../CONTRIBUTING/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Contributing">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Contributing
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../SECURITY/" class="md-footer__link md-footer__link--next" aria-label="Next: Security">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Security
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Madhur-Prakash/Undo" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

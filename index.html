@@ -1,0 +1,2060 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official documentation for Undo">
+      
+      
+        <meta name="author" content="Madhur Prakash">
+      
+      
+      
+      
+        <link rel="next" href="INSTALLATION/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Undo Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#undo" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Undo Documentation" class="md-header__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Undo Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="INSTALLATION/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="ARCHITECTURE/" class="md-tabs__link">
+          
+  
+  
+  Core Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="CLI/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="DEVELOPMENT/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="TROUBLESHOOTING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="SECURITY/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="CHANGELOG/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="LICENSE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="DOCUMENTATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Documentation index
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Undo Documentation" class="md-nav__button md-logo" aria-label="Undo Documentation" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    Undo Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Madhur-Prakash/Undo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Madhur-Prakash/Undo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-1011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows 10/11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="INSTALLATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="STORAGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVELOPMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TROUBLESHOOTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DOCUMENTATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-1011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows 10/11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<div align="center">
+<p><img src="https://raw.githubusercontent.com/Madhur-Prakash/Undo/main/gui/assets/undo.png" alt="Undo logo" width="128" height="128"></p>
+<h1 id="undo">Undo</h1>
+<p><strong>Local-first file version history for Windows and Linux.</strong><br>
+Every version of every file in the folders you choose, kept automatically.</p>
+<p>
+  <a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80"></a>
+  <a href="https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE"><img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-2E7D32"></a>
+  <img alt="platform Windows 10 | 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <img alt="platform Linux · systemd" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20systemd-E95420?logo=linux&logoColor=white">
+  <img alt="storage local-first" src="https://img.shields.io/badge/storage-local--first-6A5ACD">
+  <img alt="API loopback + token" src="https://img.shields.io/badge/API-loopback%20%2B%20token-555555">
+  <img alt="interfaces app · TUI · CLI" src="https://img.shields.io/badge/interfaces-app%20%C2%B7%20TUI%20%C2%B7%20CLI-8250DF">
+</p>
+<p>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI 0.165" src="https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white">
+  <img alt="SQLAlchemy 2.1" src="https://img.shields.io/badge/SQLAlchemy-2.1-D71F00?logo=sqlalchemy&logoColor=white">
+  <img alt="Pydantic 2.14" src="https://img.shields.io/badge/Pydantic-2.14-E92063?logo=pydantic&logoColor=white">
+  <img alt="SQLite WAL" src="https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white">
+  <img alt="BLAKE3 hashing" src="https://img.shields.io/badge/BLAKE3-hashing-8B4513">
+  <img alt="Zstandard compression" src="https://img.shields.io/badge/Zstandard-compression-8B4513">
+  <img alt="Textual 8.2" src="https://img.shields.io/badge/Textual-8.2-5A4FCF">
+  <img alt="Rich 15" src="https://img.shields.io/badge/Rich-15-FAD000">
+  <img alt="Typer 0.29" src="https://img.shields.io/badge/Typer-0.29-000000?logo=typer&logoColor=white">
+  <img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white">
+  <img alt="Riverpod 3.5" src="https://img.shields.io/badge/Riverpod-3.5-00B8D4">
+  <img alt="Dio 5.11" src="https://img.shields.io/badge/Dio-5.11-0175C2?logo=dart&logoColor=white">
+</p>
+<p>
+  <img alt="uv 0.12" src="https://img.shields.io/badge/uv-0.12-DE5FE9?logo=uv&logoColor=white">
+  <img alt="ruff 0.17" src="https://img.shields.io/badge/ruff-0.17-D7FF64?logo=ruff&logoColor=black">
+  <img alt="mypy 2.4" src="https://img.shields.io/badge/mypy-2.4-2A6DB2">
+  <img alt="pytest 9.2" src="https://img.shields.io/badge/pytest-9.2-0A9EDC?logo=pytest&logoColor=white">
+  <img alt="Inno Setup 7" src="https://img.shields.io/badge/Inno%20Setup-7-264DE4">
+  <img alt="PyInstaller Windows build" src="https://img.shields.io/badge/PyInstaller-Windows%20build-4B8BBE">
+</p>
+<p><a href="INSTALLATION/">Install</a> · <a href="#quick-start">Quick start</a> · <a href="RECOVERY/">Recover</a> · <a href="CLI/">CLI</a> · <a href="https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md">Desktop app</a> · <a href="DOCUMENTATION/">Docs</a> · <a href="CHANGELOG/">Changelog</a> · <a href="https://github.com/Madhur-Prakash/Undo/issues">Report an issue</a></p>
+</div>
+<video controls preload="metadata" style="width: 100%; max-width: 900px;">
+  <source src="https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2">
+  <a href="https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2">Watch the Undo demo</a>
+</video>
+
+<hr />
+<p><strong>Undo</strong> watches the folders you choose and keeps every version of every file, automatically: no commits, no staging. Think of Git, but for ordinary files, running quietly in the background.</p>
+<ul>
+<li>Recover a file you overwrote.</li>
+<li>Bring back a file you deleted.</li>
+<li>Put a whole folder back the way it was last Tuesday.</li>
+</ul>
+<blockquote>
+<p><strong>Warning:</strong> <strong>Undo is not a backup.</strong> It keeps history on the <em>same machine</em>. Disk failure, theft or ransomware that reaches the Undo data directory destroys the history too. Keep an independent backup as well. See <a href="#limitations">Limitations</a>.</p>
+</blockquote>
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#features">Features</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#cli-examples">CLI examples</a></li>
+<li><a href="#desktop-app">Desktop app</a></li>
+<li><a href="#recovery-examples">Recovery examples</a></li>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#development">Development</a></li>
+</ul>
+<hr />
+<h2 id="features">Features</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatic versioning</strong></td>
+<td>A background daemon captures every content change (inotify / ReadDirectoryChangesW, with a polling fallback).</td>
+</tr>
+<tr>
+<td><strong>Never miss a change</strong></td>
+<td>Tracked folders are rescanned periodically and at startup, catching anything missed while the daemon was stopped.</td>
+</tr>
+<tr>
+<td><strong>Safe capture</strong></td>
+<td>Debouncing, stability checks, change-during-capture detection, bounded retries; multi-GB files are streamed, never loaded into RAM.</td>
+</tr>
+<tr>
+<td><strong>Content-addressed storage</strong></td>
+<td>BLAKE3-256 hashes, Zstandard compression, whole-file and optional chunk deduplication (<a href="STORAGE/">how</a>).</td>
+</tr>
+<tr>
+<td><strong>Integrity first</strong></td>
+<td>Every stored object is verified after writing and on every restore; atomic publishing, crash recovery, safe garbage collection.</td>
+</tr>
+<tr>
+<td><strong>Recovery</strong></td>
+<td>Latest version, a specific version, a point in time, the version before a change; deleted files; whole folders. Dry runs everywhere (<a href="RECOVERY/">guide</a>).</td>
+</tr>
+<tr>
+<td><strong>Safe restore</strong></td>
+<td>Never overwrites silently: overwriting needs an explicit flag, and the content being replaced is versioned first.</td>
+</tr>
+<tr>
+<td><strong>Open any old version</strong></td>
+<td>In its own app (video, image, PDF) without restoring it: a temporary read-only copy, deleted after an hour.</td>
+</tr>
+<tr>
+<td><strong>Renames and moves</strong></td>
+<td>Keep their history. Search by current <em>or former</em> path.</td>
+</tr>
+<tr>
+<td><strong>Snapshots</strong></td>
+<td>Named checkpoints of a whole folder; compare and restore them. Take them automatically every hour, day (at a set time), week (on a set day) or a custom interval, keeping the last N.</td>
+</tr>
+<tr>
+<td><strong>Export as .zip</strong></td>
+<td>A whole snapshot or one version of a file, every file checked against its hash.</td>
+</tr>
+<tr>
+<td><strong>Update check</strong></td>
+<td>The app, the TUI and <code>undo status</code> say when a newer Undo is out. Nothing about your files is sent; <code>updates.check</code> turns it off.</td>
+</tr>
+<tr>
+<td><strong>Retention</strong></td>
+<td>Keep everything, the last N versions, N days, daily/weekly thinning, or a storage quota. Snapshots and the last content of deleted files are always protected.</td>
+</tr>
+<tr>
+<td><strong>Remove history on purpose</strong></td>
+<td>A file's or folder's whole history, versions older than a date, or single versions; always previewed first.</td>
+</tr>
+<tr>
+<td><strong>Three interfaces, one backend</strong></td>
+<td><code>undo</code> CLI (Rich), <code>undo tui</code> (Textual) and a Flutter desktop app, all on the same authenticated local API.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supported platforms</strong></p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Monitoring</th>
+<th>Autostart</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10/11</td>
+<td>ReadDirectoryChangesW (polling fallback)</td>
+<td>at sign-in with a tray icon that restarts it after sleep, no admin needed; or a Windows service (pywin32)</td>
+<td>app · CLI · TUI</td>
+</tr>
+<tr>
+<td>Ubuntu / mainstream Linux</td>
+<td>inotify (polling fallback)</td>
+<td>systemd user or system unit (restarts it if it ends)</td>
+<td>app (GTK) · CLI · TUI</td>
+</tr>
+<tr>
+<td>Headless Linux servers</td>
+<td>inotify / polling</td>
+<td>systemd</td>
+<td>CLI · TUI over SSH</td>
+</tr>
+</tbody>
+</table>
+<p>The Windows installer bundles everything. On Linux and from source, Undo needs Python 3.12+, which uv installs for you.</p>
+<h2 id="installation">Installation</h2>
+<p>Downloads are on the <strong><a href="https://github.com/Madhur-Prakash/Undo/releases/latest">latest release</a></strong>. Step by step, with a check after every step: <strong><a href="INSTALLATION/">docs/INSTALLATION.md</a></strong>.</p>
+<h3 id="windows-1011">Windows 10/11</h3>
+<ul>
+<li>Download and run the <a href="https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/Undo-Setup-2.3.1.exe">Windows installer (.exe)</a>.</li>
+<li>No admin rights or Python needed.</li>
+<li>It installs the desktop app, the <code>undo</code> command and the background service, and can start the service at sign-in.</li>
+</ul>
+<h3 id="linux-server">Linux server</h3>
+<pre><code class="language-sh">VERSION=2.3.1
+curl -LO https://github.com/Madhur-Prakash/Undo/releases/download/v$VERSION/undo-linux-$VERSION.tar.gz
+tar xzf undo-linux-$VERSION.tar.gz
+cd undo-linux
+./installer/install.sh --no-desktop
+</code></pre>
+<ul>
+<li><code>VERSION</code> is the newest release when this README was last updated. For another version, change it; all versions are on the <a href="https://github.com/Madhur-Prakash/Undo/releases">releases page</a>.</li>
+<li>Release files carry their version in their name (<code>undo-linux-X.Y.Z.tar.gz</code>, <code>Undo-Setup-X.Y.Z.exe</code>). The folder inside the archive is always <code>undo-linux</code>.</li>
+<li>Always the newest release, without setting <code>VERSION</code>: <a href="INSTALLATION/#always-the-newest-release">Installation › Always the newest release</a>.</li>
+</ul>
+<p>Then track a folder, and keep the service running after you log out:</p>
+<pre><code class="language-sh">undo init ~/my-project
+sudo loginctl enable-linger &quot;$USER&quot;
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> On a server, use <code>undo tui</code> over SSH. To start at boot without linger, use the <a href="INSTALLATION/#option-a-system-service">system service</a>.</p>
+</blockquote>
+<h3 id="linux-desktop">Linux desktop</h3>
+<ul>
+<li>Build the release archive on Linux with Flutter installed:</li>
+</ul>
+<p><code>sh
+  python3 scripts/build.py</code></p>
+<ul>
+<li>Unpack it and run <code>./installer/install.sh</code>. It adds the app to your menu and installs the service.</li>
+<li>Not yet tested.</li>
+</ul>
+<h3 id="from-source">From source</h3>
+<p>Development checkout (needs <a href="https://docs.astral.sh/uv/">uv</a>):</p>
+<pre><code class="language-sh">git clone https://github.com/Madhur-Prakash/Undo.git &amp;&amp; cd Undo
+uv sync --all-packages           # creates .venv with backend + CLI + dev tools
+uv run undo --help
+</code></pre>
+<p>Install the <code>undo</code> command for your user:</p>
+<pre><code class="language-sh">uv tool install --editable ./cli --with-editable ./backend     # or: make install
+</code></pre>
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-sh">undo setup                        # create the data directory, database and API token
+undo init ~/Documents             # start tracking a folder (captures its current state)
+undo start                        # start the background daemon
+undo status
+</code></pre>
+<p>Now edit, overwrite or delete files in <code>~/Documents</code> as usual. When you need something back, see <a href="#recovery-examples">Recovery examples</a>.</p>
+<h2 id="cli-examples">CLI examples</h2>
+<pre><code class="language-sh">undo history ~/Documents/report.docx          # every version, rename and deletion
+undo restore ~/Documents/report.docx --version 42 --to ~/Desktop/
+undo restore ~/Documents/report.docx --at &quot;2h&quot;          # state two hours ago
+undo restore ~/Documents/report.docx --at 2024-05-01T09:00 --overwrite
+undo recover                                   # list deleted files
+undo recover ~/Documents/old-notes.txt         # bring one back
+undo restore ~/Documents/project --at 3d --dry-run   # preview a folder restore
+undo snapshot create --name before-cleanup
+undo snapshot diff before-cleanup after-cleanup
+undo snapshot diff                              # pick both snapshots from a list
+undo snapshot export before-cleanup --to ~/Desktop   # every file of it in a .zip
+undo export 42 --to ~/Desktop                   # one version in a .zip
+undo snapshot schedule daily --at 09:00         # automatic snapshots, last 7 kept
+undo update-check                               # is a newer Undo out?
+undo search invoice                             # matches former paths too
+undo log --since 1d
+undo storage stats
+undo storage verify
+undo storage gc --dry-run
+undo exclude add &quot;*.iso&quot;
+undo pause ~/Documents                          # stop recording; history kept
+undo resume ~/Documents                         # record again (rescans first)
+undo deinit ~/Documents                         # remove from Undo and delete its history
+undo settings set capture.max_file_size 2GB
+undo history notes.txt --json                   # machine-readable output
+undo tui                                        # interactive dashboard
+</code></pre>
+<p>Every command and option: <a href="CLI/">docs/CLI.md</a>.</p>
+<h2 id="desktop-app">Desktop app</h2>
+<p>Full details: <a href="https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md">desktop app guide</a>. Run it from a checkout:</p>
+<pre><code class="language-sh">make gui            # or ./make.sh gui    (flutter run -d windows|linux)
+</code></pre>
+<ul>
+<li>Finds the daemon through the data directory (<code>daemon.json</code> + <code>api_token</code>).</li>
+<li><strong>Starts the daemon automatically</strong> when it is not running (<code>daemon.autostart</code>, on by default):</li>
+<li>the installed app runs its bundled <code>backend\undo-daemon.exe</code>;</li>
+<li>a development build uses the <code>undo</code> command (set <code>UNDO_CLI</code> if <code>undo</code> is not on <code>PATH</code>).</li>
+<li>Every button calls the real backend.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>daemon status, totals, savings, tracked folders (add, scan, pause/resume, remove), recent changes and snapshots, a banner when a newer Undo is out</td>
+</tr>
+<tr>
+<td><strong>Files</strong></td>
+<td>search live and deleted files, open a file's full history, restore or compare any version</td>
+</tr>
+<tr>
+<td><strong>History</strong></td>
+<td>every change in order; click for version details (hash, compression, restore, compare, preview, export as .zip)</td>
+</tr>
+<tr>
+<td><strong>Snapshots</strong></td>
+<td>create, compare (tick two, or pick them in <em>Compare</em>), restore with preview, export as .zip, rename, delete; automatic snapshots carry an <em>auto</em> badge</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>usage, dedup and compression savings, verify integrity, garbage collection and retention previews</td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>compression, retention, monitoring, exclusions, performance, autostart, automatic snapshots, update check, theme</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The video at the top shows the CLI (<code>undo history</code>, <code>undo recover</code>) and the terminal UI in action.</li>
+<li>Screenshots of the desktop app are not committed to the repository; run it to see it.</li>
+<li>Building the Windows installer: <a href="INSTALLATION/#building-the-installer">Installation › Building the installer</a>.</li>
+</ul>
+<h2 id="recovery-examples">Recovery examples</h2>
+<pre><code class="language-sh"># I overwrote a file an hour ago
+undo restore budget.xlsx --at 1h --overwrite      # current content is saved as a version first
+
+# I deleted a folder
+undo recover ~/Documents/thesis                    # recovers every deleted file below it
+
+# Put a folder back as it was yesterday, into a separate folder for inspection
+undo restore ~/code/site --at 1d --to /tmp/site-yesterday
+
+# Undo a bulk change using a snapshot taken before it
+undo snapshot restore before-cleanup --overwrite
+</code></pre>
+<p>Guarantees and failure handling: <a href="RECOVERY/">docs/RECOVERY.md</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<pre><code class="language-text">Filesystem ──► Watcher (watchdog: inotify / ReadDirectoryChangesW / polling)
+                 │
+                 ▼
+           Event processor (bounded queue, debounce, backpressure) ◄── Reconciler (periodic scans)
+                 │
+                 ▼
+           Capture engine ──► BLAKE3 ──► dedup ──► zstd ──► staging ──► verify ──► blobs/
+                 │
+                 ▼
+           SQLite (WAL) metadata ──► UndoService ──► FastAPI (127.0.0.1, token) ──► CLI / TUI / GUI
+</code></pre>
+<ul>
+<li><strong>Stored once:</strong> each distinct file content is stored once, at <code>blobs/&lt;first two hex chars&gt;/&lt;blake3&gt;.zst</code>.</li>
+<li><strong>Content-addressed:</strong> the hash is of the <strong>original</strong> content, so identical files, or a file changed back to an earlier state, cost nothing extra.</li>
+<li><strong>Compressed:</strong> Zstandard, level 3 by default (1 for speed, up to 22 for archival). Already-compressed formats (<code>.jpg</code>, <code>.zip</code>, <code>.mp4</code>, …) and data that does not shrink are stored raw.</li>
+<li><strong>Verified:</strong> every object is decompressed and re-hashed before it is published, and again on every restore.</li>
+<li>More: <a href="ARCHITECTURE/">docs/ARCHITECTURE.md</a> · <a href="STORAGE/">docs/STORAGE.md</a>.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<blockquote>
+<p><strong>Caution:</strong>
+* <strong>Not a backup.</strong> History lives on the same disk as your data. Use a separate backup (another disk, NAS or offsite) for hardware failure, theft and disasters.
+* <strong>Ransomware.</strong> Malware running as your user can usually also delete or encrypt the Undo data directory. Undo may help with ransomware that only touches documents, but cannot guarantee it. Hardening: <a href="RECOVERY/#ransomware">docs/RECOVERY.md › Ransomware</a>.</p>
+</blockquote>
+<ul>
+<li>Files written continuously (databases, VM disks, mail stores) may be captured in an internally inconsistent state; snapshot them with their own tools, or exclude them.</li>
+<li>Files held with exclusive locks on Windows are reported as <em>temporarily unavailable</em> and retried.</li>
+<li>Only file <strong>content</strong>, modification time and permission bits are versioned. ACLs, ownership (except as root on Linux), extended attributes and alternate data streams are not, and restore output says so.</li>
+<li>Empty directories and symlinks themselves are not versioned. Symlinks are not followed by default, and never outside the tracked folder.</li>
+<li>A snapshot is consistent at the metadata level; the scan before it is not an atomic filesystem snapshot of files that change while it runs.</li>
+<li>The Windows USN journal is only probed (it needs administrator rights). Reconciliation uses directory scanning, which works everywhere.</li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<p>Start at the <strong><a href="DOCUMENTATION/">documentation index</a></strong>: it says where to look for each task.</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="INSTALLATION/">Installation</a></td>
+<td>Installing, updating, removing</td>
+</tr>
+<tr>
+<td><a href="RECOVERY/">Recovery</a></td>
+<td>Getting files back; resolving conflicts</td>
+</tr>
+<tr>
+<td><a href="CLI/">CLI reference</a></td>
+<td>Every command, option, setting and TUI key</td>
+</tr>
+<tr>
+<td><a href="STORAGE/">Storage</a></td>
+<td>How file contents are stored and kept</td>
+</tr>
+<tr>
+<td><a href="TROUBLESHOOTING/">Troubleshooting</a></td>
+<td>Problems and fixes</td>
+</tr>
+<tr>
+<td><a href="API/">Local API</a></td>
+<td>The daemon's HTTP API</td>
+</tr>
+<tr>
+<td><a href="ARCHITECTURE/">Architecture</a></td>
+<td>How the parts fit together</td>
+</tr>
+<tr>
+<td><a href="DEVELOPMENT/">Development</a></td>
+<td>Working on the code, releasing</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md">Desktop app</a></td>
+<td>The app's screens and code</td>
+</tr>
+<tr>
+<td><a href="CONTRIBUTING/">Contributing</a></td>
+<td>Bugs, ideas, pull requests</td>
+</tr>
+<tr>
+<td><a href="SECURITY/">Security</a></td>
+<td>Reporting a vulnerability</td>
+</tr>
+<tr>
+<td><a href="CHANGELOG/">Changelog</a></td>
+<td>Changes in each version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="development">Development</h2>
+<pre><code class="language-sh">make setup       # or ./make.sh setup: uv sync, a separate .dev-home/ data directory, flutter pub get
+make backend     # run the daemon in the foreground against .dev-home/
+make test        # unit + integration (make test-stress for stress tests)
+make lint typecheck
+</code></pre>
+<p>Try your changes on a <strong>real installation</strong> (the installer build on Windows, the systemd service on a server):</p>
+<pre><code class="language-sh">bash scripts/update_windows.sh      # Windows (Git Bash): build the installer from this checkout and install it
+bash scripts/update_linux.sh        # Linux: reinstall from this checkout and restart the daemon
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/scripts/dev.py">scripts/dev.py</a></td>
+<td>Task runner behind <code>make</code> and <code>./make.sh</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/scripts/build.py">scripts/build.py</a></td>
+<td>Wheels, app build, Linux release archive</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/scripts/release.py">scripts/release.py</a></td>
+<td>Sets the version everywhere</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_linux.sh">scripts/update_linux.sh</a></td>
+<td>Updates a Linux install from the checkout</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_windows.sh">scripts/update_windows.sh</a></td>
+<td>Builds and installs the Windows installer</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Full guide: <strong><a href="DEVELOPMENT/">docs/DEVELOPMENT.md</a></strong>.</li>
+<li>Before opening a pull request: <strong><a href="CONTRIBUTING/">CONTRIBUTING.md</a></strong>.</li>
+<li>Security problems: <strong><a href="SECURITY/">SECURITY.md</a></strong> (report them privately, not as issues).</li>
+</ul>
+<hr />
+<div align="center">
+<p>MIT licensed (<a href="LICENSE/">LICENSE</a>) · Changes in each version: <a href="CHANGELOG/">CHANGELOG.md</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="INSTALLATION/" class="md-footer__link md-footer__link--next" aria-label="Next: Installation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Installation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Madhur-Prakash/Undo" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "toc.follow", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
