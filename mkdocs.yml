@@ -1,0 +1,42 @@
+
+site_name: Undo Documentation
+site_description: Official documentation for Undo
+
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+nav:
+  - Home: README.md
+  - Getting Started:
+      - Installation: INSTALLATION.md
+  - Core Concepts:
+      - Architecture: ARCHITECTURE.md
+      - Storage: STORAGE.md
+      - Recovery: RECOVERY.md
+  - Reference:
+      - CLI: CLI.md
+      - API: API.md
+  - Development: DEVELOPMENT.md
+  - Troubleshooting: TROUBLESHOOTING.md
