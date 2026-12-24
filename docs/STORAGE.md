@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Storage
 
@@ -73,21 +73,21 @@ undo-data/
 * The data directory is always excluded from monitoring, even inside a tracked folder.
 * Tracking the data directory, or a folder inside it, is refused. Installed builds also refuse Undo's program folder.
 
-> [!NOTE]
-> Removing history (`undo deinit`, retention) only deletes database rows. The space is freed by [garbage collection](#garbage-collection), so *stored* in `undo status` can stay high until the daemon's daily `gc` job runs, or until you run:
->
-> ```sh
-> undo storage gc
-> ```
+!!! note "Note"
+    Removing history (`undo deinit`, retention) only deletes database rows. The space is freed by [garbage collection](#garbage-collection), so *stored* in `undo status` can stay high until the daemon's daily `gc` job runs, or until you run:
+
+    ```sh
+    undo storage gc
+    ```
 
 ## Moving the data directory
 
 Undo finds its data directory through the `UNDO_HOME` environment variable (or `--data-dir`). To keep it somewhere else, for example on a bigger drive:
 
-> [!IMPORTANT]
-> * Move it only while the daemon is stopped: the database is open while it runs.
-> * Pick a folder that is **not** inside a tracked folder.
-> * Re-run `undo service install` afterwards: autostart stores the folder path when it is installed, so it would keep starting the daemon with the old one.
+!!! note "Important"
+    * Move it only while the daemon is stopped: the database is open while it runs.
+    * Pick a folder that is **not** inside a tracked folder.
+    * Re-run `undo service install` afterwards: autostart stores the folder path when it is installed, so it would keep starting the daemon with the old one.
 
 ### Windows
 
@@ -217,8 +217,8 @@ undo exclude add "*.mov"
 * A copy still open in an app that locks it (common on Windows) is skipped and deleted on a later pass; `--clean` reports how many are still in use.
 * Without the daemon (local mode), expired copies are deleted the next time you open one, or with `undo open --clean`.
 
-> [!WARNING]
-> Copies take disk space until deleted: opening a 4 GB video writes 4 GB.
+!!! warning "Warning"
+    Copies take disk space until deleted: opening a 4 GB video writes 4 GB.
 
 ## Retention
 
@@ -338,13 +338,13 @@ What to do when it finds damage: [Recovery › Repairing damaged storage](RECOVE
 * **Data that does not shrink** is stored raw even if its type is not in the list.
 * **Where to change it:** app *Settings › Compression*; TUI *Settings* (`7`), select the key, `Enter`. Both show the current list, so you can add to it.
 
-> [!WARNING]
-> **Setting `skip_extensions` replaces the whole list.** To add a type, set the full list again:
->
-> ```sh
-> undo settings show compression
-> undo settings set compression.skip_extensions '[".mp4", ".mov", ".zip", ".jpg", ".png", ".braw"]'
-> ```
+!!! warning "Warning"
+    **Setting `skip_extensions` replaces the whole list.** To add a type, set the full list again:
+
+    ```sh
+    undo settings show compression
+    undo settings set compression.skip_extensions '[".mp4", ".mov", ".zip", ".jpg", ".png", ".braw"]'
+    ```
 
 ## Deduplication
 
@@ -401,7 +401,7 @@ undo settings set chunking.enabled true
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: CLI reference](CLI.md) · [Docs home](README.md) · [Next: Troubleshooting →](TROUBLESHOOTING.md)
 

@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Recovery
 
@@ -43,8 +43,8 @@ undo restore ~/project/config.yml --version 42 --dry-run
 undo restore ~/project/config.yml --version 42 --overwrite
 ```
 
-> [!TIP]
-> Just want to look at an old video, photo or PDF without restoring it? Open a temporary read-only copy: `undo open ID` ([details](STORAGE.md#opened-copies)).
+!!! tip "Tip"
+    Just want to look at an old video, photo or PDF without restoring it? Open a temporary read-only copy: `undo open ID` ([details](STORAGE.md#opened-copies)).
 
 ## Comparing and resolving conflicts
 
@@ -77,8 +77,8 @@ undo restore ~/project/config.yml --version 42 --overwrite
 4. **Restore** applies it: the next restore of that version writes your resolution instead of the stored version.
 5. **Save progress** keeps an unfinished merge. Closing with unsaved changes asks: *Save progress*, *Discard* or *Keep editing*. Opening the same file's merge again offers to **Resume**.
 
-> [!IMPORTANT]
-> **Save resolution does not change the file.** Only a restore of that version writes it.
+!!! note "Important"
+    **Save resolution does not change the file.** Only a restore of that version writes it.
 
 **Resolving several files, then restoring once:**
 
@@ -107,9 +107,9 @@ undo restore ./notes.txt --version 42  # applies it
 * Listed in the app (*Overview › Saved merges*, with *Restore* for resolved files), the TUI (`u`) and by `undo merge-drafts`.
 * Stored in the data directory (`merge-drafts/`), and deleted once the file is restored.
 
-> [!NOTE]
-> * Identical files have nothing to resolve; their comparison just says so.
-> * Binary files and files over 2 MiB cannot be merged. Restore them to another folder instead.
+!!! note "Note"
+    * Identical files have nothing to resolve; their comparison just says so.
+    * Binary files and files over 2 MiB cannot be merged. Restore them to another folder instead.
 
 ## Rolling back a whole folder
 
@@ -228,8 +228,8 @@ More: [Storage › Verification](STORAGE.md#verification) · [Troubleshooting �
 
 ## Ransomware
 
-> [!CAUTION]
-> Local version history is **not** a reliable defence against ransomware.
+!!! warning "Caution"
+    Local version history is **not** a reliable defence against ransomware.
 
 * Malware running as your user can read and delete `~/.local/share/undo` or `%LOCALAPPDATA%\Undo` just like any of your files.
 * Malware that only encrypts documents is *captured* by Undo as new versions; the previous versions stay restorable as long as the data directory survives.
@@ -261,7 +261,7 @@ More: [Storage › Verification](STORAGE.md#verification) · [Troubleshooting �
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Installation](INSTALLATION.md) · [Docs home](README.md) · [Next: CLI reference →](CLI.md)
 

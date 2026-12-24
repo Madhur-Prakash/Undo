@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Architecture
 
@@ -145,8 +145,8 @@
 * **Captures** new and changed files. Size + mtime is the cheap change detector; `deep` mode re-hashes everything.
 * **Records deletions.**
 
-> [!IMPORTANT]
-> If the root itself is missing (for example an unmounted drive), the scan aborts instead of recording mass deletions.
+!!! note "Important"
+    If the root itself is missing (for example an unmounted drive), the scan aborts instead of recording mass deletions.
 
 **It runs:**
 
@@ -205,12 +205,12 @@
   * `/daemon/shutdown` (`undo stop`, the app, the tray) writes `daemon.stopped`; the next daemon start, or a new guardian at sign-in, removes it;
   * `StatusInfo.last_downtime` carries it to `undo status`, the TUI and the app.
 
-> [!NOTE]
-> Installed builds refuse to track Undo's own data directory and program folder.
+!!! note "Note"
+    Installed builds refuse to track Undo's own data directory and program folder.
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Local API](API.md) · [Docs home](README.md) · [Next: Development →](DEVELOPMENT.md)
 

@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Local API (v1)
 
@@ -8,7 +8,7 @@
 ![API](https://img.shields.io/badge/API-v1-6A5ACD)
 ![Binding](https://img.shields.io/badge/listens%20on-127.0.0.1-555)
 ![Auth](https://img.shields.io/badge/auth-Bearer%20token-B8860B)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-schema-6BA539?logo=openapiinitiative&logoColor=white)](API_OPENAPI.json)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-schema-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/Madhur-Prakash/Undo/blob/main/API_OPENAPI.json)
 ![For](https://img.shields.io/badge/for-scripts%20%C2%B7%20developers-2E7D32)
 
 [Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · **API** · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
@@ -38,11 +38,11 @@ http://127.0.0.1:<port>/api/v1
 * The actual address is in `<data dir>/daemon.json` ([data directory](STORAGE.md#data-directory-layout)).
 * **Loopback only.** `api.host` must be a loopback address unless `api.allow_remote` is on ([settings](CLI.md#settings)).
 
-> [!CAUTION]
-> Do not turn on `api.allow_remote` unless you must.
-> * The API has **no encryption** (plain HTTP): the token and the full contents of your files cross the network readable by anyone on the way.
-> * Whoever has the token can read and restore any file.
-> * Use it only over a VPN or an SSH tunnel. The daemon log, `undo settings set`, the TUI and the app warn when it is on.
+!!! warning "Caution"
+    Do not turn on `api.allow_remote` unless you must.
+    * The API has **no encryption** (plain HTTP): the token and the full contents of your files cross the network readable by anyone on the way.
+    * Whoever has the token can read and restore any file.
+    * Use it only over a VPN or an SSH tunnel. The daemon log, `undo settings set`, the TUI and the app warn when it is on.
 
 ## Authentication
 
@@ -106,12 +106,12 @@ Every error has the same shape:
 2. Click **Authorize** and paste the token (without `Bearer`), so *Try it out* sends it too.
 3. Use *Try it out*.
 
-> [!WARNING]
-> Requests really run. Keep `dry_run: true` on restores until you mean it.
+!!! warning "Warning"
+    Requests really run. Keep `dry_run: true` on restores until you mean it.
 
 * `http://127.0.0.1:47821/` itself returns `{"detail":"Not Found"}`: there is no page at the root.
 * **Schemas:** request bodies are in `undo_core/api/schemas`, responses are the models in `undo_core/domain.py`.
-* The full OpenAPI document is [API_OPENAPI.json](API_OPENAPI.json). Regenerate it with:
+* The full OpenAPI document is [API_OPENAPI.json](https://github.com/Madhur-Prakash/Undo/blob/main/API_OPENAPI.json). Regenerate it with:
 
 ```sh
 make docs
@@ -236,7 +236,7 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Troubleshooting](TROUBLESHOOTING.md) · [Docs home](README.md) · [Next: Architecture →](ARCHITECTURE.md)
 

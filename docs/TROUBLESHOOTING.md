@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Troubleshooting
 
@@ -43,8 +43,8 @@ undo logs -n 200   # the daemon's log, pretty-printed
 * [Building the installer](#building-the-installer): compile errors, antivirus, Flutter, missing icons
 * [Logs and resetting](#logs-and-resetting): reading logs, starting over
 
-> [!TIP]
-> Still stuck? [Open an issue](https://github.com/Madhur-Prakash/Undo/issues) with the output of `undo status` and `undo doctor`. For a security problem, follow the [security policy](../SECURITY.md) instead.
+!!! tip "Tip"
+    Still stuck? [Open an issue](https://github.com/Madhur-Prakash/Undo/issues) with the output of `undo status` and `undo doctor`. For a security problem, follow the [security policy](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) instead.
 
 ---
 
@@ -182,8 +182,8 @@ loginctl show-user "$USER" -p Linger      # Linger=no means off
 sudo loginctl enable-linger "$USER"
 ```
 
-> [!TIP]
-> The [system service](INSTALLATION.md#option-a-system-service) starts at boot and needs no linger.
+!!! tip "Tip"
+    The [system service](INSTALLATION.md#option-a-system-service) starts at boot and needs no linger.
 
 ### `systemctl is-enabled undo` says *"could not be found"*
 
@@ -297,12 +297,12 @@ undo roots
 undo deinit /path/to/inner/folder
 ```
 
-> [!WARNING]
-> This deletes that folder's history. To keep it, leave both folders as they are, and exclude what you don't need:
->
-> ```sh
-> undo exclude add PATTERN
-> ```
+!!! warning "Warning"
+    This deletes that folder's history. To keep it, leave both folders as they are, and exclude what you don't need:
+
+    ```sh
+    undo exclude add PATTERN
+    ```
 
 ### `undo init` says *"… is already tracked but paused"*
 
@@ -598,14 +598,14 @@ undo settings set retention.max_storage_bytes 50GB
 undo storage gc --retention
 ```
 
-> [!NOTE]
-> Automatic snapshots keep the data they reference. With a schedule on, lower `snapshots.keep` to keep fewer of them.
+!!! note "Note"
+    Automatic snapshots keep the data they reference. With a schedule on, lower `snapshots.keep` to keep fewer of them.
 
 ### *"job checkpoint failed … database table is locked"*
 
 **Cause:** a bug in older builds. It never affected data, because SQLite also checkpoints on its own.
 
-**Fix:** update Undo: [Windows](INSTALLATION.md#updating) · [Linux](INSTALLATION.md#updating-1).
+**Fix:** update Undo: [Windows](INSTALLATION.md#updating) · [Linux](INSTALLATION.md#updating-on-linux).
 
 ### Database errors after a crash
 
@@ -706,8 +706,8 @@ cd ../..
 bash scripts/update_windows.sh
 ```
 
-> [!TIP]
-> Next time, clean with `make clean` (it runs `flutter clean`), not by deleting `build/`.
+!!! tip "Tip"
+    Next time, clean with `make clean` (it runs `flutter clean`), not by deleting `build/`.
 
 ### *"The Flutter directory is not a clone"* while compiling
 
@@ -763,8 +763,8 @@ undo restart
 
 ### Starting over
 
-> [!CAUTION]
-> **This deletes all history.** Your tracked files are not touched.
+!!! warning "Caution"
+    **This deletes all history.** Your tracked files are not touched.
 
 Linux:
 
@@ -784,7 +784,7 @@ undo setup
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Storage](STORAGE.md) · [Docs home](README.md) · [Next: Local API →](API.md)
 

@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Development
 
@@ -20,8 +20,8 @@
 
 ---
 
-* Reporting bugs and opening pull requests: [CONTRIBUTING.md](../CONTRIBUTING.md).
-* Security problems: [SECURITY.md](../SECURITY.md).
+* Reporting bugs and opening pull requests: [CONTRIBUTING.md](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md).
+* Security problems: [SECURITY.md](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md).
 * How the code fits together: [Architecture](ARCHITECTURE.md).
 
 **On this page**
@@ -42,7 +42,7 @@
 |---|---|
 | `backend/` | `undo_core`: storage, versioning, file watching, restore, the daemon and its API. Tests in `backend/tests/`. |
 | `cli/` | `undo_cli`: the `undo` command (Typer + Rich) and the terminal dashboard (Textual) |
-| `gui/undo_desktop/` | The Flutter desktop app ([its README](../gui/undo_desktop/README.md)) |
+| `gui/undo_desktop/` | The Flutter desktop app ([its README](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md)) |
 | `gui/installer/` | Windows installer: `Undo.iss` (Inno Setup 7), `Undo.spec` (PyInstaller), entry points |
 | `gui/assets/` | The app icon (`undo.ico`, `undo.png`) |
 | `services/` | systemd unit and scripts (Linux), pywin32 service (Windows) |
@@ -50,8 +50,8 @@
 | `scripts/` | Task runner, build, release and update scripts (below) |
 | `docs/` | This documentation |
 
-> [!NOTE]
-> The backend is the only place with logic. The CLI, the dashboard and the app all call the same operations: in-process, or through the daemon's [API](API.md).
+!!! note "Note"
+    The backend is the only place with logic. The CLI, the dashboard and the app all call the same operations: in-process, or through the daemon's [API](API.md).
 
 ## Setup
 
@@ -72,8 +72,8 @@ make setup            # or: ./make.sh setup   (Git Bash / no make)   or: python 
 * sets up a **separate development data directory**, `.dev-home/`;
 * runs `flutter pub get`.
 
-> [!TIP]
-> All `make` targets that run Undo use `UNDO_HOME=.dev-home`, so development never touches the history of an Undo you have installed.
+!!! tip "Tip"
+    All `make` targets that run Undo use `UNDO_HOME=.dev-home`, so development never touches the history of an Undo you have installed.
 
 Every target works three ways: `make <target>`, `./make.sh <target>` (Git Bash on Windows) and `python scripts/dev.py <target>`.
 
@@ -88,8 +88,8 @@ Every target works three ways: `make <target>`, `./make.sh <target>` (Git Bash o
 | `test-unit` · `test-integration` · `test-stress` | One group of tests |
 | `lint` · `format` · `typecheck` | ruff (+ `flutter analyze`) · ruff format (+ `dart format`) · mypy |
 | `install` | Put an **editable** `undo` on your `PATH` with `uv tool` (follows the checkout) |
-| `build` | Wheels, desktop build, and on Linux the release archive ([scripts/build.py](../scripts/build.py)) |
-| `docs` | Regenerate [API_OPENAPI.json](API_OPENAPI.json) from the FastAPI app |
+| `build` | Wheels, desktop build, and on Linux the release archive ([scripts/build.py](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/build.py)) |
+| `docs` | Regenerate [API_OPENAPI.json](https://github.com/Madhur-Prakash/Undo/blob/main/API_OPENAPI.json) from the FastAPI app |
 | `clean` | Remove caches and build outputs |
 
 ## Running each part
@@ -113,8 +113,8 @@ uv run python -m undo_core.daemon --console-log
 uv run undo init ~/scratch
 ```
 
-> [!WARNING]
-> Use a throwaway folder such as `~/scratch` while developing, not your real documents.
+!!! warning "Warning"
+    Use a throwaway folder such as `~/scratch` while developing, not your real documents.
 
 ## Checks before you commit
 
@@ -209,10 +209,10 @@ undo logs -n 50          # anything unexpected at startup
 
 ## Releasing
 
-> [!IMPORTANT]
-> Finished files go in `releases/` (git-ignored), one per version, with the same name from the build to the release page. Nothing is renamed.
+!!! note "Important"
+    Finished files go in `releases/` (git-ignored), one per version, with the same name from the build to the release page. Nothing is renamed.
 
-1. **Changelog.** Move the *Unreleased* entries in [CHANGELOG.md](../CHANGELOG.md) under a new version heading, with a compare link at the bottom.
+1. **Changelog.** Move the *Unreleased* entries in [CHANGELOG.md](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) under a new version heading, with a compare link at the bottom.
 
 2. **Version.** Set it everywhere: both Python packages, `__version__`, the Flutter `pubspec.yaml`, `uv.lock`, and the `VERSION=` line of the Linux download commands in README.md and INSTALLATION.md:
 
@@ -221,7 +221,7 @@ undo logs -n 50          # anything unexpected at startup
    uv run python scripts/dev.py docs          # regenerates docs/API_OPENAPI.json
    ```
 
-   Then update by hand: the supported version in [SECURITY.md](../SECURITY.md), and the `undo --version` example in [INSTALLATION.md](INSTALLATION.md).
+   Then update by hand: the supported version in [SECURITY.md](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md), and the `undo --version` example in [INSTALLATION.md](INSTALLATION.md).
 
 3. **Windows installer.** Run the checks above, then build it ([how](INSTALLATION.md#building-the-installer)). It is written to `gui/installer/Undo-Setup-X.Y.Z.exe`. This builds it and installs it on this computer:
 
@@ -276,8 +276,8 @@ undo logs -n 50          # anything unexpected at startup
    git push origin main vX.Y.Z
    ```
 
-> [!WARNING]
-> The Linux download commands in the README and INSTALLATION.md link to `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the uploaded name must match exactly.
+!!! warning "Warning"
+    The Linux download commands in the README and INSTALLATION.md link to `releases/download/vX.Y.Z/undo-linux-X.Y.Z.tar.gz`, so the uploaded name must match exactly.
 
 ### Release file names
 
@@ -295,12 +295,12 @@ undo logs -n 50          # anything unexpected at startup
 | Logic | All business logic lives in `undo_core`. Clients only call `UndoService` operations, through `LocalBackend` or the API. |
 | Writes | Every write goes through a short `BEGIN IMMEDIATE` transaction; slow work (hashing, compression) happens before it ([Concurrency model](ARCHITECTURE.md#concurrency-model)) |
 | Safety | Never write file content without verifying it, and never overwrite a user's file without versioning it first ([Restore guarantees](RECOVERY.md#restore-guarantees)) |
-| Changes | New behaviour gets a test. User-visible changes get a [CHANGELOG](../CHANGELOG.md) entry and, if needed, a docs update. |
+| Changes | New behaviour gets a test. User-visible changes get a [CHANGELOG](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) entry and, if needed, a docs update. |
 | Database | A schema change is a new `backend/src/undo_core/database/migrations/mNNNN_*.py` with `upgrade(conn)`; it runs by itself when a data directory is opened |
 
 **Shell scripts** (`*.sh`) are executable and use LF line endings:
 
-* [`.gitattributes`](../.gitattributes) keeps them LF, also on Windows.
+* [`.gitattributes`](https://github.com/Madhur-Prakash/Undo/blob/main/.gitattributes) keeps them LF, also on Windows.
 * Git attributes cannot set the executable bit. Add a new script with:
 
   ```sh
@@ -317,8 +317,8 @@ undo logs -n 50          # anything unexpected at startup
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
-[← Previous: Architecture](ARCHITECTURE.md) · [Docs home](README.md) · [Contributing →](../CONTRIBUTING.md)
+[← Previous: Architecture](ARCHITECTURE.md) · [Docs home](README.md) · [Contributing →](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md)
 
 </div>

@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # CLI reference
 
@@ -53,13 +53,13 @@ undo [--data-dir DIR] [--local] COMMAND ...
 * **Without one**, they run in-process and take the data-directory lock for writes.
 * The output is identical either way.
 
-> [!TIP]
-> `--json` never asks questions, so commands that would ask first (`deinit`, `forget`, `delete-versions`, `storage gc`) need `-y` with it:
->
-> ```sh
-> undo forget ./old-logs -y --json
-> undo storage gc -y --json
-> ```
+!!! tip "Tip"
+    `--json` never asks questions, so commands that would ask first (`deinit`, `forget`, `delete-versions`, `storage gc`) need `-y` with it:
+
+    ```sh
+    undo forget ./old-logs -y --json
+    undo storage gc -y --json
+    ```
 
 ## Exit codes
 
@@ -122,10 +122,10 @@ undo [--data-dir DIR] [--local] COMMAND ...
 * `undo deinit` shows how many versions will be deleted and asks first (`-y` skips the question). Your files are never touched.
 * A paused folder still counts as tracked: `undo init` on it says to resume it, and folders inside or around it are refused until it is removed with `undo deinit`.
 
-> [!IMPORTANT]
-> `PATH` must be the tracked folder itself (or its id from `undo roots`). A path *inside* one is refused, so a typo cannot pause or delete a whole folder.
-> * Delete only a subfolder's history: `undo forget SUBFOLDER`.
-> * Stop recording a subfolder: `undo exclude add PATTERN`.
+!!! note "Important"
+    `PATH` must be the tracked folder itself (or its id from `undo roots`). A path *inside* one is refused, so a typo cannot pause or delete a whole folder.
+    * Delete only a subfolder's history: `undo forget SUBFOLDER`.
+    * Stop recording a subfolder: `undo exclude add PATTERN`.
 
 **The same actions everywhere:**
 
@@ -326,11 +326,11 @@ undo snapshot schedule off
 * Names look like `auto 2026-12-11 09:00`. `undo snapshot list` marks them in the *Auto* column; `--json` has `"automatic": true`.
 * The same settings: `snapshots.schedule`, `snapshots.every`, `snapshots.at`, `snapshots.weekday`, `snapshots.keep` ([table](#settings)).
 
-> [!NOTE]
-> **Keep** (`--keep`, default 7): each folder keeps its newest *N* automatic snapshots; when a new one makes it *N + 1*, the oldest automatic one is deleted. Snapshots you create yourself are never deleted automatically and do not count.
+!!! note "Note"
+    **Keep** (`--keep`, default 7): each folder keeps its newest *N* automatic snapshots; when a new one makes it *N + 1*, the oldest automatic one is deleted. Snapshots you create yourself are never deleted automatically and do not count.
 
-> [!WARNING]
-> No daemon, no automatic snapshots. Keep it running: [Installation › Starting at sign-in](INSTALLATION.md#starting-at-sign-in) (Windows) or [step 5](INSTALLATION.md#5-start-the-daemon-and-keep-it-running) (Linux).
+!!! warning "Warning"
+    No daemon, no automatic snapshots. Keep it running: [Installation › Starting at sign-in](INSTALLATION.md#starting-at-sign-in) (Windows) or [step 5](INSTALLATION.md#5-start-the-daemon-and-keep-it-running) (Linux).
 
 ## Storage
 
@@ -366,12 +366,12 @@ undo settings set KEY VALUE         # change one
 * Lists accept JSON or comma-separated values.
 * `none` clears optional values.
 
-> [!WARNING]
-> **Setting a list replaces it** (`compression.skip_extensions`, `exclusions.defaults`). Show it first, then set the full list with your change:
->
-> ```sh
-> undo settings show exclusions.defaults
-> ```
+!!! warning "Warning"
+    **Setting a list replaces it** (`compression.skip_extensions`, `exclusions.defaults`). Show it first, then set the full list with your change:
+
+    ```sh
+    undo settings show exclusions.defaults
+    ```
 
 | Key | Default | |
 |---|---|---|
@@ -434,8 +434,8 @@ undo exclude remove "target/"       # e.g. if your own folder is called target
 undo tui
 ```
 
-> [!TIP]
-> Restores always show a **Preview** first, and replacing existing files needs the *Overwrite* tick.
+!!! tip "Tip"
+    Restores always show a **Preview** first, and replacing existing files needs the *Overwrite* tick.
 
 **Everywhere**
 
@@ -548,7 +548,7 @@ Press *Create*: Undo scans the folder, then records every file's current version
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Recovery](RECOVERY.md) · [Docs home](README.md) · [Next: Storage →](STORAGE.md)
 

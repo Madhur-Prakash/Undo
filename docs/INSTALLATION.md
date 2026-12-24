@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Installation
 
@@ -41,8 +41,8 @@
 * Ubuntu: the Linux server steps (system or user service, exclusions).
 * Not yet run: the Linux desktop app and release archive.
 
-> [!IMPORTANT]
-> Before you track anything, read [Choosing what to track](#choosing-what-to-track).
+!!! note "Important"
+    Before you track anything, read [Choosing what to track](#choosing-what-to-track).
 
 **On this page**
 
@@ -58,7 +58,7 @@
   * [Build the installer](#building-the-installer)
 * [Linux server](#linux-server)
   * [Steps 1–7](#1-install-uv)
-  * [Update](#updating-1)
+  * [Update](#updating-on-linux)
   * [Stop, restart, logs](#stopping-restarting-logs)
   * [Fix a wrong folder](#fixing-a-wrong-folder)
   * [Remove Undo](#removing-undo)
@@ -138,8 +138,8 @@ More on exclusions: [CLI › Exclusions](CLI.md#exclusions).
 
 ### 2. Check the installation
 
-> [!TIP]
-> Open a **new** terminal first: terminals that were already open still have the old `PATH`. In VS Code, close and reopen VS Code.
+!!! tip "Tip"
+    Open a **new** terminal first: terminals that were already open still have the old `PATH`. In VS Code, close and reopen VS Code.
 
 ```powershell
 undo --version            # e.g. undo 2.3.1
@@ -217,10 +217,10 @@ reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v Undo
 * **Task Manager › Startup apps** must show *Undo* as **Enabled**. Disabling it there stops it from starting even though `undo service status` still says *installed*.
 * After signing in, `undo status` should show the daemon running.
 
-> [!NOTE]
-> * It starts at **sign-in**, not at boot.
-> * Changes made while you are signed out are found by the rescan the daemon runs when it starts.
-> * To record changes when nobody is signed in, use the [machine-wide service](#machine-wide-windows-service-optional-advanced).
+!!! note "Note"
+    * It starts at **sign-in**, not at boot.
+    * Changes made while you are signed out are found by the rescan the daemon runs when it starts.
+    * To record changes when nobody is signed in, use the [machine-wide service](#machine-wide-windows-service-optional-advanced).
 
 ### The tray icon
 
@@ -276,7 +276,7 @@ Your history and settings are kept, and new default exclusions are added to your
 bash scripts/update_windows.sh --pull
 ```
 
-What [`scripts/update_windows.sh`](../scripts/update_windows.sh) does:
+What [`scripts/update_windows.sh`](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_windows.sh) does:
 
 1. Builds `Undo-Setup-<version>.exe` with Inno Setup. Needs uv, Flutter and Visual Studio: see [Building the installer](#building-the-installer).
 2. Closes the app and stops the daemon.
@@ -299,8 +299,8 @@ Use *Settings › Apps › Undo › Uninstall*. It:
 * removes the start-at-sign-in entry and the `PATH` entry;
 * asks whether to delete your version history.
 
-> [!TIP]
-> The default is **No**. If you keep the history, reinstalling picks it up again.
+!!! tip "Tip"
+    The default is **No**. If you keep the history, reinstalling picks it up again.
 
 ### Building the installer
 
@@ -338,8 +338,8 @@ From Git Bash, prefix the command with `MSYS_NO_PATHCONV=1`, or Bash rewrites th
 MSYS_NO_PATHCONV=1 "/c/Program Files/Inno Setup 7/ISCC.exe" /DBuildApp=0 gui/installer/Undo.iss
 ```
 
-> [!TIP]
-> *"EndUpdateResource failed, try excluding the Output folder from your antivirus"*: compile again. An antivirus scan briefly locked the new setup file.
+!!! tip "Tip"
+    *"EndUpdateResource failed, try excluding the Output folder from your antivirus"*: compile again. An antivirus scan briefly locked the new setup file.
 
 * The version comes from `gui/undo_desktop/pubspec.yaml`. Change it everywhere with:
 
@@ -368,8 +368,8 @@ python services\windows\uninstall_service.py
 * `--user` is required: the service runs as the account that owns the tracked folders, never as LocalSystem. The daemon can read and restore anything its account can, so as LocalSystem the API token would give control of the whole computer.
 * The password is asked for; it is never passed on the command line, where the process list and the shell history would show it.
 
-> [!WARNING]
-> This has not been tested yet.
+!!! warning "Warning"
+    This has not been tested yet.
 
 ---
 
@@ -439,8 +439,8 @@ cd undo-linux
 
 * Older releases keep their original file names, so links to them keep working.
 
-> [!WARNING]
-> `releases/latest/download/undo-linux.tar.gz` no longer works from 2.1.2 on: it looks in the newest release, which has no file by that name. Use one of the commands above.
+!!! warning "Warning"
+    `releases/latest/download/undo-linux.tar.gz` no longer works from 2.1.2 on: it looks in the newest release, which has no file by that name. Use one of the commands above.
 
 #### What `install.sh` does
 
@@ -502,8 +502,8 @@ sudo systemctl status undo                  # active (running)
 * Keeps running after you log out; linger is not needed.
 * Finds the Python that has Undo installed, also under `sudo`: it looks in `PATH`, then in `~/.local/bin` of the `--user` account. Override with `--python PATH` or `--data-dir DIR`.
 
-> [!NOTE]
-> `undo service status` checks only the **user** service, so with this option it reports `not-found`. That is expected; use `sudo systemctl status undo`.
+!!! note "Note"
+    `undo service status` checks only the **user** service, so with this option it reports `not-found`. That is expected; use `sudo systemctl status undo`.
 
 If you set up Option B before, remove it first, so only one daemon runs:
 
@@ -585,12 +585,12 @@ undo status                                 # "reconciling yes" while the first 
 * Repeat `undo init` for each separate top-level folder.
 * Do not track `~` itself.
 
-> [!TIP]
-> If the daemon is **not** running, `undo init` does the first scan in your terminal and shows nothing until it finishes. To return at once and let the daemon scan when it starts:
->
-> ```sh
-> undo init ~/myproject --no-scan
-> ```
+!!! tip "Tip"
+    If the daemon is **not** running, `undo init` does the first scan in your terminal and shows nothing until it finishes. To return at once and let the daemon scan when it starts:
+
+    ```sh
+    undo init ~/myproject --no-scan
+    ```
 
 ### 7. Verify
 
@@ -603,7 +603,7 @@ undo history ~/myproject/undo-check.txt     # a CREATE entry
 rm ~/myproject/undo-check.txt
 ```
 
-### Updating
+### Updating on Linux
 
 One command pulls the new code, reinstalls `undo` and restarts the daemon:
 
@@ -611,7 +611,7 @@ One command pulls the new code, reinstalls `undo` and restarts the daemon:
 bash ~/undo/scripts/update_linux.sh --pull
 ```
 
-What [`scripts/update_linux.sh`](../scripts/update_linux.sh) does, for any user and any setup:
+What [`scripts/update_linux.sh`](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_linux.sh) does, for any user and any setup:
 
 * finds the checkout it lives in, and uv in `PATH` or `~/.local/bin`;
 * detects how the daemon runs: the systemd **user** service, the **system** service (using `sudo` when you are not root), a plain `undo start`, or not running at all;
@@ -637,8 +637,8 @@ systemctl --user start undo                 # Option A: sudo systemctl start und
 undo status
 ```
 
-> [!IMPORTANT]
-> `--reinstall` matters: without it, uv may reuse its cached build of the previous code when the version number has not changed.
+!!! note "Important"
+    `--reinstall` matters: without it, uv may reuse its cached build of the previous code when the version number has not changed.
 
 ### Stopping, restarting, logs
 
@@ -693,8 +693,8 @@ uv tool uninstall undo-cli
 rm -rf ~/.local/share/undo                                   # only if you also want to delete the history
 ```
 
-> [!NOTE]
-> The desktop app cannot connect to a server from another computer. On purpose, the daemon's API listens on `127.0.0.1` only and needs the token in the data directory. Use `undo tui` over SSH.
+!!! note "Note"
+    The desktop app cannot connect to a server from another computer. On purpose, the daemon's API listens on `127.0.0.1` only and needs the token in the data directory. Use `undo tui` over SSH.
 
 ---
 
@@ -778,8 +778,8 @@ make gui                        # or: ./make.sh gui
 * **Windows:** `undo service install` registers `pythonw -m undo_core.daemon` in the per-user Run key, so no console window opens. The installed build registers `undo-daemon.exe` instead.
 * **Linux:** it installs the systemd user unit.
 
-> [!WARNING]
-> Do not run a development daemon and an installed one against the same data directory: only one daemon can own it at a time. The `make` targets avoid this by using `.dev-home/`.
+!!! warning "Warning"
+    Do not run a development daemon and an installed one against the same data directory: only one daemon can own it at a time. The `make` targets avoid this by using `.dev-home/`.
 
 * The full development workflow, including tests and trying changes on a real install: [Development](DEVELOPMENT.md).
 * The app uses no Flutter plugins. Its folder picker is native code in `gui/undo_desktop/windows/runner/flutter_window.cpp`, so Windows Developer Mode is not needed.
@@ -831,7 +831,7 @@ undo tui                                      # full-screen dashboard
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 [← Previous: Docs home](README.md) · [Next: Recovery →](RECOVERY.md)
 
