@@ -8,9 +8,11 @@ from pathlib import Path
 
 import pytest
 from helpers import write
+from undo_core.filesystem import reconciler as reconciler_module
 from undo_core.service import UndoService
 from undo_core.utils.errors import ConflictError, InvalidInputError
 from undo_core.utils.timeutil import utcnow
+from undo_core.versioning import capture as capture_module
 from undo_core.versioning.capture import RootRef
 
 pytestmark = pytest.mark.integration
@@ -144,6 +146,24 @@ def test_reconcile_catches_offline_changes(service: UndoService, tracked: RootRe
     assert (rep.new, rep.modified, rep.deleted, rep.renamed) == (1, 1, 1, 1)
     deep = service.scan(deep=True)[0]
     assert deep.modified == 0 and deep.new == 0  # nothing missed
+
+
+def test_reconcile_does_not_mistake_reused_inode_for_rename(
+    service: UndoService, tracked: RootRef, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def reused_identity(_st: os.stat_result) -> str:
+        return "test-device:reused-inode"
+
+    monkeypatch.setattr(reconciler_module, "file_identity", reused_identity)
+    monkeypatch.setattr(capture_module, "file_identity", reused_identity)
+
+    old = write(tracked.path / "old.txt", "old")
+    service.scan()
+    old.unlink()
+    write(tracked.path / "new.txt", "new")
+
+    report = service.scan()[0]
+    assert (report.new, report.modified, report.deleted, report.renamed) == (1, 0, 1, 0)
 
 
 def test_scan_with_unavailable_root_records_no_deletions(

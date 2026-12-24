@@ -169,12 +169,12 @@ class Reconciler:
                     except OSError:
                         ident = None
                 old_key = by_identity.get(ident) if ident else None
-                # Inode numbers are recycled after deletion: require a second signal
-                # (same file name or same size) before trusting an identity match.
+                # Inode numbers are recycled after deletion. A same-size replacement is
+                # not enough evidence; differently named moves can be confirmed by hash below.
                 if old_key is not None and old_key in missing:
                     old = missing[old_key]
                     same_name = old.rel.rsplit("/", 1)[-1] == entry.relative_path.rsplit("/", 1)[-1]
-                    if not (same_name or old.size == entry.stat.st_size):
+                    if not same_name:
                         old_key = None
                 if old_key is not None and old_key in missing:
                     if ident is not None:
