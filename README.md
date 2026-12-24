@@ -1,6 +1,6 @@
-<div align="center">
+<div align="center" markdown>
 
-<img src="gui/assets/undo.png" alt="Undo logo" width="128" height="128">
+<img src="https://raw.githubusercontent.com/Madhur-Prakash/Undo/main/gui/assets/undo.png" alt="Undo logo" width="128" height="128">
 
 <h1>Undo</h1>
 
@@ -9,7 +9,7 @@ Every version of every file in the folders you choose, kept automatically.</p>
 
 <p>
   <a href="https://github.com/Madhur-Prakash/Undo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Madhur-Prakash/Undo?label=release&color=3D5A80"></a>
-  <a href="LICENSE"><img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-2E7D32"></a>
+  <a href="https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE"><img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-2E7D32"></a>
   <img alt="platform Windows 10 | 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <img alt="platform Linux · systemd" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20systemd-E95420?logo=linux&logoColor=white">
   <img alt="storage local-first" src="https://img.shields.io/badge/storage-local--first-6A5ACD">
@@ -42,16 +42,7 @@ Every version of every file in the folders you choose, kept automatically.</p>
   <img alt="PyInstaller Windows build" src="https://img.shields.io/badge/PyInstaller-Windows%20build-4B8BBE">
 </p>
 
-<p>
-  <a href="docs/INSTALLATION.md">Install</a> &middot;
-  <a href="#quick-start">Quick start</a> &middot;
-  <a href="docs/RECOVERY.md">Recover</a> &middot;
-  <a href="docs/CLI.md">CLI</a> &middot;
-  <a href="gui/undo_desktop/README.md">Desktop app</a> &middot;
-  <a href="docs/README.md">Docs</a> &middot;
-  <a href="CHANGELOG.md">Changelog</a> &middot;
-  <a href="https://github.com/Madhur-Prakash/Undo/issues">Report an issue</a>
-</p>
+[Install](docs/INSTALLATION.md) · [Quick start](#quick-start) · [Recover](docs/RECOVERY.md) · [CLI](docs/CLI.md) · [Desktop app](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md) · [Docs](docs/DOCUMENTATION.md) · [Changelog](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/Madhur-Prakash/Undo/issues)
 
 </div>
 
@@ -65,8 +56,7 @@ https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
 * Bring back a file you deleted.
 * Put a whole folder back the way it was last Tuesday.
 
-> [!WARNING]
-> **Undo is not a backup.** It keeps history on the *same machine*. Disk failure, theft or ransomware that reaches the Undo data directory destroys the history too. Keep an independent backup as well. See [Limitations](#limitations).
+> **Warning:** **Undo is not a backup.** It keeps history on the *same machine*. Disk failure, theft or ransomware that reaches the Undo data directory destroys the history too. Keep an independent backup as well. See [Limitations](#limitations).
 
 **On this page**
 
@@ -119,7 +109,7 @@ Downloads are on the **[latest release](https://github.com/Madhur-Prakash/Undo/r
 
 ### Windows 10/11
 
-* Download `Undo-Setup-<version>.exe` and run it.
+* Download and run the [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/Undo-Setup-2.3.1.exe).
 * No admin rights or Python needed.
 * It installs the desktop app, the `undo` command and the background service, and can start the service at sign-in.
 
@@ -144,8 +134,7 @@ undo init ~/my-project
 sudo loginctl enable-linger "$USER"
 ```
 
-> [!TIP]
-> On a server, use `undo tui` over SSH. To start at boot without linger, use the [system service](docs/INSTALLATION.md#option-a-system-service).
+> **Tip:** On a server, use `undo tui` over SSH. To start at boot without linger, use the [system service](docs/INSTALLATION.md#option-a-system-service).
 
 ### Linux desktop
 
@@ -220,7 +209,7 @@ Every command and option: [docs/CLI.md](docs/CLI.md).
 
 ## Desktop app
 
-Full details: [gui/undo_desktop/README.md](gui/undo_desktop/README.md). Run it from a checkout:
+Full details: [desktop app guide](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md). Run it from a checkout:
 
 ```sh
 make gui            # or ./make.sh gui    (flutter run -d windows|linux)
@@ -286,7 +275,7 @@ Filesystem ──► Watcher (watchdog: inotify / ReadDirectoryChangesW / pollin
 
 ## Limitations
 
-> [!CAUTION]
+> **Caution:**
 > * **Not a backup.** History lives on the same disk as your data. Use a separate backup (another disk, NAS or offsite) for hardware failure, theft and disasters.
 > * **Ransomware.** Malware running as your user can usually also delete or encrypt the Undo data directory. Undo may help with ransomware that only touches documents, but cannot guarantee it. Hardening: [docs/RECOVERY.md › Ransomware](docs/RECOVERY.md#ransomware).
 
@@ -299,7 +288,7 @@ Filesystem ──► Watcher (watchdog: inotify / ReadDirectoryChangesW / pollin
 
 ## Documentation
 
-Start at the **[documentation index](docs/README.md)**: it says where to look for each task.
+Start at the **[documentation index](docs/DOCUMENTATION.md)**: it says where to look for each task.
 
 | Document | About |
 |---|---|
@@ -311,10 +300,10 @@ Start at the **[documentation index](docs/README.md)**: it says where to look fo
 | [Local API](docs/API.md) | The daemon's HTTP API |
 | [Architecture](docs/ARCHITECTURE.md) | How the parts fit together |
 | [Development](docs/DEVELOPMENT.md) | Working on the code, releasing |
-| [Desktop app](gui/undo_desktop/README.md) | The app's screens and code |
-| [Contributing](CONTRIBUTING.md) | Bugs, ideas, pull requests |
-| [Security](SECURITY.md) | Reporting a vulnerability |
-| [Changelog](CHANGELOG.md) | Changes in each version |
+| [Desktop app](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md) | The app's screens and code |
+| [Contributing](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md) | Bugs, ideas, pull requests |
+| [Security](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) | Reporting a vulnerability |
+| [Changelog](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) | Changes in each version |
 
 ## Development
 
@@ -334,20 +323,20 @@ bash scripts/update_linux.sh        # Linux: reinstall from this checkout and re
 
 | Script | Does |
 |---|---|
-| [scripts/dev.py](scripts/dev.py) | Task runner behind `make` and `./make.sh` |
-| [scripts/build.py](scripts/build.py) | Wheels, app build, Linux release archive |
-| [scripts/release.py](scripts/release.py) | Sets the version everywhere |
-| [scripts/update_linux.sh](scripts/update_linux.sh) | Updates a Linux install from the checkout |
-| [scripts/update_windows.sh](scripts/update_windows.sh) | Builds and installs the Windows installer |
+| [scripts/dev.py](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/dev.py) | Task runner behind `make` and `./make.sh` |
+| [scripts/build.py](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/build.py) | Wheels, app build, Linux release archive |
+| [scripts/release.py](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/release.py) | Sets the version everywhere |
+| [scripts/update_linux.sh](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_linux.sh) | Updates a Linux install from the checkout |
+| [scripts/update_windows.sh](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_windows.sh) | Builds and installs the Windows installer |
 
 * Full guide: **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
-* Before opening a pull request: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
-* Security problems: **[SECURITY.md](SECURITY.md)** (report them privately, not as issues).
+* Before opening a pull request: **[CONTRIBUTING.md](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md)**.
+* Security problems: **[SECURITY.md](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md)** (report them privately, not as issues).
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
-MIT licensed ([LICENSE](LICENSE)) · Changes in each version: [CHANGELOG.md](CHANGELOG.md)
+MIT licensed ([LICENSE](https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE)) · Changes in each version: [CHANGELOG.md](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md)
 
 </div>

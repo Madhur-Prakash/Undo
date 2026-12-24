@@ -16,7 +16,7 @@
 ![Linux GTK](https://img.shields.io/badge/Linux-GTK-E95420?logo=linux&logoColor=white)
 ![Plugins](https://img.shields.io/badge/Flutter%20plugins-none-555)
 
-[Undo](../../README.md) · [Docs home](../../docs/README.md) · [Install](../../docs/INSTALLATION.md) · [Recover](../../docs/RECOVERY.md) · [Develop](../../docs/DEVELOPMENT.md) · [Troubleshoot](../../docs/TROUBLESHOOTING.md#desktop-app-and-api)
+[Undo](../../README.md) · [Docs home](../../docs/DOCUMENTATION.md) · [Install](../../docs/INSTALLATION.md) · [Recover](../../docs/RECOVERY.md) · [Develop](../../docs/DEVELOPMENT.md) · [Troubleshoot](../../docs/TROUBLESHOOTING.md#desktop-app-and-api)
 
 </div>
 
@@ -146,6 +146,6 @@ flutter build linux --release     # build/linux/x64/release/bundle/undo_desktop
 
 <div align="center">
 
-[Undo README](../../README.md) · [Docs home](../../docs/README.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Contributing](../../CONTRIBUTING.md) · [Security](../../SECURITY.md)
+[Undo README](../../README.md) · [Docs home](../../docs/DOCUMENTATION.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Contributing](../../CONTRIBUTING.md) · [Security](../../SECURITY.md)
 
 </div>

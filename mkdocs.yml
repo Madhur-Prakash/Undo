@@ -9,6 +9,11 @@ markdown_extensions:
   - tables
   - admonition
 
+plugins:
+  - search
+  - include-markdown:
+      rewrite_relative_urls: true
+
 theme:
   name: material
   features:
@@ -33,7 +38,7 @@ theme:
         name: Light mode
 
 nav:
-  - Home: README.md
+  - Home: index.md
   - Getting Started:
       - Installation: INSTALLATION.md
   - Core Concepts:
@@ -43,5 +48,11 @@ nav:
   - Reference:
       - CLI: CLI.md
       - API: API.md
-  - Development: DEVELOPMENT.md
+  - Development:
+      - Guide: DEVELOPMENT.md
+      - Contributing: CONTRIBUTING.md
   - Troubleshooting: TROUBLESHOOTING.md
+  - Security: SECURITY.md
+  - Changelog: CHANGELOG.md
+  - License: LICENSE.md
+  - Documentation index: DOCUMENTATION.md

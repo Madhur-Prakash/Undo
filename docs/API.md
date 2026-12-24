@@ -11,7 +11,7 @@
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-schema-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/Madhur-Prakash/Undo/blob/main/API_OPENAPI.json)
 ![For](https://img.shields.io/badge/for-scripts%20%C2%B7%20developers-2E7D32)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · **API** · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · **API** · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -238,6 +238,6 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
 
 <div align="center" markdown>
 
-[← Previous: Troubleshooting](TROUBLESHOOTING.md) · [Docs home](README.md) · [Next: Architecture →](ARCHITECTURE.md)
+[← Previous: Troubleshooting](TROUBLESHOOTING.md) · [Docs home](index.md) · [Next: Architecture →](ARCHITECTURE.md)
 
 </div>

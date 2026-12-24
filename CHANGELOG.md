@@ -5,15 +5,17 @@ All notable changes to Undo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Undo follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.3.1] - 2026-12-13
+## [2.3.1] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/Undo-Setup-2.3.1.exe) - 2026-12-13
 
 A minor Windows tray fix.
+
+Other release downloads: [Linux archive](https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.1/undo-linux-2.3.1.tar.gz) · [all release files](https://github.com/Madhur-Prakash/Undo/releases/tag/v2.3.1).
 
 ### Fixed
 
 - **Windows tray:** Daemon recovery after sleep no longer shows a toast notification.
 
-## [2.3.0] - 2026-12-12
+## [2.3.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.3.0/Undo-Setup-2.3.0.exe) - 2026-12-12
 
 Undo keeps running after Windows sleeps, shows when the daemon was last down, and fixes the
 findings of a security and bug audit.
@@ -116,14 +118,14 @@ findings of a security and bug audit.
   copyable code block.
   - Every page has the same header (badges for the release, platforms and audience), a
     navigation bar, a contents list, and previous / next links, so the docs read in order from
-    the [documentation index](docs/README.md).
+    the [documentation index](docs/DOCUMENTATION.md).
   - No emojis: the README and the technical pages show badges with the versions Undo is built
     on (Python 3.12, FastAPI, SQLAlchemy, Textual, Flutter and others).
   - Pages link to the related sections of each other; tips and warnings stand out as callouts.
   - [Local API](docs/API.md) endpoints are grouped by area; [Troubleshooting](docs/TROUBLESHOOTING.md)
     gives every problem a cause, a fix and the command to run.
 - Fixed: [Development](docs/DEVELOPMENT.md) showed the old `track` command (renamed `init` in
-  2.0.0), and [Contributing](CONTRIBUTING.md) recommended `make format`, which also reformats
+  2.0.0), and [Contributing](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md) recommended `make format`, which also reformats
   every Dart file.
 - [CLI › Settings](docs/CLI.md#settings): `api.allow_remote` has its own row.
 - The tray icon and the restart after sleep are documented:
@@ -133,7 +135,7 @@ findings of a security and bug audit.
   the `undo-daemon` options in [CLI](docs/CLI.md), the guardian in
   [Architecture](docs/ARCHITECTURE.md#keeping-the-daemon-running), and the new data-directory
   files in [Storage](docs/STORAGE.md).
-- [Security policy](SECURITY.md) lists the new protections; [Local API](docs/API.md) explains
+- [Security policy](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) lists the new protections; [Local API](docs/API.md) explains
   plain HTTP with `api.allow_remote`, the token for the docs page and the error details;
   [Installation](docs/INSTALLATION.md#machine-wide-windows-service-optional-advanced) shows the
   service with the required `--user`; [CLI](docs/CLI.md) has `undo open --yes`;
@@ -144,7 +146,7 @@ findings of a security and bug audit.
   Architecture index now includes *Keeping the daemon running*, and the Installation index
   *The tray icon*.
 
-## [2.2.2] - 2026-12-11
+## [2.2.2] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.2/Undo-Setup-2.2.2.exe) - 2026-12-11
 
 Bug fixes for automatic-snapshot settings.
 
@@ -196,7 +198,7 @@ Bug fixes for automatic-snapshot settings.
   `undo-linux-2.2.2.tar.gz`.
 - No setting or data changes.
 
-## [2.2.1] - 2026-12-11
+## [2.2.1] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.1/Undo-Setup-2.2.1.exe) - 2026-12-11
 
 Choose exactly when automatic snapshots are taken: at a time of day, on a day of the week, or
 every custom interval. See the schedule and the next run everywhere.
@@ -252,7 +254,7 @@ every custom interval. See the schedule and the next run everywhere.
   `undo-linux-2.2.1.tar.gz`.
 - Your schedule is kept: `daily` without a time works as before. Nothing else changes.
 
-## [2.2.0] - 2026-12-11
+## [2.2.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.2.0/Undo-Setup-2.2.0.exe) - 2026-12-11
 
 Automatic snapshots, export to .zip, an update check, and snapshot pickers. Long text is never
 cut off with "…" any more. Everything is in the app, `undo tui` and the `undo` command.
@@ -368,7 +370,7 @@ cut off with "…" any more. Everything is in the app, `undo tui` and the `undo`
 - History, settings and tracked folders are kept. Automatic snapshots stay off until you turn
   them on; the update check is on (turn it off with `updates.check`).
 
-## [2.1.2] - 2026-12-11
+## [2.1.2] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.2/Undo-Setup-2.1.2.exe) - 2026-12-11
 
 Installing the Linux system service works again, and release files keep their version in
 their name.
@@ -432,7 +434,7 @@ their name.
   `sudo sh ~/undo/services/linux/install_service.sh --system --user "$USER"`.
 - No command or setting changed; history, settings and tracked folders are kept.
 
-## [2.1.1] - 2026-12-11
+## [2.1.1] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.1/Undo-Setup-2.1.1.exe) - 2026-12-11
 
 ### Changed
 
@@ -446,7 +448,7 @@ their name.
 - Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
 - No command or setting changed; history, settings and tracked folders are kept.
 
-## [2.1.0] - 2026-12-10
+## [2.1.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.1.0/Undo-Setup-2.1.0.exe) - 2026-12-10
 
 Open any old version in its app, without restoring it.
 
@@ -495,7 +497,7 @@ Open any old version in its app, without restoring it.
 - Linux: `bash ~/undo/scripts/update_linux.sh --pull`, or reinstall from `undo-linux.tar.gz`.
 - No command or setting changed; history, settings and tracked folders are kept.
 
-## [2.0.0] - 2026-11-29
+## [2.0.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v2.0.0/Undo-Setup-2.0.0.exe) - 2026-11-29
 
 Clearer command names. **Breaking:** scripts that use the old names must be updated.
 
@@ -580,7 +582,7 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
 - Scripts that run `deinit`, `forget`, `delete-versions` or `storage gc` with `--json` need `-y`
   (without it they exit with code 2).
 
-## [1.2.1] - 2026-11-26
+## [1.2.1] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v1.2.1/Undo-Setup-1.2.1.exe) - 2026-11-26
 
 ### Fixed
 
@@ -600,7 +602,7 @@ Clearer command names. **Breaking:** scripts that use the old names must be upda
 - How to check that autostart is enabled: `undo service status`, the Run key, Task Manager's
   *Startup apps* (Windows); `systemctl --user is-enabled undo` and linger (Linux).
 
-## [1.2.0] - 2026-11-26
+## [1.2.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v1.2.0/Undo-Setup-1.2.0.exe) - 2026-11-26
 
 Resolving a conflict no longer writes the file straight away. Resolve several files, then
 restore them together.
@@ -630,7 +632,7 @@ restore them together.
 - `PUT /api/v1/merge/resolution` and `resolved` fields on `MergeDraft` and `RestoreItem`
   ([Local API](docs/API.md)). `POST /merge/write` is kept for scripts.
 
-## [1.1.0] - 2026-11-25
+## [1.1.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v1.1.0/Undo-Setup-1.1.0.exe) - 2026-11-25
 
 Resolve restores like merge conflicts, compare any version with the file on disk, and rename
 snapshots. Everything is available in the desktop app, the `undo` command and `undo tui`.
@@ -692,7 +694,7 @@ snapshots. Everything is available in the desktop app, the `undo` command and `u
 - Comparing with the disk and merging only read and write files inside tracked folders, so the
   local API cannot be used to read arbitrary files.
 
-## [1.0.0] - 2026-11-24
+## [1.0.0] · [Windows installer (.exe)](https://github.com/Madhur-Prakash/Undo/releases/download/v1.0.0/Undo-Setup-1.0.0.exe) - 2026-11-24
 
 First release.
 
@@ -828,7 +830,7 @@ First release.
 #### Documentation
 
 - `README.md`, plus guides in `docs/`: architecture, storage, CLI, API (with the generated
-  OpenAPI file), installation, recovery and troubleshooting, with an index (`docs/README.md`)
+  OpenAPI file), installation, recovery and troubleshooting, with an index (`docs/DOCUMENTATION.md`)
   and a development guide (`docs/DEVELOPMENT.md`). Every page has the same navigation bar.
 
 ### Known limitations

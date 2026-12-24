@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Security policy
 
@@ -9,7 +9,7 @@
 ![Reply](https://img.shields.io/badge/first%20reply-within%207%20days-6A5ACD)
 ![API](https://img.shields.io/badge/API-loopback%20%2B%20token-555)
 
-[Contributing](CONTRIBUTING.md) · [Architecture › Communication](docs/ARCHITECTURE.md#communication) · [Local API](docs/API.md) · [Recovery › Ransomware](docs/RECOVERY.md#ransomware) · [Documentation](docs/README.md)
+[Contributing](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md) · [Architecture › Communication](docs/ARCHITECTURE.md#communication) · [Local API](docs/API.md) · [Recovery › Ransomware](docs/RECOVERY.md#ransomware) · [Documentation](docs/DOCUMENTATION.md)
 
 </div>
 
@@ -31,12 +31,11 @@
 | 2.3.x (latest) | Yes |
 | 2.2.x, 2.1.x, 2.0.x and 1.x | No: update to the [latest release](https://github.com/Madhur-Prakash/Undo/releases/latest) |
 
-How to update: [Windows](docs/INSTALLATION.md#updating) · [Linux server](docs/INSTALLATION.md#updating-1).
+How to update: [Windows](docs/INSTALLATION.md#updating) · [Linux server](docs/INSTALLATION.md#updating-on-linux).
 
 ## Reporting a vulnerability
 
-> [!CAUTION]
-> **Please do not open a public issue, discussion or pull request for a security problem.**
+> **Caution:** Please do not open a public issue, discussion or pull request for a security problem.
 
 Report it privately through GitHub:
 
@@ -54,8 +53,7 @@ Report it privately through GitHub:
 2. For confirmed problems, a fix is prepared privately and released as soon as practical. Serious issues are prioritised.
 3. You are credited in the release notes and the advisory, unless you prefer not to be.
 
-> [!IMPORTANT]
-> Please keep the details private until a fixed version is released.
+> **Important:** Please keep the details private until a fixed version is released.
 
 ## What counts as a vulnerability
 
@@ -95,8 +93,8 @@ Details: [Architecture › Communication](docs/ARCHITECTURE.md#communication) ·
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
-[Contributing](CONTRIBUTING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Documentation](docs/README.md)
+[Contributing](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Documentation](docs/DOCUMENTATION.md)
 
 </div>

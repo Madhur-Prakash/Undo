@@ -10,7 +10,7 @@
 ![Database](https://img.shields.io/badge/metadata-SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
 ![For](https://img.shields.io/badge/for-users%20%C2%B7%20the%20curious-2E7D32)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · **Storage** · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · **Storage** · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -403,6 +403,6 @@ undo settings set chunking.enabled true
 
 <div align="center" markdown>
 
-[← Previous: CLI reference](CLI.md) · [Docs home](README.md) · [Next: Troubleshooting →](TROUBLESHOOTING.md)
+[← Previous: CLI reference](CLI.md) · [Docs home](index.md) · [Next: Troubleshooting →](TROUBLESHOOTING.md)
 
 </div>

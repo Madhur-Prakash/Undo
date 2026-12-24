@@ -14,7 +14,7 @@
 ![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
 ![For](https://img.shields.io/badge/for-developers-B8860B)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · **Architecture** · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · **Architecture** · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -212,6 +212,6 @@
 
 <div align="center" markdown>
 
-[← Previous: Local API](API.md) · [Docs home](README.md) · [Next: Development →](DEVELOPMENT.md)
+[← Previous: Local API](API.md) · [Docs home](index.md) · [Next: Development →](DEVELOPMENT.md)
 
 </div>

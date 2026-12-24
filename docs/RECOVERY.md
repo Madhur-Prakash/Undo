@@ -9,7 +9,7 @@
 ![Safety](https://img.shields.io/badge/restores-verified%20%C2%B7%20never%20silent-2E7D32)
 ![For](https://img.shields.io/badge/for-users-2E7D32)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · **Recover** · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · **Recover** · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -263,6 +263,6 @@ More: [Storage › Verification](STORAGE.md#verification) · [Troubleshooting �
 
 <div align="center" markdown>
 
-[← Previous: Installation](INSTALLATION.md) · [Docs home](README.md) · [Next: CLI reference →](CLI.md)
+[← Previous: Installation](INSTALLATION.md) · [Docs home](index.md) · [Next: CLI reference →](CLI.md)
 
 </div>

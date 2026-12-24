@@ -14,7 +14,7 @@
 ![Inno Setup 7](https://img.shields.io/badge/Inno%20Setup-7-264DE4)
 ![For](https://img.shields.io/badge/for-contributors-B8860B)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · **Develop**
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · **Develop**
 
 </div>
 
@@ -117,6 +117,8 @@ uv run undo init ~/scratch
     Use a throwaway folder such as `~/scratch` while developing, not your real documents.
 
 ## Checks before you commit
+
+To build the documentation site, install its dependencies with `python -m pip install -r requirements-docs.txt`, then run `python -m mkdocs build --strict`.
 
 ```sh
 make format        # ruff format + autofix, dart format
@@ -319,6 +321,6 @@ undo logs -n 50          # anything unexpected at startup
 
 <div align="center" markdown>
 
-[← Previous: Architecture](ARCHITECTURE.md) · [Docs home](README.md) · [Contributing →](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md)
+[← Previous: Architecture](ARCHITECTURE.md) · [Docs home](index.md) · [Contributing →](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md)
 
 </div>

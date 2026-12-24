@@ -12,7 +12,7 @@
 ![Interfaces](https://img.shields.io/badge/use%20it%20from-app%20%C2%B7%20TUI%20%C2%B7%20CLI-6A5ACD)
 [![licence MIT](https://img.shields.io/badge/licence-MIT-2E7D32)](https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE)
 
-**Docs home** · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+**[Project home](index.md)** · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 

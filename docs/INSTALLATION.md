@@ -9,7 +9,7 @@
 ![Linux](https://img.shields.io/badge/Linux-server%20%7C%20desktop-FCC624?logo=linux&logoColor=black)
 ![For](https://img.shields.io/badge/for-users-2E7D32)
 
-[Docs home](README.md) · **Install** · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · **Install** · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -833,6 +833,6 @@ undo tui                                      # full-screen dashboard
 
 <div align="center" markdown>
 
-[← Previous: Docs home](README.md) · [Next: Recovery →](RECOVERY.md)
+[← Previous: Docs home](index.md) · [Next: Recovery →](RECOVERY.md)
 
 </div>

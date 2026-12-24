@@ -10,7 +10,7 @@
 ![For](https://img.shields.io/badge/for-users-2E7D32)
 [![Issues](https://img.shields.io/badge/still%20stuck%3F-open%20an%20issue-B22222)](https://github.com/Madhur-Prakash/Undo/issues)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · **Troubleshoot** · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [CLI](CLI.md) · [Storage](STORAGE.md) · **Troubleshoot** · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -786,6 +786,6 @@ undo setup
 
 <div align="center" markdown>
 
-[← Previous: Storage](STORAGE.md) · [Docs home](README.md) · [Next: Local API →](API.md)
+[← Previous: Storage](STORAGE.md) · [Docs home](index.md) · [Next: Local API →](API.md)
 
 </div>

@@ -10,7 +10,7 @@
 ![JSON](https://img.shields.io/badge/output-text%20%C2%B7%20--json-555)
 ![For](https://img.shields.io/badge/for-users%20%C2%B7%20scripts-2E7D32)
 
-[Docs home](README.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · **CLI** · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
+[Docs home](index.md) · [Install](INSTALLATION.md) · [Recover](RECOVERY.md) · **CLI** · [Storage](STORAGE.md) · [Troubleshoot](TROUBLESHOOTING.md) · [API](API.md) · [Architecture](ARCHITECTURE.md) · [Develop](DEVELOPMENT.md)
 
 </div>
 
@@ -550,6 +550,6 @@ Press *Create*: Undo scans the folder, then records every file's current version
 
 <div align="center" markdown>
 
-[← Previous: Recovery](RECOVERY.md) · [Docs home](README.md) · [Next: Storage →](STORAGE.md)
+[← Previous: Recovery](RECOVERY.md) · [Docs home](index.md) · [Next: Storage →](STORAGE.md)
 
 </div>

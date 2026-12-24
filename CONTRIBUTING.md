@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown>
 
 # Contributing to Undo
 
@@ -6,11 +6,11 @@
 
 [![Issues](https://img.shields.io/github/issues/Madhur-Prakash/Undo?label=open%20issues&color=B22222)](https://github.com/Madhur-Prakash/Undo/issues)
 [![Pull requests](https://img.shields.io/github/issues-pr/Madhur-Prakash/Undo?label=pull%20requests&color=6A5ACD)](https://github.com/Madhur-Prakash/Undo/pulls)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2E7D32)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2E7D32)](https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE)
 ![Lint](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
 ![Types](https://img.shields.io/badge/types-mypy-2A6DB2)
 
-[Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Documentation](docs/README.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Documentation](docs/DOCUMENTATION.md) · [Security policy](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) · [Changelog](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md)
 
 </div>
 
@@ -30,8 +30,7 @@
 
 ## Reporting a bug
 
-> [!CAUTION]
-> **Security problems:** do **not** open a public issue. Follow the [security policy](SECURITY.md).
+> **Caution — security problems:** do **not** open a public issue. Follow the [security policy](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md).
 
 Check [Troubleshooting](docs/TROUBLESHOOTING.md) first: many common problems are answered there. Otherwise, [open an issue](https://github.com/Madhur-Prakash/Undo/issues/new) with:
 
@@ -47,8 +46,7 @@ undo doctor
 undo logs -n 100
 ```
 
-> [!WARNING]
-> **Before you paste logs, check them for anything private:**
+> **Warning — before you paste logs, check them for anything private:**
 > * file and folder names you would rather not share;
 > * the API token. It is never written to the log, but never paste the `api_token` file itself.
 
@@ -82,8 +80,7 @@ For larger changes, discuss the approach in the issue before writing code.
 6. **Try it on a real install** if it touches the daemon, the installer or autostart ([how](docs/DEVELOPMENT.md#trying-your-changes-on-a-real-install)).
 7. **Open a pull request** against `main`: what changed, why, and how you tested it. Link the issue it closes (`Closes #123`).
 
-> [!TIP]
-> Keep a pull request to one topic. Small pull requests are reviewed faster.
+> **Tip:** Keep a pull request to one topic. Small pull requests are reviewed faster.
 
 ## Checks before a pull request
 
@@ -107,8 +104,7 @@ flutter test
 * All of them must pass.
 * Changes to concurrency, garbage collection or capture should also pass `make test-stress`.
 
-> [!IMPORTANT]
-> **Dart files:** check them with `flutter analyze` only. Do not run `dart format` over the whole app (`make format` does, so avoid it for Dart changes): it reformats every file and buries the real change in the diff.
+> **Important — Dart files:** check them with `flutter analyze` only. Do not run `dart format` over the whole app (`make format` does, so avoid it for Dart changes): it reformats every file and buries the real change in the diff.
 
 ## Rules the code follows
 
@@ -129,12 +125,12 @@ Background: [Architecture](docs/ARCHITECTURE.md) · [Storage](docs/STORAGE.md) �
 
 ## Documentation and changelog
 
-* **Docs:** update the page that describes what you changed. The [documentation index](docs/README.md) lists every page. Keep the style:
+* **Docs:** update the page that describes what you changed. The [documentation index](docs/DOCUMENTATION.md) lists every page. Keep the style:
   * short bullet points, not long paragraphs;
   * every command in its own copyable code block;
-  * callouts (`> [!TIP]`, `> [!WARNING]`) for things readers must notice;
+  * admonitions (`!!! tip`, `!!! warning`) for things readers must notice;
   * links to the related sections of other pages.
-* **Changelog:** add a line to [CHANGELOG.md](CHANGELOG.md), in the topmost section, under the matching heading. Describe the change from the user's point of view.
+* **Changelog:** add a line to [CHANGELOG.md](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md), in the topmost section, under the matching heading. Describe the change from the user's point of view.
 * **API changes:** update [docs/API.md](docs/API.md), and regenerate [docs/API_OPENAPI.json](docs/API_OPENAPI.json):
 
   ```sh
@@ -145,12 +141,12 @@ Background: [Architecture](docs/ARCHITECTURE.md) · [Storage](docs/STORAGE.md) �
 
 ## License
 
-Undo is released under the [MIT license](LICENSE). By contributing, you agree that your contributions are licensed under the same terms.
+Undo is released under the [MIT license](https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE). By contributing, you agree that your contributions are licensed under the same terms.
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
-[Development guide](docs/DEVELOPMENT.md) · [Security policy](SECURITY.md) · [Documentation](docs/README.md)
+[Development guide](docs/DEVELOPMENT.md) · [Security policy](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) · [Documentation](docs/DOCUMENTATION.md)
 
 </div>
