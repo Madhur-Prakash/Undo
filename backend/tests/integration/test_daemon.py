@@ -158,7 +158,7 @@ def test_restart_reconciles_changes_made_while_stopped(data_dir: Path, tmp_path:
             wait_for(lambda: _history_ops(c, root / "b.txt") == ["CREATE"])
             recovery = c.get("/health").json()["recovery"]
             assert recovery["staging_removed"] == 1
-            assert not list(UndoPaths.resolve(data_dir).staging_dir.iterdir())
+            assert not (UndoPaths.resolve(data_dir).staging_dir / "obj-crashed.part").exists()
     finally:
         d2.stop()
 

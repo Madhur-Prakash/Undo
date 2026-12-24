@@ -140,6 +140,7 @@ cd gui/undo_desktop && flutter test
 
 * Tests that cannot run on a platform skip themselves with a reason.
 * For example, symlink tests need Developer Mode on Windows, and POSIX-permission tests need Linux.
+* CI runs the full Python suite, including stress tests, on Linux and Windows; Flutter analysis/tests on both; Python lint/type checks and a strict documentation build. Docs deploy after CI passes on `main`.
 
 ## Trying your changes on a real install
 

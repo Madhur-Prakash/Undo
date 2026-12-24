@@ -1,6 +1,7 @@
 
 site_name: Undo Documentation
 site_description: Official documentation for Undo
+site_author: Madhur Prakash
 
 docs_dir: docs
 
@@ -16,11 +17,19 @@ plugins:
 
 theme:
   name: material
+  logo: assets/logo.png
+  repo: fontawesome/brands/github
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.expand
     - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
     - content.code.copy
+    - content.code.annotate
     - search.suggest
     - search.highlight
 
@@ -56,3 +65,12 @@ nav:
   - Changelog: CHANGELOG.md
   - License: LICENSE.md
   - Documentation index: DOCUMENTATION.md
+
+repo_name: Madhur-Prakash/Undo
+repo_url: https://github.com/Madhur-Prakash/Undo
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Madhur-Prakash/Undo
+      name: GitHub
