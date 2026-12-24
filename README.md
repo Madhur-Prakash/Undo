@@ -42,11 +42,14 @@ Every version of every file in the folders you choose, kept automatically.</p>
   <img alt="PyInstaller Windows build" src="https://img.shields.io/badge/PyInstaller-Windows%20build-4B8BBE">
 </p>
 
-[Install](docs/INSTALLATION.md) · [Quick start](#quick-start) · [Recover](docs/RECOVERY.md) · [CLI](docs/CLI.md) · [Desktop app](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md) · [Docs](docs/DOCUMENTATION.md) · [Changelog](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/Madhur-Prakash/Undo/issues)
+[Install](docs/INSTALLATION.md) · [Quick start](#quick-start) · [Recover](docs/RECOVERY.md) · [CLI](docs/CLI.md) · [Desktop app](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md) · [Docs](docs/DOCUMENTATION.md) · [Changelog](docs/CHANGELOG.md) · [Report an issue](https://github.com/Madhur-Prakash/Undo/issues)
 
 </div>
 
-https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2
+<video controls preload="metadata" style="width: 100%; max-width: 900px;">
+  <source src="https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2">
+  <a href="https://github.com/user-attachments/assets/431bc210-3eb3-4a3e-a2ca-49c993f0bfa2">Watch the Undo demo</a>
+</video>
 
 ---
 
@@ -301,9 +304,9 @@ Start at the **[documentation index](docs/DOCUMENTATION.md)**: it says where to 
 | [Architecture](docs/ARCHITECTURE.md) | How the parts fit together |
 | [Development](docs/DEVELOPMENT.md) | Working on the code, releasing |
 | [Desktop app](https://github.com/Madhur-Prakash/Undo/blob/main/gui/undo_desktop/README.md) | The app's screens and code |
-| [Contributing](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md) | Bugs, ideas, pull requests |
-| [Security](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md) | Reporting a vulnerability |
-| [Changelog](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md) | Changes in each version |
+| [Contributing](docs/CONTRIBUTING.md) | Bugs, ideas, pull requests |
+| [Security](docs/SECURITY.md) | Reporting a vulnerability |
+| [Changelog](docs/CHANGELOG.md) | Changes in each version |
 
 ## Development
 
@@ -330,13 +333,13 @@ bash scripts/update_linux.sh        # Linux: reinstall from this checkout and re
 | [scripts/update_windows.sh](https://github.com/Madhur-Prakash/Undo/blob/main/scripts/update_windows.sh) | Builds and installs the Windows installer |
 
 * Full guide: **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
-* Before opening a pull request: **[CONTRIBUTING.md](https://github.com/Madhur-Prakash/Undo/blob/main/CONTRIBUTING.md)**.
-* Security problems: **[SECURITY.md](https://github.com/Madhur-Prakash/Undo/blob/main/SECURITY.md)** (report them privately, not as issues).
+* Before opening a pull request: **[CONTRIBUTING.md](docs/CONTRIBUTING.md)**.
+* Security problems: **[SECURITY.md](docs/SECURITY.md)** (report them privately, not as issues).
 
 ---
 
 <div align="center" markdown>
 
-MIT licensed ([LICENSE](https://github.com/Madhur-Prakash/Undo/blob/main/LICENSE)) · Changes in each version: [CHANGELOG.md](https://github.com/Madhur-Prakash/Undo/blob/main/CHANGELOG.md)
+MIT licensed ([LICENSE](docs/LICENSE.md)) · Changes in each version: [CHANGELOG.md](docs/CHANGELOG.md)
 
 </div>
