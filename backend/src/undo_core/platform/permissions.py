@@ -20,8 +20,9 @@ def _current_user_sid() -> str | None:
     import ctypes
     from ctypes import wintypes as wt
 
-    advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
-    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    # WinDLL is only present on Windows; this helper is used by the Windows ACL path.
+    advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)  # type: ignore[attr-defined]
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
     kernel32.GetCurrentProcess.restype = wt.HANDLE
     advapi32.OpenProcessToken.argtypes = [wt.HANDLE, wt.DWORD, ctypes.POINTER(wt.HANDLE)]
     advapi32.GetTokenInformation.argtypes = [

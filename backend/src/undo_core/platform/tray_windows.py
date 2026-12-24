@@ -30,13 +30,16 @@ from undo_core.daemon.guardian import CHECK_SECONDS, Guardian
 
 log = logging.getLogger("undo.guardian")
 
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-shell32 = ctypes.WinDLL("shell32", use_last_error=True)
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-wtsapi32 = ctypes.WinDLL("wtsapi32", use_last_error=True)
+# These ctypes members are Windows-only and absent from non-Windows typeshed.
+user32 = ctypes.WinDLL("user32", use_last_error=True)  # type: ignore[attr-defined]
+shell32 = ctypes.WinDLL("shell32", use_last_error=True)  # type: ignore[attr-defined]
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
+wtsapi32 = ctypes.WinDLL("wtsapi32", use_last_error=True)  # type: ignore[attr-defined]
 
 LRESULT = ctypes.c_ssize_t
-WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM)
+WNDPROC = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
+    LRESULT, wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM
+)
 
 WM_DESTROY = 0x0002
 WM_NULL = 0x0000
@@ -217,7 +220,7 @@ class Tray:
             0, "UndoTrayWindow", "Undo", 0, 0, 0, 0, 0, None, None, hinst, None
         )
         if not self.hwnd:
-            raise OSError(f"CreateWindowExW failed ({ctypes.get_last_error()})")
+            raise OSError(f"CreateWindowExW failed ({ctypes.get_last_error()})")  # type: ignore[attr-defined]
         self._taskbar_created = user32.RegisterWindowMessageW("TaskbarCreated")
         wtsapi32.WTSRegisterSessionNotification(self.hwnd, 0)
         icon_file = _icon_path()
